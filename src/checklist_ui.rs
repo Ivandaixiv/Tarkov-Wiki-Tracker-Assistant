@@ -305,22 +305,24 @@ fn missions(
                         egui::Layout::top_down(egui::Align::Min),
                         |ui| {
                             ui.set_width(width);
-                            egui::Frame::group(ui.style()).show(ui, |ui| {
-                                ui.set_width((width - 20.0).max(100.0));
-                                ui.heading(trader);
-                                let complete = indices
-                                    .iter()
-                                    .filter(|i| profile.entries[**i].status == Status::Complete)
-                                    .count();
-                                ui.label(format!("{} / {} complete", complete, indices.len()));
-                                ui.add(egui::ProgressBar::new(
-                                    complete as f32 / indices.len().max(1) as f32,
-                                ));
-                                if ui.button("View mission cards").clicked() {
-                                    view.trader = Some(trader.clone());
-                                    view.page = 0;
-                                }
-                            });
+                            let complete = indices
+                                .iter()
+                                .filter(|i| profile.entries[**i].status == Status::Complete)
+                                .count();
+                            let label =
+                                format!("{}\n{} / {} complete", trader, complete, indices.len());
+                            if ui
+                                .add_sized(
+                                    egui::vec2(width, 100.0),
+                                    egui::Button::new(label).wrap(),
+                                )
+                                .on_hover_text("Open this trader's mission cards")
+                                .clicked()
+                            {
+                                view.trader = Some(trader.clone());
+                                view.focused = None;
+                                view.page = 0;
+                            }
                         },
                     );
                     if (count + 1) % columns == 0 {
@@ -619,5 +621,73 @@ mod tests {
                 }
             }
         }
+    }
+    #[test]
+    fn clicking_trader_card_title_opens_its_missions() {
+        let mut state = crate::model::State::default();
+        crate::catalog::install(&mut state).unwrap();
+        let ctx = egui::Context::default();
+        let mut view = MissionView::default();
+        let mut maps = crate::map_viewer::MapViewer::default();
+        let mut dirty = false;
+        let mut draw = |events: Vec<egui::Event>, view: &mut MissionView| {
+            ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1080.0, 760.0),
+                    )),
+                    events,
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| {
+                        checklist(
+                            ui,
+                            &mut state.profiles[0],
+                            Kind::Mission,
+                            "",
+                            &mut dirty,
+                            view,
+                            &mut maps,
+                        );
+                    });
+                },
+            )
+        };
+        let output = draw(vec![], &mut view);
+        let point = output
+            .shapes
+            .iter()
+            .find_map(|shape| match &shape.shape {
+                egui::epaint::Shape::Text(text) if text.galley.text().contains("BTR Driver") => {
+                    Some(text.pos + egui::vec2(8.0, 8.0))
+                }
+                _ => None,
+            })
+            .expect("trader card title");
+        draw(
+            vec![
+                egui::Event::PointerMoved(point),
+                egui::Event::PointerButton {
+                    pos: point,
+                    button: egui::PointerButton::Primary,
+                    pressed: true,
+                    modifiers: Default::default(),
+                },
+            ],
+            &mut view,
+        );
+        draw(
+            vec![egui::Event::PointerButton {
+                pos: point,
+                button: egui::PointerButton::Primary,
+                pressed: false,
+                modifiers: Default::default(),
+            }],
+            &mut view,
+        );
+        assert_eq!(view.trader.as_deref(), Some("BTR Driver"));
+        assert!(!dirty);
     }
 }

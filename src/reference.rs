@@ -1,6 +1,8 @@
 use eframe::egui;
 use serde::Deserialize;
 use std::sync::OnceLock;
+#[path = "ammo_chart.rs"]
+mod chart;
 
 #[derive(Deserialize)]
 struct Snapshot {
@@ -55,13 +57,19 @@ enum Mode {
 #[derive(Default)]
 pub struct ReferenceView {
     mode: Mode,
-    search: String,
+    last_query: String,
+    browsing: bool,
+    chart: chart::AmmoChart,
     caliber: String,
     page: usize,
 }
 
 impl ReferenceView {
-    pub fn show(&mut self, ui: &mut egui::Ui) {
+    pub fn show(&mut self, ui: &mut egui::Ui, search: &str) {
+        if self.last_query != search {
+            self.page = 0;
+            self.last_query = search.into();
+        }
         let data = match snapshot() {
             Ok(data) => data,
             Err(error) => {
@@ -77,56 +85,56 @@ impl ReferenceView {
             data.ammo.len()
         ));
         ui.horizontal_wrapped(|ui| {
-            ui.selectable_value(&mut self.mode, Mode::AmmoTable, "Ammo / armor table");
-            ui.selectable_value(
-                &mut self.mode,
-                Mode::AmmoGraph,
-                "Damage / penetration chart",
-            );
-            ui.selectable_value(&mut self.mode, Mode::Headsets, "Headset range / ambience");
+            for (mode, label) in [
+                (Mode::AmmoTable, "Ammo / armor table"),
+                (Mode::AmmoGraph, "Damage / penetration chart"),
+                (Mode::Headsets, "Headset range / ambience"),
+            ] {
+                if ui
+                    .add(egui::Button::new(label).selected(self.mode == mode))
+                    .clicked()
+                {
+                    self.mode = mode;
+                }
+            }
         });
         ui.separator();
         if self.mode == Mode::Headsets {
-            headsets(ui, data);
+            headsets(ui, data, search);
             return;
         }
         ui.hyperlink_to("Source: EFT Ammo / NoFoodAfterMidnight", &data.ammo_source);
-        ui.small("Empty cells mean the source did not publish a value. Recoil and accuracy retain the source values. Armor scores are the source's 0–6 comparison ratings, not penetration probabilities or guaranteed shots to kill. Damage for multi-pellet rounds shows the pellet formula.");
         ui.horizontal_wrapped(|ui| {
-            ui.label("Search");
-            if ui.text_edit_singleline(&mut self.search).changed() {
+            if ui
+                .add(
+                    egui::Button::new("All calibers")
+                        .selected(self.browsing && self.caliber.is_empty()),
+                )
+                .clicked()
+            {
+                self.browsing = true;
+                self.caliber.clear();
                 self.page = 0;
             }
-            let mut calibers: Vec<&str> = data.ammo.iter().map(|a| a.caliber.as_str()).collect();
-            calibers.sort_unstable();
-            calibers.dedup();
-            let before = self.caliber.clone();
-            egui::ComboBox::from_id_salt("ammo_caliber")
-                .selected_text(if self.caliber.is_empty() {
-                    "All calibers"
-                } else {
-                    &self.caliber
-                })
-                .show_ui(ui, |ui| {
-                    ui.selectable_value(&mut self.caliber, String::new(), "All calibers");
-                    for caliber in calibers {
-                        ui.selectable_value(&mut self.caliber, caliber.to_owned(), caliber);
-                    }
-                });
-            if before != self.caliber {
+            if self.browsing && ui.button("Caliber menu").clicked() {
+                self.browsing = false;
                 self.page = 0;
+            }
+            if self.browsing && !self.caliber.is_empty() {
+                ui.strong(&self.caliber);
             }
         });
-        let query = self.search.to_lowercase();
+        if !self.browsing {
+            self.caliber_menu(ui, data, search);
+            return;
+        }
+        ui.small("Empty cells mean the source did not publish a value. Recoil and accuracy retain the source values. Armor scores are the source's 0–6 comparison ratings, not penetration probabilities or guaranteed shots to kill. Damage for multi-pellet rounds shows the pellet formula.");
+        let query = search.to_lowercase();
         let mut rows: Vec<&Ammo> = data
             .ammo
             .iter()
             .filter(|a| {
-                (self.caliber.is_empty() || a.caliber == self.caliber)
-                    && (query.is_empty()
-                        || (a.name.to_lowercase().contains(&query)
-                            || (query == "subsonic" && a.subsonic))
-                        || a.caliber.to_lowercase().contains(&query))
+                (self.caliber.is_empty() || a.caliber == self.caliber) && ammo_matches(a, &query)
             })
             .collect();
         rows.sort_by(|a, b| {
@@ -140,7 +148,7 @@ impl ReferenceView {
                 .then_with(|| a.name.cmp(&b.name))
         });
         if self.mode == Mode::AmmoGraph {
-            ammo_graph(ui, &rows);
+            self.chart.show(ui, &rows);
             return;
         }
         let pages = rows.len().div_ceil(30).max(1);
@@ -218,6 +226,70 @@ impl ReferenceView {
             });
     }
 }
+impl ReferenceView {
+    fn caliber_menu(&mut self, ui: &mut egui::Ui, data: &Snapshot, search: &str) {
+        let query = search.to_lowercase();
+        let mut groups = std::collections::BTreeMap::<&str, usize>::new();
+        for ammo in &data.ammo {
+            if ammo_matches(ammo, &query) {
+                *groups.entry(&ammo.caliber).or_default() += 1;
+            }
+        }
+        ui.label(format!(
+            "Choose a caliber · {} matching groups",
+            groups.len()
+        ));
+        let columns = (((ui.available_width() + 8.0) / 168.0).floor() as usize).clamp(1, 6);
+        let width = (ui.available_width() - 8.0 * (columns - 1) as f32) / columns as f32;
+        egui::ScrollArea::vertical()
+            .id_salt("caliber_menu_scroll")
+            .show(ui, |ui| {
+                egui::Grid::new("caliber_cards")
+                    .num_columns(columns)
+                    .spacing([8.0, 8.0])
+                    .show(ui, |ui| {
+                        for (index, (caliber, count)) in groups.iter().enumerate() {
+                            if ui
+                                .add_sized(
+                                    [width, 66.0],
+                                    egui::Button::new(format!("{caliber}\n{count} rounds")).wrap(),
+                                )
+                                .clicked()
+                            {
+                                self.caliber = (*caliber).into();
+                                self.browsing = true;
+                                self.page = 0;
+                            }
+                            if (index + 1) % columns == 0 {
+                                ui.end_row();
+                            }
+                        }
+                    });
+            });
+    }
+}
+
+fn ammo_matches(ammo: &Ammo, query: &str) -> bool {
+    if query.is_empty()
+        || ammo.name.to_lowercase().contains(query)
+        || ammo.caliber.to_lowercase().contains(query)
+        || (query == "subsonic" && ammo.subsonic)
+    {
+        return true;
+    }
+    let compact: String = query.chars().filter(|c| c.is_alphanumeric()).collect();
+    !compact.is_empty()
+        && [ammo.name.as_str(), ammo.caliber.as_str()]
+            .iter()
+            .any(|text| {
+                text.to_lowercase()
+                    .chars()
+                    .filter(|c| c.is_alphanumeric())
+                    .collect::<String>()
+                    .contains(&compact)
+            })
+}
+
 fn value(value: Option<f32>) -> String {
     value
         .map(|n| format!("{n:.0}"))
@@ -244,84 +316,7 @@ fn score(ui: &mut egui::Ui, rating: Option<u8>) {
     }
 }
 
-fn ammo_graph(ui: &mut egui::Ui, rows: &[&Ammo]) {
-    ui.label("Damage →  /  Penetration ↑   ·   Hover a point for details");
-    ui.small("X uses total damage across all pellets. Select a caliber for a more useful scale; armor material, durability and distance are not simulated.");
-    let (rect, response) = ui.allocate_exact_size(
-        egui::vec2(ui.available_width().max(200.0), 300.0),
-        egui::Sense::hover(),
-    );
-    let plot = rect.shrink2(egui::vec2(38.0, 28.0));
-    let painter = ui.painter_at(rect);
-    let max_damage = rows
-        .iter()
-        .filter_map(|a| a.damage_total)
-        .fold(1.0_f32, f32::max)
-        * 1.05;
-    let max_pen = rows
-        .iter()
-        .filter_map(|a| a.penetration)
-        .fold(1.0_f32, f32::max)
-        * 1.05;
-    let color = ui.visuals().text_color();
-    for tick in 0..=5 {
-        let fraction = tick as f32 / 5.0;
-        let x = egui::lerp(plot.x_range(), fraction);
-        let y = egui::lerp(plot.y_range(), 1.0 - fraction);
-        painter.line_segment(
-            [egui::pos2(x, plot.top()), egui::pos2(x, plot.bottom())],
-            ui.visuals().widgets.noninteractive.bg_stroke,
-        );
-        painter.line_segment(
-            [egui::pos2(plot.left(), y), egui::pos2(plot.right(), y)],
-            ui.visuals().widgets.noninteractive.bg_stroke,
-        );
-        painter.text(
-            egui::pos2(x, plot.bottom() + 8.0),
-            egui::Align2::CENTER_TOP,
-            format!("{:.0}", max_damage * fraction),
-            egui::FontId::proportional(11.0),
-            color,
-        );
-        painter.text(
-            egui::pos2(plot.left() - 7.0, y),
-            egui::Align2::RIGHT_CENTER,
-            format!("{:.0}", max_pen * fraction),
-            egui::FontId::proportional(11.0),
-            color,
-        );
-    }
-    let mut hovered = None;
-    let mut nearest = 10.0;
-    for ammo in rows {
-        if let (Some(damage), Some(pen)) = (ammo.damage_total, ammo.penetration) {
-            let pos = egui::pos2(
-                plot.left() + damage / max_damage * plot.width(),
-                plot.bottom() - pen / max_pen * plot.height(),
-            );
-            painter.circle_filled(pos, 3.5, ui.visuals().selection.bg_fill);
-            if let Some(pointer) = response.hover_pos() {
-                let distance = pointer.distance(pos);
-                if distance < nearest {
-                    nearest = distance;
-                    hovered = Some(*ammo);
-                }
-            }
-        }
-    }
-    if let Some(ammo) = hovered {
-        response.on_hover_text(format!(
-            "{} / {}\nDamage {} · Pen {} · Speed {} m/s",
-            ammo.name,
-            ammo.caliber,
-            ammo.damage,
-            value(ammo.penetration),
-            value(ammo.speed)
-        ));
-    }
-}
-
-fn headsets(ui: &mut egui::Ui, data: &Snapshot) {
+fn headsets(ui: &mut egui::Ui, data: &Snapshot, search: &str) {
     ui.hyperlink_to(
         "Source: EFT Ammo headset graphic / SheefGG reference",
         &data.headset_source,
@@ -344,7 +339,11 @@ fn headsets(ui: &mut egui::Ui, data: &Snapshot) {
                         ui.strong(title);
                     }
                     ui.end_row();
-                    for headset in &data.headsets {
+                    for headset in data
+                        .headsets
+                        .iter()
+                        .filter(|h| h.name.to_lowercase().contains(&search.to_lowercase()))
+                    {
                         ui.add_sized([220.0, 25.0], egui::Label::new(&headset.name).wrap());
                         ui.label(format!("≈ {:.0}", headset.range_m));
                         ui.add(egui::ProgressBar::new(headset.range_m / 80.0).desired_width(160.0));
@@ -393,11 +392,7 @@ mod tests {
     fn all_reference_views_render_in_both_themes_and_large_text() {
         let ctx = egui::Context::default();
         for dark in [true, false] {
-            ctx.set_visuals(if dark {
-                egui::Visuals::dark()
-            } else {
-                egui::Visuals::light()
-            });
+            ctx.set_visuals(crate::theme::visuals(dark));
             ctx.style_mut(|style| {
                 for font in style.text_styles.values_mut() {
                     font.size = 26.0;
@@ -406,6 +401,7 @@ mod tests {
             for mode in [Mode::AmmoTable, Mode::AmmoGraph, Mode::Headsets] {
                 let mut view = ReferenceView {
                     mode,
+                    browsing: true,
                     ..Default::default()
                 };
                 let output = ctx.run(
@@ -417,11 +413,73 @@ mod tests {
                         ..Default::default()
                     },
                     |ctx| {
-                        egui::CentralPanel::default().show(ctx, |ui| view.show(ui));
+                        egui::CentralPanel::default().show(ctx, |ui| view.show(ui, ""));
                     },
                 );
                 assert!(!output.shapes.is_empty());
             }
         }
+    }
+    #[test]
+    fn caliber_cards_open_on_card_text_and_search_handles_short_caliber_names() {
+        let data = snapshot().unwrap();
+        let ammo = data
+            .ammo
+            .iter()
+            .find(|a| a.caliber.contains("5.45"))
+            .unwrap();
+        assert!(ammo_matches(ammo, "545"));
+        assert!(ammo_matches(ammo, "5.45"));
+        let ctx = egui::Context::default();
+        let mut view = ReferenceView::default();
+        let draw = |view: &mut ReferenceView, events: Vec<egui::Event>| {
+            ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(760.0, 760.0),
+                    )),
+                    events,
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| view.show(ui, ""));
+                },
+            )
+        };
+        let output = draw(&mut view, vec![]);
+        let point = output
+            .shapes
+            .iter()
+            .find_map(|shape| match &shape.shape {
+                egui::epaint::Shape::Text(text) if text.galley.text().contains("12 Gauge Shot") => {
+                    Some(text.pos + egui::vec2(8.0, 8.0))
+                }
+                _ => None,
+            })
+            .expect("caliber card title");
+        draw(
+            &mut view,
+            vec![
+                egui::Event::PointerMoved(point),
+                egui::Event::PointerButton {
+                    pos: point,
+                    button: egui::PointerButton::Primary,
+                    pressed: true,
+                    modifiers: Default::default(),
+                },
+            ],
+        );
+        draw(
+            &mut view,
+            vec![egui::Event::PointerButton {
+                pos: point,
+                button: egui::PointerButton::Primary,
+                pressed: false,
+                modifiers: Default::default(),
+            }],
+        );
+        assert!(view.browsing);
+        assert_eq!(view.caliber, "12 Gauge Shot");
     }
 }

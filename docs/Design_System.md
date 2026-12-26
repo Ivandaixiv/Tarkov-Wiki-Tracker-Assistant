@@ -25,3 +25,10 @@ Default trader sorting uses the source's loyalty tier and completed-quests-at-ti
 Ammo & headsets is a separate navbar tab with table, scatter-plot, and headset subviews. Armor comparison uses a numeric 0–6 heat scale with visible values, so interpretation does not depend on color alone. Missing source values are displayed as em dashes. Headset range is approximate and ambience is explicitly an ordinal 1–5 rating.
 
 Quantitative mission rows place a strong current/target value first, followed by small minus/plus controls with tooltips and disabled bounds. The objective text follows. Other objectives retain native checkboxes. Found in raid appears as a small muted text label to remain visible in both light and dark mode without dominating the card. Focused mission panels and the all-missions list share these controls.
+
+## Clear controls, card navigation, and visible chart labels
+Use contrasting button fills, one-pixel borders, generous padding, and explicit selected/hover states in both themes. Navbar tabs are visible buttons. Trader cards are whole-card actions, like mission and caliber cards.
+
+One navbar search field serves the current view. Typing outside an editor focuses it; do not steal typing from editable fields. Switching navbar tabs clears search. Keep search when selecting a trader, focusing a mission, switching reference subviews, or choosing a caliber.
+
+Caliber selection uses a compact grid (up to six columns) with a separate All calibers button and a Caliber menu return action. Ammo names are drawn directly on the scatter plot. Collision-spaced labels have thin connector lines. Large comparison sets scroll rather than dropping names; one caliber remains compact.

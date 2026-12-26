@@ -5,7 +5,9 @@ mod checklist_ui;
 mod map_viewer;
 mod model;
 mod reference;
+mod search;
 mod storage;
+mod theme;
 
 use eframe::egui;
 use model::{Kind, State, Status};
@@ -129,12 +131,10 @@ impl Tracker {
 
 impl eframe::App for Tracker {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        ctx.set_visuals(if self.state.settings.dark_mode {
-            egui::Visuals::dark()
-        } else {
-            egui::Visuals::light()
-        });
+        ctx.set_visuals(theme::visuals(self.state.settings.dark_mode));
         ctx.style_mut(|style| {
+            style.spacing.button_padding = egui::vec2(12.0, 7.0);
+            style.spacing.interact_size.y = 32.0;
             let size = self.state.settings.text_size;
             for (kind, font) in &mut style.text_styles {
                 font.size = match kind {
@@ -144,6 +144,8 @@ impl eframe::App for Tracker {
                 };
             }
         });
+        let previous_page = self.page;
+        let mut opened_maps = false;
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.heading("TARKOV / FIELD LOG");
@@ -166,16 +168,52 @@ impl eframe::App for Tracker {
                     }
                 });
                 ui.separator();
-                ui.selectable_value(&mut self.page, Page::Missions, "Missions");
-                ui.selectable_value(&mut self.page, Page::Hideout, "Hideout construction");
+                if ui
+                    .add(egui::Button::new("Missions").selected(self.page == Page::Missions))
+                    .clicked()
+                {
+                    self.page = Page::Missions;
+                }
+                if ui
+                    .add(
+                        egui::Button::new("Hideout construction")
+                            .selected(self.page == Page::Hideout),
+                    )
+                    .clicked()
+                {
+                    self.page = Page::Hideout;
+                }
                 if ui.button("Maps").clicked() {
                     self.maps.open_library();
+                    opened_maps = true;
                 }
-                ui.selectable_value(&mut self.page, Page::Reference, "Ammo & headsets");
-                ui.selectable_value(&mut self.page, Page::Guide, "Field guide");
-                ui.selectable_value(&mut self.page, Page::Settings, "Settings");
+                if ui
+                    .add(
+                        egui::Button::new("Ammo & headsets").selected(self.page == Page::Reference),
+                    )
+                    .clicked()
+                {
+                    self.page = Page::Reference;
+                }
+                if ui
+                    .add(egui::Button::new("Field guide").selected(self.page == Page::Guide))
+                    .clicked()
+                {
+                    self.page = Page::Guide;
+                }
+                if ui
+                    .add(egui::Button::new("Settings").selected(self.page == Page::Settings))
+                    .clicked()
+                {
+                    self.page = Page::Settings;
+                }
             });
+            if previous_page != self.page || opened_maps {
+                search::reset(ctx, &mut self.search);
+            }
+            search::field(ui, &mut self.search);
         });
+
         egui::TopBottomPanel::bottom("storage").show(ctx, |ui| {
             ui.label(&self.message);
             ui.small(format!("Save location: {}", self.path.display()));
@@ -208,17 +246,18 @@ impl eframe::App for Tracker {
             }
         });
         egui::CentralPanel::default().show(ctx, |ui| {
-            if self.page == Page::Reference {self.reference.show(ui);return;}
+            if self.page == Page::Reference {self.reference.show(ui,&self.search);return;}
             if self.page == Page::Settings {
                 ui.heading("Settings");
                 ui.add_enabled_ui(!self.blocked, |ui| {
-                    ui.horizontal(|ui| {
+                    let query=self.search.to_lowercase();
+                    if "appearance light dark theme".contains(&query) {ui.horizontal(|ui| {
                         ui.label("Appearance");
                         self.dirty |= ui.selectable_value(&mut self.state.settings.dark_mode, false, "Light").changed();
                         self.dirty |= ui.selectable_value(&mut self.state.settings.dark_mode, true, "Dark").changed();
-                    });
-                    self.dirty |= ui.add(egui::Slider::new(&mut self.state.settings.text_size,12.0..=26.0).text("Text size")).changed();
-                    self.dirty |= ui.add(egui::Slider::new(&mut self.state.settings.wheel_sensitivity,0.2..=3.0).text("Map wheel zoom sensitivity")).changed();
+                    });}
+                    if "text size font".contains(&query) {self.dirty |= ui.add(egui::Slider::new(&mut self.state.settings.text_size,12.0..=26.0).text("Text size")).changed();}
+                    if "map wheel zoom sensitivity".contains(&query) {self.dirty |= ui.add(egui::Slider::new(&mut self.state.settings.wheel_sensitivity,0.2..=3.0).text("Map wheel zoom sensitivity")).changed();}
                     ui.label("Appearance, map wheel sensitivity, and mission sort are saved automatically and included in backups.");
                 });
                 return;
@@ -237,6 +276,7 @@ impl eframe::App for Tracker {
                         ("After a raid", "Update item counters and objective notes. Mark Complete only after the task is handed in or the station upgrade is finished. Item counters do not automatically complete tasks."),
                         ("New PC or wipe", "Export all profiles to a JSON backup, copy it to the new PC, and restore it there. Keep PvE and PvP progress separate. Profile data is not encrypted; keep backups somewhere you trust."),
                     ] {
+                        if !self.search.is_empty() && !format!("{title} {body}").to_lowercase().contains(&self.search.to_lowercase()) {continue;}
                         ui.add_space(14.0); ui.strong(title); ui.label(body);
                     }
                     ui.add_space(14.0);
@@ -261,7 +301,7 @@ impl eframe::App for Tracker {
                         }
                     }
                 });
-                ui.horizontal(|ui| { ui.label("Search"); ui.text_edit_singleline(&mut self.search); });
+
                 self.mission_view.sort = self.state.settings.mission_sort;
                 ui.separator();
                 if total == 0 { ui.label("Add an in-game mission or station upgrade above. Enter its requirements and guide notes below."); }

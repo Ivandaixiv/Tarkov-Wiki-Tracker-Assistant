@@ -1,4 +1,4 @@
-﻿param([string]$CurrentVersion,[string]$StageDir,[switch]$LibraryOnly)
+﻿param([string]$CurrentVersion,[string]$StageDir,[switch]$LibraryOnly,[switch]$CheckOnly)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
@@ -72,6 +72,7 @@ $latest=Get-ReleaseVersion $release.tag_name
 $current=Get-ReleaseVersion $CurrentVersion
 if ($latest -le $current) {@{status='current';tag=$release.tag_name} | ConvertTo-Json -Compress; exit 0}
 $asset=Select-WindowsAsset $release
+if ($CheckOnly) {@{status='available';tag=$release.tag_name} | ConvertTo-Json -Compress; exit 0}
 $stage=[IO.Path]::GetFullPath($StageDir)
 if (-not (Test-Path -LiteralPath $stage -PathType Container)) {throw 'Update staging folder does not exist.'}
 $archive=Join-Path $stage 'release.zip'

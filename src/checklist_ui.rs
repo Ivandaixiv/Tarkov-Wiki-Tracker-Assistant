@@ -1,12 +1,63 @@
 use crate::model::{self, Entry, Kind, Profile, Requirement, Status};
 use eframe::egui;
 
+struct CheckboxRow {
+    changed: bool,
+    icon: egui::Rect,
+    label: egui::Rect,
+}
+fn wrapped_checkbox(
+    ui: &mut egui::Ui,
+    checked: &mut bool,
+    text: &str,
+    pending: Status,
+) -> CheckboxRow {
+    let mut result = CheckboxRow {
+        changed: false,
+        icon: egui::Rect::NOTHING,
+        label: egui::Rect::NOTHING,
+    };
+    let width = ui.available_width();
+    ui.horizontal_top(|ui| {
+        ui.set_max_width(width);
+        let size = ui
+            .spacing()
+            .interact_size
+            .y
+            .max(ui.text_style_height(&egui::TextStyle::Body));
+        let response = ui.add_sized([size, size], egui::Checkbox::without_text(checked));
+        result.changed = response.changed();
+        result.icon = response.rect;
+        let status = if *checked { Status::Complete } else { pending };
+        let label = ui.add(
+            egui::Label::new(
+                egui::RichText::new(text)
+                    .color(crate::theme::status_text(status, ui.visuals().dark_mode)),
+            )
+            .wrap()
+            .sense(egui::Sense::click()),
+        );
+        if label.clicked() {
+            *checked = !*checked;
+            result.changed = true;
+        }
+        result.label = label.rect;
+        response.labelled_by(label.id);
+    });
+    result
+}
+
 fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
     ui.horizontal_wrapped(|ui| {
         ui.label("Status");
         for status in [Status::Planned, Status::Active, Status::Complete] {
             *dirty |= ui
-                .selectable_value(&mut entry.status, status, format!("{status:?}"))
+                .selectable_value(
+                    &mut entry.status,
+                    status,
+                    egui::RichText::new(format!("{status:?}"))
+                        .color(crate::theme::status_text(status, ui.visuals().dark_mode)),
+                )
                 .changed();
         }
     });
@@ -17,11 +68,27 @@ fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
     if !entry.source.is_empty() {
         ui.hyperlink_to("Wiki guide and source", &entry.source);
     }
+    let pending_status = if entry.kind == Kind::Construction || entry.status == Status::Active {
+        Status::Active
+    } else {
+        Status::Planned
+    };
     for (index, objective) in entry.objectives.iter_mut().enumerate() {
         ui.push_id(("objective", index), |ui| {
             ui.horizontal_wrapped(|ui| {
                 if let Some(quantity) = objective.quantity {
-                    ui.strong(format!("{}/{}", objective.collected, quantity));
+                    ui.colored_label(
+                        crate::theme::status_text(
+                            if objective.complete {
+                                Status::Complete
+                            } else {
+                                pending_status
+                            },
+                            ui.visuals().dark_mode,
+                        ),
+                        egui::RichText::new(format!("{}/{}", objective.collected, quantity))
+                            .strong(),
+                    );
                     if ui
                         .add_enabled(objective.collected > 0, egui::Button::new("−"))
                         .on_hover_text("Subtract one")
@@ -40,9 +107,13 @@ fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
                     }
                     ui.label(&objective.text);
                 } else {
-                    *dirty |= ui
-                        .checkbox(&mut objective.complete, &objective.text)
-                        .changed();
+                    *dirty |= wrapped_checkbox(
+                        ui,
+                        &mut objective.complete,
+                        &objective.text,
+                        pending_status,
+                    )
+                    .changed;
                 }
                 if objective.found_in_raid {
                     ui.label(
@@ -170,11 +241,19 @@ fn construction_grid(
             egui::vec2(width, STATION_CARD_HEIGHT),
         );
         bounds.push(rect);
+        let card_status = if indices
+            .iter()
+            .all(|i| profile.entries[*i].status == Status::Complete)
+        {
+            Status::Complete
+        } else {
+            Status::Active
+        };
         ui.painter().rect(
             rect,
             5.0,
-            ui.visuals().faint_bg_color,
-            ui.visuals().widgets.noninteractive.bg_stroke,
+            crate::theme::status_fill(card_status, ui.visuals().dark_mode),
+            crate::theme::status_stroke(card_status, ui.visuals().dark_mode),
         );
         let inner = rect.shrink(10.0);
         let mut card = ui.new_child(
@@ -192,7 +271,7 @@ fn construction_grid(
             if let Some(index) = current {
                 ui.strong(&profile.entries[index].title);
                 let mut complete = false;
-                if ui.checkbox(&mut complete, "Upgrade complete").changed() {
+                if wrapped_checkbox(ui, &mut complete, "Upgrade complete", Status::Active).changed {
                     profile.entries[index].status = Status::Complete;
                     *dirty = true;
                 }
@@ -204,30 +283,45 @@ fn construction_grid(
                 .max_height(ui.available_height().max(50.0))
                 .auto_shrink([false, false])
                 .show(ui, |ui| {
-                    if let Some(index) = current {
-                        details(ui, &mut profile.entries[index], dirty);
-                    }
-                    egui::CollapsingHeader::new("All levels / undo completion").show(ui, |ui| {
-                        for index in indices {
-                            let entry = &mut profile.entries[*index];
-                            let mut complete = entry.status == Status::Complete;
-                            if ui.checkbox(&mut complete, &entry.title).changed() {
-                                entry.status = if complete {
-                                    Status::Complete
-                                } else {
-                                    Status::Planned
-                                };
-                                *dirty = true;
+                    egui::Frame::none()
+                        .inner_margin(egui::Margin::symmetric(6.0, 4.0))
+                        .show(ui, |ui| {
+                            ui.set_max_width(ui.available_width());
+                            if let Some(index) = current {
+                                details(ui, &mut profile.entries[index], dirty);
                             }
-                            if current.is_none() {
-                                egui::CollapsingHeader::new("Recipe")
-                                    .id_salt(entry.id)
-                                    .show(ui, |ui| {
-                                        details(ui, entry, dirty);
-                                    });
-                            }
-                        }
-                    });
+                            egui::CollapsingHeader::new("All levels / undo completion").show(
+                                ui,
+                                |ui| {
+                                    for index in indices {
+                                        let entry = &mut profile.entries[*index];
+                                        let mut complete = entry.status == Status::Complete;
+                                        if wrapped_checkbox(
+                                            ui,
+                                            &mut complete,
+                                            &entry.title,
+                                            Status::Active,
+                                        )
+                                        .changed
+                                        {
+                                            entry.status = if complete {
+                                                Status::Complete
+                                            } else {
+                                                Status::Planned
+                                            };
+                                            *dirty = true;
+                                        }
+                                        if current.is_none() {
+                                            egui::CollapsingHeader::new("Recipe")
+                                                .id_salt(entry.id)
+                                                .show(ui, |ui| {
+                                                    details(ui, entry, dirty);
+                                                });
+                                        }
+                                    }
+                                },
+                            );
+                        });
                 });
         });
     }
@@ -237,6 +331,7 @@ fn construction_grid(
 #[derive(Default)]
 pub struct MissionView {
     pub sort: model::MissionSort,
+    portraits: crate::traders::TraderPortraits,
     focused: Option<u64>,
     closing: bool,
     profile_name: String,
@@ -360,12 +455,46 @@ fn missions(
                                 .count();
                             let label =
                                 format!("{}\n{} / {} complete", trader, complete, indices.len());
+                            let status = if profile
+                                .entries
+                                .iter()
+                                .filter(|entry| {
+                                    entry.kind == Kind::Mission
+                                        && (entry.trader == *trader
+                                            || (entry.trader.is_empty()
+                                                && trader == "Custom missions"))
+                                })
+                                .all(|entry| entry.status == Status::Complete)
+                            {
+                                Status::Complete
+                            } else {
+                                Status::Active
+                            };
+                            let button = if let Some(image) = view.portraits.image(ui.ctx(), trader)
+                            {
+                                egui::Button::image_and_text(image, label)
+                            } else {
+                                egui::Button::new(label)
+                            };
                             if ui
                                 .add_sized(
-                                    egui::vec2(width, 100.0),
-                                    egui::Button::new(label).wrap(),
+                                    egui::vec2(width, 110.0),
+                                    button
+                                        .fill(crate::theme::status_fill(
+                                            status,
+                                            ui.visuals().dark_mode,
+                                        ))
+                                        .stroke(crate::theme::status_stroke(
+                                            status,
+                                            ui.visuals().dark_mode,
+                                        ))
+                                        .wrap(),
                                 )
-                                .on_hover_text("Open this trader's mission cards")
+                                .on_hover_text(format!(
+                                    "Open this trader's missions. Portrait: {}",
+                                    crate::traders::TraderPortraits::source(trader)
+                                        .unwrap_or("custom trader")
+                                ))
                                 .clicked()
                             {
                                 view.trader = Some(trader.clone());
@@ -436,10 +565,16 @@ fn missions(
     if view.all {
         for &index in &indices[range] {
             let entry = &mut profile.entries[index];
-            egui::CollapsingHeader::new(format!(
-                "{} / {} - {:?}",
-                entry.trader, entry.title, entry.status
-            ))
+            egui::CollapsingHeader::new(
+                egui::RichText::new(format!(
+                    "{} / {} - {:?}",
+                    entry.trader, entry.title, entry.status
+                ))
+                .color(crate::theme::status_text(
+                    entry.status,
+                    ui.visuals().dark_mode,
+                )),
+            )
             .id_salt(entry.id)
             .show(ui, |ui| {
                 mission_details(ui, entry, dirty, maps);
@@ -471,7 +606,19 @@ fn missions(
                     );
                     let response = ui
                         .push_id(entry.id, |ui| {
-                            ui.add_sized(egui::vec2(width, 160.0), egui::Button::new(label).wrap())
+                            ui.add_sized(
+                                egui::vec2(width, 160.0),
+                                egui::Button::new(label)
+                                    .fill(crate::theme::status_fill(
+                                        entry.status,
+                                        ui.visuals().dark_mode,
+                                    ))
+                                    .stroke(crate::theme::status_stroke(
+                                        entry.status,
+                                        ui.visuals().dark_mode,
+                                    ))
+                                    .wrap(),
+                            )
                         })
                         .inner;
                     if response.clicked() {
@@ -548,6 +695,14 @@ fn focus_panel(
                                         "{}\n{:?}",
                                         entry.title, entry.status
                                     ))
+                                    .fill(crate::theme::status_fill(
+                                        entry.status,
+                                        ui.visuals().dark_mode,
+                                    ))
+                                    .stroke(crate::theme::status_stroke(
+                                        entry.status,
+                                        ui.visuals().dark_mode,
+                                    ))
                                     .selected(entry.id == id)
                                     .wrap(),
                                 )
@@ -573,18 +728,27 @@ fn focus_panel(
             |ui| {
                 ui.set_opacity(progress);
                 ui.add_space(10.0 * (1.0 - progress));
-                egui::Frame::group(ui.style()).show(ui, |ui| {
-                    ui.set_max_width((width - sidebar - 40.0).max(120.0));
-                    let entry = &mut profile.entries[index];
-                    ui.heading(&entry.title);
-                    ui.label(tier_label(entry));
-                    egui::ScrollArea::vertical()
-                        .id_salt(("focused_mission", entry.id))
-                        .max_height(height)
-                        .show(ui, |ui| {
-                            mission_details(ui, entry, dirty, maps);
-                        });
-                });
+                egui::Frame::group(ui.style())
+                    .fill(crate::theme::status_fill(
+                        profile.entries[index].status,
+                        ui.visuals().dark_mode,
+                    ))
+                    .stroke(crate::theme::status_stroke(
+                        profile.entries[index].status,
+                        ui.visuals().dark_mode,
+                    ))
+                    .show(ui, |ui| {
+                        ui.set_max_width((width - sidebar - 40.0).max(120.0));
+                        let entry = &mut profile.entries[index];
+                        ui.heading(&entry.title);
+                        ui.label(tier_label(entry));
+                        egui::ScrollArea::vertical()
+                            .id_salt(("focused_mission", entry.id))
+                            .max_height(height)
+                            .show(ui, |ui| {
+                                mission_details(ui, entry, dirty, maps);
+                            });
+                    });
             },
         );
     });
@@ -794,5 +958,33 @@ mod tests {
             .0
             .iter()
             .any(|(name, _)| name == "Workbench"));
+    }
+    #[test]
+    fn scrolling_checkbox_icons_and_wrapped_labels_stay_within_the_viewport_width() {
+        let ctx = egui::Context::default();
+        for width in [260.0, 320.0] {
+            ctx.style_mut(|style| {
+                for font in style.text_styles.values_mut() {
+                    font.size = 26.0;
+                }
+                style.spacing.interact_size.y = 32.0;
+                style.spacing.button_padding = egui::vec2(12.0, 7.0);
+            });
+            let _=ctx.run(egui::RawInput {screen_rect:Some(egui::Rect::from_min_size(egui::Pos2::ZERO,egui::vec2(760.0,760.0))),..Default::default()},|ctx| {
+                egui::CentralPanel::default().show(ctx,|ui| {
+                    ui.set_width(width);
+                    egui::ScrollArea::vertical().id_salt(("checkbox_bounds",width.to_bits())).max_height(160.0).auto_shrink([false,false]).show(ui,|ui| {
+                        egui::Frame::none().inner_margin(egui::Margin::symmetric(6.0,4.0)).show(ui,|ui| {
+                            let clip=ui.clip_rect();let mut value=false;
+                            let row=wrapped_checkbox(ui,&mut value,"Find the required components and complete this long construction requirement before starting the next upgrade.",Status::Active);
+                            assert!(clip.contains_rect(row.icon),"Checkbox icon clipped: {:?} / {:?}",row.icon,clip);
+                            assert!(row.label.left()>=row.icon.right());
+                            assert!(row.label.right()<=clip.right()+0.5,"Checkbox label exceeds viewport");
+                            assert!(!row.changed);
+                        });
+                    });
+                });
+            });
+        }
     }
 }

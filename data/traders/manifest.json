@@ -1,0 +1,255 @@
+[
+  {
+    "name": "Prapor",
+    "id": "prapor",
+    "file": "File:Prapor Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:Prapor_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/6/6b/Prapor_Portrait.png/revision/latest?cb=20180425012550",
+    "metadata": {
+      "DateTime": {
+        "value": "2018-04-25T01:25:50Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Prapor Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:08.992Z",
+    "width": 128,
+    "height": 128,
+    "sha256": "18b0201451a79d2238e9f1fb70f1af23582c7ce9cdc8699ebdde79d40e00dd0d",
+    "bytes": 32059
+  },
+  {
+    "name": "Therapist",
+    "id": "therapist",
+    "file": "File:Therapist Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:Therapist_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/c/c7/Therapist_Portrait.png/revision/latest?cb=20221124232039",
+    "metadata": {
+      "DateTime": {
+        "value": "2022-11-24T23:20:39Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Therapist Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:09.079Z",
+    "width": 128,
+    "height": 128,
+    "sha256": "7813125c12a21bae78afc34d0becd665195f531e2a9671496fdf438b8192be63",
+    "bytes": 31351
+  },
+  {
+    "name": "Fence",
+    "id": "fence",
+    "file": "File:Fence Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:Fence_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/f/f7/Fence_Portrait.png/revision/latest?cb=20230120170036",
+    "metadata": {
+      "DateTime": {
+        "value": "2023-01-20T17:00:36Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Fence Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:09.110Z",
+    "width": 128,
+    "height": 127,
+    "sha256": "a5995ec0315737f685caf0f0e21075808228e794c27619d916533aeea8557592",
+    "bytes": 7419
+  },
+  {
+    "name": "Skier",
+    "id": "skier",
+    "file": "File:Skier Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:Skier_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/0/0a/Skier_Portrait.png/revision/latest?cb=20180425012638",
+    "metadata": {
+      "DateTime": {
+        "value": "2018-04-25T01:26:38Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Skier Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:09.141Z",
+    "width": 128,
+    "height": 128,
+    "sha256": "a73e355ec8e0dd416d7435140c19ba3d4842bd1e827be09e10c59684d5603c06",
+    "bytes": 31493
+  },
+  {
+    "name": "Peacekeeper",
+    "id": "peacekeeper",
+    "file": "File:Peacekeeper Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:Peacekeeper_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/0/08/Peacekeeper_Portrait.png/revision/latest?cb=20180108000742",
+    "metadata": {
+      "DateTime": {
+        "value": "2018-01-08T00:07:42Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Peacekeeper Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:09.173Z",
+    "width": 128,
+    "height": 128,
+    "sha256": "127ed2e6db1740736330632f5fbdfcae2c75711600c936e56d4af6d2be2ffd4f",
+    "bytes": 26454
+  },
+  {
+    "name": "Mechanic",
+    "id": "mechanic",
+    "file": "File:Mechanic Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:Mechanic_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/e/ef/Mechanic_Portrait.png/revision/latest?cb=20180425012513",
+    "metadata": {
+      "DateTime": {
+        "value": "2018-04-25T01:25:13Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Mechanic Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:09.206Z",
+    "width": 128,
+    "height": 128,
+    "sha256": "bb15dc18f3d78221745cbf94bb45f17d795c8eb71dbc08cd1a086fa9c525edc6",
+    "bytes": 34668
+  },
+  {
+    "name": "Ragman",
+    "id": "ragman",
+    "file": "File:Ragman Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:Ragman_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/8/8b/Ragman_Portrait.png/revision/latest?cb=20180425012401",
+    "metadata": {
+      "DateTime": {
+        "value": "2018-04-25T01:24:01Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Ragman Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:09.240Z",
+    "width": 128,
+    "height": 128,
+    "sha256": "c0249b5505760d7bd5ebb82c17807dedd968fb3d57dda12e0aa68a05b92689f9",
+    "bytes": 34747
+  },
+  {
+    "name": "Jaeger",
+    "id": "jaeger",
+    "file": "File:Jaeger Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:Jaeger_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/d/d1/Jaeger_Portrait.png/revision/latest?cb=20191102063456",
+    "metadata": {
+      "DateTime": {
+        "value": "2019-11-02T06:34:56Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Jaeger Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:09.273Z",
+    "width": 128,
+    "height": 128,
+    "sha256": "37be9f303569e21205616e02bb5f7716ff1056e771a357772c81cb87ad4661f2",
+    "bytes": 33807
+  },
+  {
+    "name": "Ref",
+    "id": "ref",
+    "file": "File:Ref Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:Ref_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/e/ea/Ref_Portrait.png/revision/latest?cb=20240606181137",
+    "metadata": {
+      "DateTime": {
+        "value": "2024-06-06T18:11:37Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Ref Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:09.304Z",
+    "width": 127,
+    "height": 127,
+    "sha256": "857f674f8f5334dfad2bea57fef701c8efbd4a83b509ec242e606cf4bafa08a7",
+    "bytes": 30355
+  },
+  {
+    "name": "Lightkeeper",
+    "id": "lightkeeper",
+    "file": "File:Lightkeeper Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:Lightkeeper_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/b/b1/Lightkeeper_Portrait.png/revision/latest?cb=20230120170122",
+    "metadata": {
+      "DateTime": {
+        "value": "2023-01-20T17:01:22Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "Lightkeeper Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:09.335Z",
+    "width": 127,
+    "height": 127,
+    "sha256": "cf821f5c29dfa926f2e32ddb4af1da37f3d2cb8f63e19304e56abe2f5f1e67fb",
+    "bytes": 29425
+  },
+  {
+    "name": "BTR Driver",
+    "id": "btr-driver",
+    "file": "File:BTR Driver Portrait.png",
+    "source": "https://escapefromtarkov.fandom.com/wiki/File:BTR_Driver_Portrait.png",
+    "image_url": "https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/images/3/35/BTR_Driver_Portrait.png/revision/latest?cb=20241225203402",
+    "metadata": {
+      "DateTime": {
+        "value": "2024-12-25T20:34:02Z",
+        "source": "mediawiki-metadata",
+        "hidden": ""
+      },
+      "ObjectName": {
+        "value": "BTR Driver Portrait",
+        "source": "mediawiki-metadata"
+      }
+    },
+    "retrieved_at": "2026-12-26T22:19:09.365Z",
+    "width": 127,
+    "height": 127,
+    "sha256": "2baa4a203a844d85ccf1aa3e38367b2443777e1d690dd479993cdc2dee26b6d6",
+    "bytes": 23261
+  }
+]

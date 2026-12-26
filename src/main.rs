@@ -8,6 +8,7 @@ mod reference;
 mod search;
 mod storage;
 mod theme;
+mod traders;
 mod updater;
 
 use eframe::egui;
@@ -147,6 +148,7 @@ impl eframe::App for Tracker {
                 };
             }
         });
+        self.updater.tick(ctx);
         let previous_page = self.page;
         let mut opened_maps = false;
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
@@ -174,7 +176,6 @@ impl eframe::App for Tracker {
                     }
                 });
                 ui.separator();
-                self.updater.button(ui);
                 if ui
                     .add(egui::Button::new("Missions").selected(self.page == Page::Missions))
                     .clicked()
@@ -223,9 +224,6 @@ impl eframe::App for Tracker {
 
         egui::TopBottomPanel::bottom("storage").show(ctx, |ui| {
             ui.label(&self.message);
-            if !self.updater.status.is_empty() {
-                ui.label(&self.updater.status);
-            }
             ui.small(format!("Save location: {}", self.path.display()));
             ui.horizontal_wrapped(|ui| {
                 ui.label("Backup file path");
@@ -261,6 +259,7 @@ impl eframe::App for Tracker {
                 ui.heading("Settings");
                 ui.add_enabled_ui(!self.blocked, |ui| {
                     let query=self.search.to_lowercase();
+                    if "startup launch update version release".contains(&query) {ui.heading("Updates");ui.label(format!("Installed version {}",env!("CARGO_PKG_VERSION")));self.updater.button(ui);ui.separator();}
                     if "appearance light dark theme".contains(&query) {ui.horizontal(|ui| {
                         ui.label("Appearance");
                         self.dirty |= ui.selectable_value(&mut self.state.settings.dark_mode, false, "Light").changed();
@@ -290,7 +289,7 @@ impl eframe::App for Tracker {
                         ui.add_space(14.0); ui.strong(title); ui.label(body);
                     }
                     ui.add_space(14.0);
-                    ui.small("Unofficial companion. No game process access, account login, telemetry, or background network requests.");
+                    ui.small("Unofficial companion. No game process access, account login, or telemetry. One update check runs at launch; downloads and installation require confirmation.");
                 });
                 return;
             }

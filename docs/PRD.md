@@ -38,3 +38,8 @@ Explicit numeric mission objectives use saved bounded counters with plus/minus b
 
 ## Manual GitHub updater
 The explicit Update button authorizes a latest-stable GitHub check, verified download, install, and restart. Persist progress before closing; if a save fails, keep the app open. Require a prepared installer handshake before restart, keep an executable backup, and roll back on replacement/startup failure. Never access game processes or modify profile data from the installer. Publish versioned packages using the package script and matching stable release tags. No polling or downloads occur during ordinary idle use.
+
+## Update confirmation and local trader imagery
+Supersedes the manual-check-only policy: run exactly one asynchronous metadata-only update check at launch, prompt if a newer stable release is installable, and require explicit confirmation before downloading/installing. Keep manual checks in Settings. Later must not start any download, installer, or restart. Failures must not block ordinary app use.
+
+Embed and cache local trader portraits with small bounded dimensions. Complete and Active cards require green/red semantic treatment with text labels. Hideout checkbox icons and wrapping text must remain horizontally inside their bounded scroller at maximum supported text size.

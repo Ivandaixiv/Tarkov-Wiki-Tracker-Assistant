@@ -39,3 +39,10 @@ Show labeled X (total damage) and Y (penetration) axes with a consistent linear 
 Construction cards are exactly 340 pixels high with equal column widths. Header/current level/completion stay above a bounded details scroller. All recipe/history content remains clipped to its own card. Fully complete stations move into a separate Completed section with Max level and reopening controls.
 
 Update is a visible navbar action. Its tooltip explains download/install/restart. Status text reports checking, verified readiness, save errors, and helper failure. Do not add automatic checks or continuous idle animation.
+
+## Status and portrait treatment
+Complete mission/construction cards use muted green fills, borders, and labels. Active missions and unfinished construction cards use red. Planned missions stay neutral, and textual statuses preserve meaning without relying on color. Trader cards include small local portraits with progress summaries and remain whole-card click targets.
+
+Scrollable checkbox rows have a reserved icon cell, a wrapping label, and inner padding. Clicking the label toggles the same checkbox; the icon remains inside the viewport at narrow widths and large text sizes. Fully completed station cards remain in Completed.
+
+Updates moved from the navbar to Settings. A metadata-only launch check may show an Update available prompt, with Update and restart / Later. Downloads begin only after approval. Checking errors do not interrupt launch, and approval shows progress/error feedback.

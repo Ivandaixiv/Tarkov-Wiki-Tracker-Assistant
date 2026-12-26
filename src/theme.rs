@@ -37,3 +37,44 @@ pub fn visuals(dark: bool) -> egui::Visuals {
     visuals.selection.bg_fill = active;
     visuals
 }
+
+pub fn status_fill(status: crate::model::Status, dark: bool) -> egui::Color32 {
+    use crate::model::Status;
+    match (status, dark) {
+        (Status::Complete, true) => egui::Color32::from_rgb(23, 62, 43),
+        (Status::Complete, false) => egui::Color32::from_rgb(221, 243, 230),
+        (Status::Active, true) => egui::Color32::from_rgb(72, 32, 37),
+        (Status::Active, false) => egui::Color32::from_rgb(253, 229, 231),
+        (Status::Planned, true) => egui::Color32::from_rgb(43, 64, 87),
+        (Status::Planned, false) => egui::Color32::from_rgb(210, 226, 243),
+    }
+}
+pub fn status_text(status: crate::model::Status, dark: bool) -> egui::Color32 {
+    use crate::model::Status;
+    match (status, dark) {
+        (Status::Complete, true) => egui::Color32::from_rgb(112, 216, 155),
+        (Status::Complete, false) => egui::Color32::from_rgb(26, 105, 58),
+        (Status::Active, true) => egui::Color32::from_rgb(246, 144, 152),
+        (Status::Active, false) => egui::Color32::from_rgb(153, 30, 46),
+        (Status::Planned, true) => egui::Color32::from_rgb(224, 233, 246),
+        (Status::Planned, false) => egui::Color32::from_rgb(28, 47, 73),
+    }
+}
+pub fn status_stroke(status: crate::model::Status, dark: bool) -> egui::Stroke {
+    egui::Stroke::new(1.4_f32, status_text(status, dark))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn completion_and_active_colors_have_clear_semantics_in_both_themes() {
+        for dark in [true, false] {
+            let green = status_fill(crate::model::Status::Complete, dark);
+            let red = status_fill(crate::model::Status::Active, dark);
+            assert!(green.g() > green.r());
+            assert!(red.r() > red.g());
+            assert_ne!(green, red);
+        }
+    }
+}

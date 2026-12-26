@@ -35,3 +35,6 @@ The application must open bundled reference maps inside the native UI without re
 Provide local ammunition statistics from EFT Ammo with a native armor-class comparison and damage/penetration chart. Provide a source-labeled headset comparison for approximate range and ambience rating. Keep different test datasets separate and do not invent missing measurements. The reference tab must work offline and avoid idle animation/network overhead.
 
 Explicit numeric mission objectives use saved bounded counters with plus/minus buttons and a leading current/target label. Non-numeric tasks retain checkboxes. Found-in-raid requirements receive subtle emphasis. Completed legacy progress and profile separation must survive migration, import, and catalog refresh.
+
+## Manual GitHub updater
+The explicit Update button authorizes a latest-stable GitHub check, verified download, install, and restart. Persist progress before closing; if a save fails, keep the app open. Require a prepared installer handshake before restart, keep an executable backup, and roll back on replacement/startup failure. Never access game processes or modify profile data from the installer. Publish versioned packages using the package script and matching stable release tags. No polling or downloads occur during ordinary idle use.

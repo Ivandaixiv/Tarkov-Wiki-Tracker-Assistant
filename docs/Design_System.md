@@ -32,3 +32,10 @@ Use contrasting button fills, one-pixel borders, generous padding, and explicit 
 One navbar search field serves the current view. Typing outside an editor focuses it; do not steal typing from editable fields. Switching navbar tabs clears search. Keep search when selecting a trader, focusing a mission, switching reference subviews, or choosing a caliber.
 
 Caliber selection uses a compact grid (up to six columns) with a separate All calibers button and a Caliber menu return action. Ammo names are drawn directly on the scatter plot. Collision-spaced labels have thin connector lines. Large comparison sets scroll rather than dropping names; one caliber remains compact.
+
+## Fixed chart and construction layout
+Show labeled X (total damage) and Y (penetration) axes with a consistent linear unit scale. Outliers extend the chart sideways; they must not change the pixel distance between ordinary ammunition points.
+
+Construction cards are exactly 340 pixels high with equal column widths. Header/current level/completion stay above a bounded details scroller. All recipe/history content remains clipped to its own card. Fully complete stations move into a separate Completed section with Max level and reopening controls.
+
+Update is a visible navbar action. Its tooltip explains download/install/restart. Status text reports checking, verified readiness, save errors, and helper failure. Do not add automatic checks or continuous idle animation.

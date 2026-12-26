@@ -24,8 +24,8 @@ struct Layout {
 
 impl AmmoChart {
     pub fn show(&mut self, ui: &mut egui::Ui, rows: &[&Ammo]) {
-        ui.label("Damage → / Penetration ↑ · Every point is labeled · Scroll to explore");
-        ui.small("X uses total pellet damage. A single caliber gives a compact chart; All calibers uses a larger scrollable canvas to keep names readable.");
+        ui.label("X axis: Damage (total HP) · Y axis: Penetration power · Scroll sideways for high-damage rounds");
+        ui.small("Fixed linear scale: 6 pixels per damage, 7 per penetration point. The 40mm round extends the canvas instead of squeezing other ammunition. Every point remains labeled.");
         let font = egui::TextStyle::Small.resolve(ui.style());
         let plotted = rows
             .iter()
@@ -35,11 +35,7 @@ impl AmmoChart {
             ui.label("No ammunition matches this search.");
             return;
         }
-        let size = egui::vec2(
-            ui.available_width()
-                .max(if plotted > 40 { 1400.0 } else { 700.0 }),
-            (plotted as f32 * font.size * 0.9 + 100.0).max(400.0),
-        );
+        let size = chart_size(rows);
         let color = ui.visuals().text_color();
         let mut hash = std::collections::hash_map::DefaultHasher::new();
         size.x.to_bits().hash(&mut hash);
@@ -67,33 +63,51 @@ impl AmmoChart {
                 let offset = rect.min.to_vec2();
                 let painter = ui.painter_at(rect);
                 let plot = plot_rect(size).translate(offset);
-                for tick in 0..=5 {
-                    let fraction = tick as f32 / 5.0;
-                    let x = egui::lerp(plot.x_range(), fraction);
-                    let y = egui::lerp(plot.y_range(), 1.0 - fraction);
+                let stroke = egui::Stroke::new(1.4_f32, color);
+                painter.line_segment([plot.left_top(), plot.left_bottom()], stroke);
+                painter.line_segment([plot.left_bottom(), plot.right_bottom()], stroke);
+                for damage in (0..=layout.max_damage as u32).step_by(100) {
+                    let x = plot.left() + damage as f32 * DAMAGE_PIXELS;
                     painter.line_segment(
                         [egui::pos2(x, plot.top()), egui::pos2(x, plot.bottom())],
-                        ui.visuals().widgets.noninteractive.bg_stroke,
-                    );
-                    painter.line_segment(
-                        [egui::pos2(plot.left(), y), egui::pos2(plot.right(), y)],
                         ui.visuals().widgets.noninteractive.bg_stroke,
                     );
                     painter.text(
                         egui::pos2(x, plot.bottom() + 8.0),
                         egui::Align2::CENTER_TOP,
-                        format!("{:.0}", layout.max_damage * fraction),
-                        font.clone(),
-                        color,
-                    );
-                    painter.text(
-                        egui::pos2(plot.left() - 7.0, y),
-                        egui::Align2::RIGHT_CENTER,
-                        format!("{:.0}", layout.max_pen * fraction),
+                        damage,
                         font.clone(),
                         color,
                     );
                 }
+                for pen in (0..=layout.max_pen as u32).step_by(20) {
+                    let y = plot.bottom() - pen as f32 * PEN_PIXELS;
+                    painter.line_segment(
+                        [egui::pos2(plot.left(), y), egui::pos2(plot.right(), y)],
+                        ui.visuals().widgets.noninteractive.bg_stroke,
+                    );
+                    painter.text(
+                        egui::pos2(plot.left() - 7.0, y),
+                        egui::Align2::RIGHT_CENTER,
+                        pen,
+                        font.clone(),
+                        color,
+                    );
+                }
+                painter.text(
+                    egui::pos2(plot.left(), rect.top() + 2.0),
+                    egui::Align2::LEFT_TOP,
+                    "Y: Penetration",
+                    font.clone(),
+                    color,
+                );
+                painter.text(
+                    egui::pos2(plot.left() + 260.0, plot.bottom() + 35.0),
+                    egui::Align2::CENTER_TOP,
+                    "X: Damage (total HP)",
+                    font.clone(),
+                    color,
+                );
                 let mut hovered = None;
                 let mut nearest = 10.0;
                 for label in &layout.labels {
@@ -132,10 +146,31 @@ impl AmmoChart {
             });
     }
 }
+const DAMAGE_PIXELS: f32 = 6.0;
+const PEN_PIXELS: f32 = 7.0;
+fn axis_limits(rows: &[&Ammo]) -> (f32, f32) {
+    let damage = rows
+        .iter()
+        .filter_map(|a| a.damage_total)
+        .fold(200.0_f32, f32::max);
+    let pen = rows
+        .iter()
+        .filter_map(|a| a.penetration)
+        .fold(120.0_f32, f32::max);
+    ((damage / 100.0).ceil() * 100.0, (pen / 20.0).ceil() * 20.0)
+}
+fn chart_size(rows: &[&Ammo]) -> egui::Vec2 {
+    let (damage, pen) = axis_limits(rows);
+    egui::vec2(
+        48.0 + damage * DAMAGE_PIXELS + 270.0,
+        25.0 + pen * PEN_PIXELS + 70.0,
+    )
+}
+
 fn plot_rect(size: egui::Vec2) -> egui::Rect {
     egui::Rect::from_min_max(
         egui::pos2(48.0, 25.0),
-        egui::pos2(size.x - 270.0, size.y - 40.0),
+        egui::pos2(size.x - 270.0, size.y - 70.0),
     )
 }
 fn build_layout(
@@ -146,28 +181,19 @@ fn build_layout(
     color: egui::Color32,
     key: u64,
 ) -> Layout {
-    let max_damage = rows
-        .iter()
-        .filter_map(|a| a.damage_total)
-        .fold(1.0_f32, f32::max)
-        * 1.05;
-    let max_pen = rows
-        .iter()
-        .filter_map(|a| a.penetration)
-        .fold(1.0_f32, f32::max)
-        * 1.05;
+    let (max_damage, max_pen) = axis_limits(rows);
     let plot = plot_rect(size);
     let bounds = egui::Rect::from_min_max(
         egui::pos2(4.0, 4.0),
-        egui::pos2(size.x - 4.0, size.y - 42.0),
+        egui::pos2(size.x - 4.0, size.y - 72.0),
     );
     let multiple = rows.iter().any(|a| a.caliber != rows[0].caliber);
     let mut labels = Vec::new();
     for (row, ammo) in rows.iter().enumerate() {
         if let (Some(damage), Some(pen)) = (ammo.damage_total, ammo.penetration) {
             let point = egui::pos2(
-                plot.left() + damage / max_damage * plot.width(),
-                plot.bottom() - pen / max_pen * plot.height(),
+                plot.left() + damage * DAMAGE_PIXELS,
+                plot.bottom() - pen * PEN_PIXELS,
             );
             let name = if multiple {
                 format!("{} ({})", ammo.name, ammo.caliber)
@@ -251,7 +277,7 @@ mod tests {
         for size in [13.0, 21.0] {
             let _ = ctx.run(egui::RawInput::default(), |ctx| {
                 egui::CentralPanel::default().show(ctx, |ui| {
-                    let dimensions = egui::vec2(1400.0, rows.len() as f32 * size * 0.9 + 100.0);
+                    let dimensions = chart_size(&rows);
                     let layout = build_layout(
                         ui,
                         &rows,
@@ -281,5 +307,21 @@ mod tests {
                 });
             });
         }
+    }
+    #[test]
+    fn grenade_extends_scroll_width_without_compressing_regular_rounds() {
+        let data = super::super::snapshot().unwrap();
+        let all: Vec<&Ammo> = data.ammo.iter().collect();
+        let regular: Vec<&Ammo> = all
+            .iter()
+            .copied()
+            .filter(|a| a.damage_total.unwrap_or(0.0) < 1000.0)
+            .collect();
+        assert!(chart_size(&all).x > 14000.0);
+        assert!(chart_size(&regular).x < 5000.0);
+        let x_all = plot_rect(chart_size(&all)).left() + 60.0 * DAMAGE_PIXELS;
+        let x_regular = plot_rect(chart_size(&regular)).left() + 60.0 * DAMAGE_PIXELS;
+        assert_eq!(x_all, x_regular);
+        assert_eq!(axis_limits(&all).1, 120.0);
     }
 }

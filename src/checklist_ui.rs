@@ -10,7 +10,7 @@ fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
                 .changed();
         }
     });
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
         ui.label("Map / trader / station");
         *dirty |= ui.text_edit_singleline(&mut entry.location).changed();
     });
@@ -111,78 +111,127 @@ pub fn checklist(
     if kind == Kind::Mission {
         missions(ui, profile, &query, dirty, view, maps);
     } else {
-        let columns = if ui.available_width() >= 900.0 {
-            3
-        } else if ui.available_width() >= 580.0 {
-            2
-        } else {
-            1
-        };
-        let width = (ui.available_width() - 16.0 * (columns - 1) as f32) / columns as f32;
-        egui::Grid::new("station_cards")
-            .num_columns(columns)
-            .spacing([16.0, 16.0])
-            .show(ui, |ui| {
-                let mut count = 0;
-                for (station, indices) in model::station_levels(profile) {
-                    if !station.to_lowercase().contains(&query) {
-                        continue;
-                    }
-                    ui.allocate_ui_with_layout(
-                        egui::vec2(width, 0.0),
-                        egui::Layout::top_down(egui::Align::Min),
-                        |ui| {
-                            ui.set_width(width);
-                            egui::Frame::group(ui.style()).show(ui, |ui| {
-                                ui.set_width((width - 20.0).max(100.0));
-                                ui.heading(&station);
-                                let current = indices
-                                    .iter()
-                                    .copied()
-                                    .find(|i| profile.entries[*i].status != Status::Complete);
-                                if let Some(index) = current {
-                                    let entry = &mut profile.entries[index];
-                                    ui.strong(&entry.title);
-                                    let mut complete = false;
-                                    if ui.checkbox(&mut complete, "Upgrade complete").changed() {
-                                        entry.status = Status::Complete;
-                                        *dirty = true;
-                                    }
-                                    egui::CollapsingHeader::new("Upgrade recipe and requirements")
-                                        .id_salt(entry.id)
-                                        .default_open(true)
-                                        .show(ui, |ui| {
-                                            details(ui, entry, dirty);
-                                        });
-                                } else {
-                                    ui.strong("Max level");
-                                }
-                                egui::CollapsingHeader::new("All levels / undo completion")
-                                    .id_salt((&station, "history"))
-                                    .show(ui, |ui| {
-                                        for index in &indices {
-                                            let entry = &mut profile.entries[*index];
-                                            let mut complete = entry.status == Status::Complete;
-                                            if ui.checkbox(&mut complete, &entry.title).changed() {
-                                                entry.status = if complete {
-                                                    Status::Complete
-                                                } else {
-                                                    Status::Planned
-                                                };
-                                                *dirty = true;
-                                            }
-                                        }
-                                    });
-                            });
-                        },
-                    );
-                    count += 1;
-                    if count % columns == 0 {
-                        ui.end_row();
-                    }
-                }
-            });
+        let (active, completed) = construction_sections(profile, &query);
+        ui.heading(format!("Construction / {} stations", active.len()));
+        construction_grid(ui, profile, &active, dirty, "active");
+        ui.add_space(16.0);
+        ui.heading(format!("Completed / {} stations", completed.len()));
+        if completed.is_empty() {
+            ui.small("Fully completed stations will appear here.");
+        }
+        construction_grid(ui, profile, &completed, dirty, "completed");
     }
+}
+
+type Station = (String, Vec<usize>);
+const STATION_CARD_HEIGHT: f32 = 340.0;
+fn construction_sections(profile: &Profile, query: &str) -> (Vec<Station>, Vec<Station>) {
+    model::station_levels(profile)
+        .into_iter()
+        .filter(|(name, _)| name.to_lowercase().contains(query))
+        .partition(|(_, indices)| {
+            indices
+                .iter()
+                .any(|i| profile.entries[*i].status != Status::Complete)
+        })
+}
+fn construction_grid(
+    ui: &mut egui::Ui,
+    profile: &mut Profile,
+    stations: &[Station],
+    dirty: &mut bool,
+    id: &str,
+) -> Vec<egui::Rect> {
+    let columns = if ui.available_width() >= 900.0 {
+        3
+    } else if ui.available_width() >= 580.0 {
+        2
+    } else {
+        1
+    };
+    let width = (ui.available_width() - 16.0 * (columns - 1) as f32) / columns as f32;
+    let mut bounds = Vec::new();
+    if stations.is_empty() {
+        return bounds;
+    }
+    let rows = stations.len().div_ceil(columns);
+    let height = rows as f32 * STATION_CARD_HEIGHT + (rows - 1) as f32 * 16.0;
+    let (area, _) = ui.allocate_exact_size(
+        egui::vec2(ui.available_width(), height),
+        egui::Sense::hover(),
+    );
+    for (count, (name, indices)) in stations.iter().enumerate() {
+        let rect = egui::Rect::from_min_size(
+            area.min
+                + egui::vec2(
+                    (count % columns) as f32 * (width + 16.0),
+                    (count / columns) as f32 * (STATION_CARD_HEIGHT + 16.0),
+                ),
+            egui::vec2(width, STATION_CARD_HEIGHT),
+        );
+        bounds.push(rect);
+        ui.painter().rect(
+            rect,
+            5.0,
+            ui.visuals().faint_bg_color,
+            ui.visuals().widgets.noninteractive.bg_stroke,
+        );
+        let inner = rect.shrink(10.0);
+        let mut card = ui.new_child(
+            egui::UiBuilder::new()
+                .max_rect(inner)
+                .layout(egui::Layout::top_down(egui::Align::Min)),
+        );
+        card.set_clip_rect(inner.intersect(ui.clip_rect()));
+        card.push_id(("station", id, name), |ui| {
+            ui.heading(name);
+            let current = indices
+                .iter()
+                .copied()
+                .find(|i| profile.entries[*i].status != Status::Complete);
+            if let Some(index) = current {
+                ui.strong(&profile.entries[index].title);
+                let mut complete = false;
+                if ui.checkbox(&mut complete, "Upgrade complete").changed() {
+                    profile.entries[index].status = Status::Complete;
+                    *dirty = true;
+                }
+            } else {
+                ui.strong("Max level");
+            }
+            egui::ScrollArea::vertical()
+                .id_salt(("station_details", name))
+                .max_height(ui.available_height().max(50.0))
+                .auto_shrink([false, false])
+                .show(ui, |ui| {
+                    if let Some(index) = current {
+                        details(ui, &mut profile.entries[index], dirty);
+                    }
+                    egui::CollapsingHeader::new("All levels / undo completion").show(ui, |ui| {
+                        for index in indices {
+                            let entry = &mut profile.entries[*index];
+                            let mut complete = entry.status == Status::Complete;
+                            if ui.checkbox(&mut complete, &entry.title).changed() {
+                                entry.status = if complete {
+                                    Status::Complete
+                                } else {
+                                    Status::Planned
+                                };
+                                *dirty = true;
+                            }
+                            if current.is_none() {
+                                egui::CollapsingHeader::new("Recipe")
+                                    .id_salt(entry.id)
+                                    .show(ui, |ui| {
+                                        details(ui, entry, dirty);
+                                    });
+                            }
+                        }
+                    });
+                });
+        });
+    }
+    bounds
 }
 
 #[derive(Default)]
@@ -689,5 +738,61 @@ mod tests {
         );
         assert_eq!(view.trader.as_deref(), Some("BTR Driver"));
         assert!(!dirty);
+    }
+    #[test]
+    fn construction_cards_have_fixed_nonoverlapping_bounds_and_completed_stations_move_sections() {
+        let mut state = crate::model::State::default();
+        crate::catalog::install(&mut state).unwrap();
+        let profile = &mut state.profiles[0];
+        for entry in profile
+            .entries
+            .iter_mut()
+            .filter(|entry| entry.location == "Workbench")
+        {
+            entry.status = Status::Complete;
+        }
+        let (active, completed) = construction_sections(profile, "");
+        assert!(!active.iter().any(|(name, _)| name == "Workbench"));
+        assert!(completed.iter().any(|(name, _)| name == "Workbench"));
+        let ctx = egui::Context::default();
+        for width in [760.0, 1080.0] {
+            ctx.style_mut(|style| {
+                for font in style.text_styles.values_mut() {
+                    font.size = 26.0;
+                }
+            });
+            let _ = ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(width, 760.0),
+                    )),
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| {
+                        let mut dirty = false;
+                        let rects =
+                            construction_grid(ui, profile, &active, &mut dirty, "test_active");
+                        assert_eq!(rects.len(), active.len());
+                        for (index, rect) in rects.iter().enumerate() {
+                            assert_eq!(rect.height(), STATION_CARD_HEIGHT);
+                            assert!(!rects[..index].iter().any(|other| other.intersects(*rect)));
+                        }
+                        assert!(!dirty);
+                    });
+                },
+            );
+        }
+        let index = completed
+            .iter()
+            .find(|(name, _)| name == "Workbench")
+            .unwrap()
+            .1[0];
+        profile.entries[index].status = Status::Planned;
+        assert!(construction_sections(profile, "")
+            .0
+            .iter()
+            .any(|(name, _)| name == "Workbench"));
     }
 }

@@ -26,3 +26,6 @@ Commit Cargo.lock after the first authorized dependency resolution, then use loc
 Keep maps offline, lazy-loaded, and bounded to one active texture. Regenerate assets only with explicit source review and preserve creator attribution. Map changes require decoding/dimension tests. Mission cards and the all-missions list must remain available with bounded pagination.
 
 After completing each feature, include copyable Git commands in the report. Providing commands does not authorize executing commits or pushes.
+
+## Update releases
+Manual GitHub updates are the scoped exception to offline runtime behavior. Keep all update checks user-triggered. Match Cargo.toml version, stable release tag, and the package script's release.json manifest. Verify downloads and preserve rollback; never change profile files in updater helpers. Run scripts/test-update.ps1 (also included in the check script) after updater changes. Do not publish a release without authorization.

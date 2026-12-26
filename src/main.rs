@@ -8,6 +8,7 @@ mod reference;
 mod search;
 mod storage;
 mod theme;
+mod updater;
 
 use eframe::egui;
 use model::{Kind, State, Status};
@@ -26,6 +27,7 @@ struct Tracker {
     mission_view: checklist_ui::MissionView,
     maps: map_viewer::MapViewer,
     reference: reference::ReferenceView,
+    updater: updater::Updater,
     state: State,
     path: PathBuf,
     _lock: std::fs::File,
@@ -80,6 +82,7 @@ impl Tracker {
             mission_view: Default::default(),
             maps: Default::default(),
             reference: Default::default(),
+            updater: Default::default(),
             state,
             path,
             _lock: lock,
@@ -149,7 +152,10 @@ impl eframe::App for Tracker {
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.heading("TARKOV / FIELD LOG");
-                ui.label("Local • Offline • Manual tracking");
+                ui.label(format!(
+                    "Local profiles • v{} • Manual tracking",
+                    env!("CARGO_PKG_VERSION")
+                ));
             });
             ui.horizontal_wrapped(|ui| {
                 ui.label("Profile");
@@ -168,6 +174,7 @@ impl eframe::App for Tracker {
                     }
                 });
                 ui.separator();
+                self.updater.button(ui);
                 if ui
                     .add(egui::Button::new("Missions").selected(self.page == Page::Missions))
                     .clicked()
@@ -216,6 +223,9 @@ impl eframe::App for Tracker {
 
         egui::TopBottomPanel::bottom("storage").show(ctx, |ui| {
             ui.label(&self.message);
+            if !self.updater.status.is_empty() {
+                ui.label(&self.updater.status);
+            }
             ui.small(format!("Save location: {}", self.path.display()));
             ui.horizontal_wrapped(|ui| {
                 ui.label("Backup file path");
@@ -329,6 +339,7 @@ impl eframe::App for Tracker {
                 }
             }
         }
+        self.updater.install_if_ready(ctx, self.dirty);
     }
 }
 

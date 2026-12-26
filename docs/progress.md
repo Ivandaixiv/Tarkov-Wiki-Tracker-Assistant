@@ -1,0 +1,47 @@
+# Progress
+
+## 2026-12-26 initial implementation
+- Inspected an empty workspace; Git and Node are available. Rust/Cargo and a .NET SDK were not found.
+- Normal terminal tool failed at process setup. Used the available Node execution tool for filesystem work and child processes.
+- Added a Rust native journal implementation, independent PvE/PvP profiles, item progress, general guide, local save rotation, validated JSON transfer, and single-instance protection.
+- Added project instructions, setup/product/design/architecture docs, editor settings, check and package scripts, and Windows CI configuration.
+
+## Verification
+Git was initialized without a commit or remote. Both PowerShell scripts passed parser validation. Running the check script stopped correctly with the missing-Rust prerequisite message (exit 1). Source/configuration whitespace and file presence were inspected. Rust formatting, clippy, tests, release compilation, UI behavior, performance, and clean-PC portability are NOT verified because no Rust toolchain is installed. Cargo.lock is intentionally pending real dependency resolution; no fabricated lockfile is supplied. CI has not run.
+
+Git reports a sandbox/account ownership mismatch; inspection used a command-scoped safe.directory override. No global Git setting was changed.
+
+## Next steps
+1. Install the Rust MSVC toolchain and Windows C++ build tools with user authorization.
+2. Authorize dependency resolution; generate and commit Cargo.lock, run cargo fmt, then run the check script and fix any compiler/lint findings.
+3. Run the app and verify startup, both profile states, restart persistence, invalid imports, backup transfer, second-instance rejection, and recovery from malformed/interrupted saves.
+4. Measure idle CPU/working set and run the packaged ZIP on a clean Windows PC.
+5. Confirm game-data source/update preference; implement a verified mission and construction catalog with guide content.
+
+## 2026-12-26 wiki checklist catalog
+Retrieved the Quests and Hideout pages through the public MediaWiki API and saved raw wikitext plus a normalized attributed snapshot. Added 536 mission checklists, all 69 numbered levels found across 27 Hideout modules, and 1,998 checklist lines. Bundled data is installed idempotently in each profile and after backup restoration. Original progress and custom entries remain intact. Added persistent per-objective checkboxes, wiki source links, collapsed entry lists, and catalog regression coverage.
+
+Verification: cargo fmt; scripts/check.ps1 passed format, clippy with warnings denied, all 5 tests, and release checking. Audited 69 extracted levels against 69 numeric level rows in the source. Rust is now installed; earlier bootstrap toolchain limitations are historical. UI interaction and clean-PC testing remain pending. No dependencies added.
+
+Final verification: cargo build --release --locked succeeded and produced target/release/tarkov-tracker.exe (4,918,784 bytes). Final formatting, clippy, all 5 tests, catalog integrity (605 unique source keys), and diff whitespace checks passed. Source API reports CC BY-NC-SA and links to Fandom licensing; attribution reflects that report rather than assuming the older BY-SA license. Runtime UI interaction remains unverified.
+
+## Saved settings and checklist layout
+Implemented saved light/dark mode and text-size settings, trader grouping, external mission/map guide links, and responsive station cards with next-level advancement, max-level state, retained recipes, and undo-completion controls. Existing saves and backups receive appearance defaults and refreshed trader/map metadata without replacing user progress.
+
+Verification: project check script passed format, clippy, 7 tests, and release checking. Added regression coverage for settings round trips, old-save defaults, invalid font sizes, station advancement and recipe preservation, and trader/map metadata migration. Native UI interaction, Windows scaling, and exact objective map pins remain unverified/not implemented respectively.
+
+## Embedded map and mission view increment
+Maps are now built into the executable and viewable offline. The previous external-link-only limitation is superseded. Added 11 location maps, mission directions, location selection, fit/zoom/scroll controls, bounded off-thread decoding, and release of map textures on close. Added trader cards and mission cards while retaining All missions / list. Mission rendering is limited to 18 cards or 50 list rows per page. No save schema or completion semantics changed.
+
+Verification: format, clippy with warnings denied, all 10 tests, release checking, and release compilation passed. Asset tests decoded all 11 maps and verified every catalog map reference is covered, dimensions are at most 2048 per axis, and decoded pixel bytes are at most 16 MiB per image. Headless egui smoke tests rendered trader cards, mission cards, and the all-missions list at 760/1080 widths and 16/26 point text without altering progress. The final executable includes approximately 32.8 MB of encoded maps and is 38,163,456 bytes. Manual native visual verification and measured idle/gameplay CPU/working set remain pending. Maps are reference artwork, not verified per-objective pin layers.
+
+Asset preparation initially received WebP thumbnails despite JPEG/PNG source names. Used already installed Pillow to convert to PNG and constrain dimensions; the application reuses its existing PNG decoder. No system software was installed. Source URLs, revisions, metadata, dimensions, and SHA-256 hashes are retained in data/maps/manifest.json.
+
+## Navbar maps, wheel zoom, and mission focus
+Maps has an independent navbar button. Map wheel input is consumed only over the canvas, zoom is exponential and bounded from 0.02× to 4×, and the world point under the pointer stays anchored. Dragging pans the same texture; zoom never reloads assets. Wheel sensitivity (0.2–3) is saved with backward-compatible defaults in Settings and in the map window.
+
+Trader mission cards default to loyalty tier then the wiki's LL quests-completed requirement, with alphabetical ties and an optional saved Alphabetical override. Unknown tiers follow known tiers; missing counts are shown as unlisted. This sorts stated unlock requirements and does not guarantee in-game availability or enforce all conditions. The refreshed source metadata is in data/mission-unlocks.json, with per-page revision IDs. 298 of 536 missions have explicit tier values. Existing progress survives metadata updates.
+
+Card bodies no longer expand objectives inside the grid. Clicking a card opens a focused detail pane beside a compact, independently scrollable mission list; returning to cards fades out the detail pane. Switching focus uses a 160 ms fade/slide, with redraws requested only while animating. All missions / list remains a paginated alphabetical view.
+
+Verification: format, clippy with warnings denied, all 13 tests, release checking, and release build passed. Added cursor-anchor/zoom-bound tests, tier/count sorting with alphabetical override, old-setting defaults and preference round trips, and focused-mode rendering at both supported widths and text sizes. Native pointer behavior and the visual feel of transitions still need manual Windows verification; rendering was tested headlessly.

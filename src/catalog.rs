@@ -1,0 +1,134 @@
+use crate::model::{Kind, Objective, State};
+use serde::Deserialize;
+
+#[derive(Deserialize)]
+struct Catalog {
+    entries: Vec<CatalogEntry>,
+}
+#[derive(Deserialize)]
+struct CatalogEntry {
+    #[serde(default)]
+    tier: Option<u32>,
+    #[serde(default)]
+    unlock_order: Option<u32>,
+    #[serde(default)]
+    trader: String,
+    #[serde(default)]
+    maps: Vec<String>,
+    key: String,
+    kind: Kind,
+    title: String,
+    location: String,
+    source: String,
+    notes: String,
+    objectives: Vec<String>,
+}
+
+// Stable source keys make repeated startup and backup migration idempotent.
+// Existing entries and their progress are never replaced by a catalog refresh.
+pub fn install(state: &mut State) -> Result<usize, String> {
+    let catalog: Catalog =
+        serde_json::from_str(include_str!("../data/catalog.json")).map_err(|e| e.to_string())?;
+    let mut added = 0;
+    for profile in &mut state.profiles {
+        for item in &catalog.entries {
+            if let Some(entry) = profile
+                .entries
+                .iter_mut()
+                .find(|entry| entry.catalog_key.as_ref() == Some(&item.key))
+            {
+                if entry.trader != item.trader
+                    || entry.maps != item.maps
+                    || entry.tier != item.tier
+                    || entry.unlock_order != item.unlock_order
+                {
+                    entry.tier = item.tier;
+                    entry.unlock_order = item.unlock_order;
+                    entry.trader = item.trader.clone();
+                    entry.maps = item.maps.clone();
+                    added += 1;
+                }
+                continue;
+            }
+            profile.add_entry(item.kind, &item.title)?;
+            let entry = profile
+                .entries
+                .last_mut()
+                .ok_or("Cannot create catalog entry")?;
+            entry.tier = item.tier;
+            entry.unlock_order = item.unlock_order;
+            entry.trader = item.trader.clone();
+            entry.maps = item.maps.clone();
+            entry.catalog_key = Some(item.key.clone());
+            entry.location = item.location.clone();
+            entry.source = item.source.clone();
+            entry.notes = item.notes.clone();
+            entry.objectives = item
+                .objectives
+                .iter()
+                .map(|text| Objective {
+                    text: text.clone(),
+                    complete: false,
+                })
+                .collect();
+            added += 1;
+        }
+    }
+    state.validate()?;
+    Ok(added)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn snapshot_is_complete_and_installs_without_overwriting_progress() {
+        let mut state = State::default();
+        state.profiles[0]
+            .add_entry(Kind::Mission, "My custom task")
+            .unwrap();
+        assert!(install(&mut state).unwrap() > 1000);
+        let entry = state.profiles[0]
+            .entries
+            .iter_mut()
+            .find(|e| e.title == "Debut")
+            .unwrap();
+        assert!(!entry.objectives.is_empty());
+        assert_eq!(entry.trader, "Prapor");
+        assert!(entry.maps.iter().any(|map| map == "Customs"));
+        entry.trader.clear();
+        entry.objectives[0].complete = true;
+        assert_eq!(install(&mut state).unwrap(), 1);
+        assert_eq!(install(&mut state).unwrap(), 0);
+        assert!(
+            state.profiles[0]
+                .entries
+                .iter()
+                .find(|e| e.title == "Debut")
+                .unwrap()
+                .objectives[0]
+                .complete
+        );
+        assert!(
+            !state.profiles[1]
+                .entries
+                .iter()
+                .find(|e| e.title == "Debut")
+                .unwrap()
+                .objectives[0]
+                .complete
+        );
+        let restored: State =
+            serde_json::from_str(&serde_json::to_string(&state).unwrap()).unwrap();
+        assert!(
+            restored.profiles[0]
+                .entries
+                .iter()
+                .find(|e| e.title == "Debut")
+                .unwrap()
+                .objectives[0]
+                .complete
+        );
+        assert!(restored.validate().is_ok());
+    }
+}

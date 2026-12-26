@@ -1,0 +1,2388 @@
+{{Infobox location
+|image              =Banner hideout.png
+|image size         =
+|icon               =
+|type               =
+|prev               =
+|next               =
+|chapter            =
+|enemies            =
+|players            =
+|difficulty         =
+|duration           =
+|notable loot       =
+}}
+
+The '''{{PAGENAME}}''' in ''[[Escape from Tarkov]]'' is the players' home.
+
+==Description==
+The Hideout is initially found as an abandoned and cluttered bomb shelter without any means of sustaining life. The player can build and improve various modules to get access to extra features like crafting stations, additonal storage, a shooting range, a gym and character boosts.
+
+==Notes==
+*Right mouse button in first person view will turn on a flashlight.
+*The Defective wall penalties are additive and mopping will reduce them for the current level. After upgrading the last level, the Defective wall will change into Gym with no penalties applied.
+*The Generator must be active to begin crafting in the Hideout. After the crafting has begun power can be turned off. This will increase the crafting time by more than 14 times.
+**The Lavatory does not require the generator to be active to begin crafting, and it does not increase the crafting time.
+*A list of all the possible crafts is available here: [[Crafts]]
+*Every item crafted in the Hideout will have the [[found in raid]] status.
+*Crafting items improves your [[Crafting |Crafting skill]] which decreases crafting time.
+*Crafting items and upgrading hideout zones improves your [[Hideout Management|Hideout Management skill]] which in return improves bonuses, slot count, and consumption rates.
+*Every 1 fuel resource powers the Hideout for 12 minutes and 38 seconds (25 minutes and 16 seconds with the Solar Power module, also increased with the Hideout Management up to 33 minutes and 41 seconds).
+*The Generator must be running for the Illumination module levels 2 and 3 to work properly. Otherwise, the chosen lighting source will dim and flicker.
+
+==Image Guides==
+[[File:Hideout-Requirements-Items-to-Keep.png|Hideout items to keep|300px|link={{filepath:Hideout-Requirements-Items-to-Keep.png}}]] [[File:Hideout flowchart.png|Hideout flowchart|300px|link={{filepath:Hideout flowchart.png}}]]
+
+==Modules==
+<div class="wds-tabber dealer-tabber">
+<ul class="wds-tabs wds-tabs__wrapper">
+<li class="wds-tabs__tab wds-is-current"><div class="wds-tabs__tab-label">[[File:Air Filtering Unit Portrait.png|36x48px|link=]] Air Filtering Unit</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Bitcoin Farm Portrait.png|45x45px|link=]] Bitcoin Farm</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Booze Generator Portrait.png|40x50px|link=]] Booze Generator</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Cultist Circle Portrait.png|29x51px|link=]] Cultist Circle</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Defective Wall Portrait.png|46x45px|link=]] Defective Wall</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Gear Rack Portrait.png|46x45px|link=]] Gear Rack</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Generator Portrait.png|59x45px|link=]] Generator</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Gym Portrait.png|46x45px|link=]] Gym</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Hall of Fame Portrait.png|47x45px|link=]] Hall of Fame</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Heating Portrait.png|59x45px|link=]] Heating</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Illumination Portrait.png|50x44px|link=]] Illumination</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Intelligence Center Portrait.png|34x40px|link=]] Intelligence Center</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Lavatory Portrait.png|41x53px|link=]] Lavatory</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Library Portrait.png|52x42px|link=]] Library</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Medstation Portrait.png|38x40px|link=]] Medstation</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Nutrition Unit Portrait.png|44x41px|link=]] Nutrition Unit</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Rest Space Portrait.png|50x41px|link=]] Rest Space</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Scav Case Portrait.png|43x43px|link=]] Scav Case</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Security Portrait.png|38x47px|link=]] Security</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Shooting Range Portrait.png|44x45px|link=]] Shooting Range</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Solar Power Portrait.png|31x48px|link=]] Solar Power</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Stash Portrait.png|42x44px|link=]] Stash</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Vents Portrait.png|43x44px|link=]] Vents</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Water Collector Portrait.png|55x43px|link=]] Water Collector</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Weapon Rack Portrait.png|31x47px|link=]] Weapon Rack</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Workbench Portrait.png|44x44px|link=]] Workbench</div></li>
+<li class="wds-tabs__tab"><div class="wds-tabs__tab-label">[[File:Christmas Tree Portrait.png|34x46px|link=]] Christmas Tree</div></li>
+</ul>
+<div class="wds-tab__content wds-is-current">
+{| class="wikitable"
+! colspan=4 | Air Filtering Unit<br/><font color="red">Note:</font> This module needs an [[FP-100 filter absorber]] in order to run.
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 25,000 [[Dollars]]
+* 5 [[Gas mask air filter]] found [[Found in raid|<font color="red">in raid</font>]]
+* 5 [[Military power filter]]
+* 10 [[Military corrugated tube]]
+* Level 3 [[Hideout#Modules|Generator]]
+* Level 3 [[Hideout#Modules|Vents]]
+|
+* Additional [[FP-100 filter absorber]] slots <font color="green">+3</font>
+* Group of skills leveling boost: [[Character skills#Physical|Physical]] <font color="green">+40%</font>
+| 48 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Bitcoin Farm<br/><font color="red">Note:</font> This module needs a [[Graphics card]] in order to run.
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 10 [[T-Shaped plug]]
+* 2 [[VPX Flash Storage Module]]
+* 15 [[Power cord]]
+* 10 [[Power supply unit]] found [[Found in raid|<font color="red">in raid</font>]]
+* 15 [[CPU fan]]
+* Level 2 [[Hideout#Modules|Intelligence Center]]
+|
+* Farm [[Physical Bitcoin]]
+* Additional [[Graphics card]] slots <font color="green">+10</font>
+| 34 hours
+|-
+!2
+|
+* 15 [[CPU fan]]
+* 10 [[Power supply unit]]
+* 15 [[Printed circuit board]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Phase control relay]]
+* 5 [[Military power filter]]
+* Level 3 [[Hideout#Modules|Generator]]
+|
+* Farm [[Physical Bitcoin]]
+* Additional [[Graphics card]] slots <font color="green">+15</font> (25 in total)
+| 50 hours
+|-
+!3
+|
+* 25 [[CPU fan]] found [[Found in raid|<font color="red">in raid</font>]]
+* 15 [[Silicone tube]]
+* 10 [[Electric motor]]
+* 10 [[Pressure gauge]]
+* 2 [[6-STEN-140-M military battery]]
+* Level 1 [[Hideout#Modules|Solar Power]]
+* Level 3 [[Hideout#Modules|Water Collector]]
+|
+* Farm [[Physical Bitcoin]]
+* Additional [[Graphics card]] slots <font color="green">+25</font> (50 in total)
+| 106 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Booze Generator
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 5 [[Metal spare parts]]
+* 2 [[Pressure gauge]] found [[Found in raid|<font color="red">in raid</font>]]
+* 5 [[Radiator helix]]
+* 10 [[Silicone tube]]
+* 1 [[Pipe grip wrench]] found [[Found in raid|<font color="red">in raid</font>]]
+* 2 [[Analog thermometer]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Corrugated hose]]
+* Level 3 [[Hideout#Modules|Water Collector]]
+* Level 3 [[Hideout#Modules|Nutrition Unit]]
+|
+* Craft [[Bottle of Fierce Hatchling moonshine]]
+| 48 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Cultist Circle
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* Owning "The Unheard" game edition
+Or
+* 1 [[PAID AntiRoach spray]] found [[Found in raid|<font color="red">in raid</font>]]
+* 5 [[Light bulb]] found [[Found in raid|<font color="red">in raid</font>]]
+* 3 [[Can of white salt]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[SurvL Survivor Lighter]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Construction measuring tape]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[WI-FI Camera]]
+* Level 1 [[Hideout#Modules|Security]]
+|
+* Ability to sacrifice up to 5 items in a 9x6 grid to receive gifts
+* Additional [[Sacred Amulet]] sacrifice slots <font color="green">+1</font>
+| 6 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Defective Wall
+|-
+!Level
+!Requirements: Current
+!Function: Additive
+!Construction Time
+|-
+!1
+|
+* Level 1 [[Hideout#Modules|Medstation]]
+* Level 1 [[Hideout#Modules|Water Collector]]
+* Wait ~30 minutes after construction
+| None
+| Instant
+|-
+!2
+|
+* Optional Task:
+* 1 [[Fleece fabric]]
+* Mop the floor for 2 mins to reduce penalties. Effects:
+** Fuel consumption <font color="green">-2%</font>
+** Energy regeneration rate <font color="green">+1.2 EP/hr</font>
+** Health regeneration rate <font color="green">+9.1 HP/hr</font>
+** Additional Raid EXP <font color="green">+2%</font>
+** Group of skills leveling boost: [[Character skills#Physical|Physical]] <font color="green">+2%</font>
+|
+* Fuel consumption <font color="red">+5%</font>
+* Energy regeneration rate <font color="red">-3 EP/hr</font>
+* Health regeneration rate <font color="red">-22.8 HP/hr</font>
+* Additional Raid EXP <font color="red">-3%</font>
+* Group of skills leveling boost: [[Character skills#Physical|Physical]] <font color="red">-3%</font>
+| 12 hours
+|-
+!3
+|
+* Optional Task:
+* 1 [[Fleece fabric]]
+* Mop the floor for 5 mins to reduce penalties. Effects:
+** Fuel consumption <font color="green">-5%</font>
+** Energy regeneration rate <font color="green">+3 EP/hr</font>
+** Health regeneration rate <font color="green">+22.8 HP/hr</font>
+** Additional Raid EXP <font color="green">+3%</font>
+** Group of skills leveling boost: [[Character skills#Physical|Physical]] <font color="green">+3%</font>
+|
+* Fuel consumption <font color="red">+5%</font>
+* Energy regeneration rate <font color="red">-3 EP/hr</font>
+* Health regeneration rate <font color="red">-22.8 HP/hr</font>
+* Additional Raid EXP <font color="red">-3%</font>
+* Group of skills leveling boost: [[Character skills#Physical|Physical]] <font color="red">-3%</font> 
+| 24 hours
+|-
+!4
+|
+* 1 [[Fierce Blow sledgehammer]]
+* Optional Task:
+* 1 [[Fleece fabric]]
+* Mop the floor for 5 mins to reduce penalties. Effects:
+** Fuel consumption <font color="green">-8%</font>
+** Energy regeneration rate <font color="green">+4.8 EP/hr</font>
+** Health regeneration rate <font color="green">+35.6 HP/hr</font>
+** Additional Raid EXP <font color="green">+5%</font>
+** Group of skills leveling boost: [[Character skills#Physical|Physical]] <font color="green">+5%</font>
+|
+* Fuel consumption <font color="red">+5%</font>
+* Energy regeneration rate <font color="red">-3 EP/hr</font>
+* Health regeneration rate <font color="red">-22.8 HP/hr</font>
+* Additional Raid EXP <font color="red">-3%</font>
+* Group of skills leveling boost: [[Character skills#Physical|Physical]] <font color="red">-3%</font>
+| 3 hours
+|-
+!5
+|
+* 1 [[Metal cutting scissors]]
+* 1 [[Toolset]]
+* Optional Task:
+* 1 [[Fleece fabric]]
+* Mop the floor for 5 mins to reduce penalties. Effects:
+** Fuel consumption <font color="green">-10%</font>
+** Energy regeneration rate <font color="green">+6 EP/hr</font>
+** Health regeneration rate <font color="green">+45.7 HP/hr</font>
+** Additional Raid EXP <font color="green">+6%</font>
+** Group of skills leveling boost: [[Character skills#Physical|Physical]] <font color="green">+6%</font>
+|
+* Fuel consumption <font color="red">+5%</font>
+* Energy regeneration rate <font color="red">-3 EP/hr</font>
+* Health regeneration rate <font color="red">-22.8 HP/hr</font>
+* Additional Raid EXP <font color="red">-3%</font>
+* Group of skills leveling boost: [[Character skills#Physical|Physical]] <font color="red">-3%</font>
+| 3 hours
+|-
+!6
+|
+* 2 [[Corrugated hose]]
+* 1 [[Duct tape]]
+* 1 [[Toolset]]
+* 1 [[Pliers Elite]]
+* 5 [[Metal spare parts]]
+* 1 [[Xenomorph sealing foam]]
+* 2 [[Bundle of wires]]
+* 2 [[Light bulb]]
+|
+* Fuel consumption <font color="green">-20%</font>
+* Energy regeneration rate <font color="green">+12 EP/hr</font>
+* Health regeneration rate <font color="green">+91.4 HP/hr</font>
+* Additional Raid EXP <font color="green">+12%</font>
+* Group of skills leveling boost: [[Character skills#Physical|Physical]] <font color="green">+12%</font>
+| 12 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Gear Rack
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 300,000 [[Roubles]]
+* 1 [[Electric drill]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Sewing kit]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Awl]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Leatherman Multitool]]
+* 15 [[Bolts]]
+* 10 [[Fleece fabric]]
+* 8 [[Energy-saving lamp]]
+* [[Ragman]] LL2
+* Level 6 [[Hideout#Modules|Defective Wall]]
+* Level 2 [[Hideout#Modules|Illumination]]
+|
+* Ability to display equipment on a mannequin
+| 6 hours
+|-
+!2
+|
+* 800,000 [[Roubles]]
+* 1 [[Electric drill]] found [[Found in raid|<font color="red">in raid</font>]]
+* 5 [[Duct tape]]
+* 5 [[Shustrilo sealing foam]]
+* 8 [[Pack of nails]]
+* 12 [[Energy-saving lamp]]
+* 10 [[Aramid fiber fabric]]
+* 1 [[Wrench]] found [[Found in raid|<font color="red">in raid</font>]]
+* [[Ragman]] LL3
+* Level 1 [[Hideout#Modules|Hall of Fame]]
+|
+* Additional mannequin <font color="green">+1</font>
+| 12 hours
+|-
+!3
+|
+* 1,200,000 [[Roubles]]
+* 1 [[Body armor repair kit]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Cordura polyamide fabric]]
+* 15 [[Metal spare parts]]
+* 10 [[KEKTAPE duct tape]]
+* 15 [[Energy-saving lamp]]
+* 1 [[Set of files "Master"]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Ratchet wrench]] found [[Found in raid|<font color="red">in raid</font>]]
+* [[Ragman]] LL4
+* Level 2 [[Hideout#Modules|Hall of Fame]]
+|
+* Additional mannequin <font color="green">+1</font>
+| 24 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Generator
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 100,000 [[Roubles]]
+* 1 [[Spark plug]]
+* Level 1 [[Hideout#Modules|Security]]
+|
+* Additional fuel slots <font color="green">+2</font>
+| Instant
+|-
+!2
+|
+* 1 [[Bulbex cable cutter]]
+* 10 [[Phase control relay]]
+* 1 [[Electric motor]]
+* 15 [[Bundle of wires]]
+* Level 1 [[Hideout#Modules|Security]]
+* Level 1 [[Hideout#Modules|Vents]]
+|
+* Additional fuel slots <font color="green">+2</font> (4 in total)
+| 1 hour
+|-
+!3
+|
+* 5 [[Power supply unit]] found [[Found in raid|<font color="red">in raid</font>]]
+* 12 [[Phase control relay]]
+* 3 [[Electric motor]] found [[Found in raid|<font color="red">in raid</font>]]
+* 16 [[Spark plug]]
+* 10 [[Metal spare parts]]
+* Level 3 [[Hideout#Modules|Security]]
+* Level 3 [[Hideout#Modules|Vents]]
+|
+* Additional fuel slots <font color="green">+2</font> (6 in total)
+| 16 hours 
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Gym
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 5 [[Insulating tape]]
+* 1 [[Metal cutting scissors]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[WD-40 (100ml)]]
+* 1 [[Toolset]] found [[Found in raid|<font color="red">in raid</font>]]
+* 5 [[Screw nuts]]
+* 1 [[Electric drill]] found [[Found in raid|<font color="red">in raid</font>]]
+* 5 [[Bolts]]
+* Level 6 [[Hideout#Modules|Defective Wall]]
+* Level 2 [[Hideout#Modules|Illumination]]
+* Level 2 [[Hideout#Modules|Vents]]
+|
+* Unlocks training area to level up [[Strength]] and [[Endurance]] skills
+| 4 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Hall of Fame<br/><font color="red">Note:</font> This module needs [[Dogtags]] of the opposing faction to run.
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 5 [[Insulating tape]]
+* 5 [[Pack of nails]]
+* 5 [[Light bulb]]
+* 1 [[Cat figurine]] found [[Found in raid|<font color="red">in raid</font>]]
+* 5 [[Fleece fabric]]
+* 1 [[Round pliers]] found [[Found in raid|<font color="red">in raid</font>]]
+|
+* Ability to store 3 [[Dogtags]] and 6 small + 6 large trophies of the following items:
+:*[[Loot#Valuables|Valuables]]
+:*Most items required for [[Collector]]
+:*Colored [[Keys_%26_Intel#The_Lab|keycards]]
+:*[[Tetriz portable game console]]
+:*[[Gas analyzer]]
+* Group of skills leveling boost: [[Character_skills#Combat|Combat]]
+* Ability to display up to 7 favorite items on player profile
+| 12 hours
+|-
+!2
+|
+* 1 [[Tech manual]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Pliers Elite]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Toolset]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Golden rooster figurine]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Energy-saving lamp]]
+* 6 [[Pack of screws]]
+* 3 [[Duct tape]]
+* 5 [[Xenomorph sealing foam]]
+* 2 [[Tube of Poxeram cold welding]]
+|
+* Ability to store 6 [[Dogtags]] and 12 small + 12 large trophies of the following items:
+:*[[Loot#Valuables|Valuables]]
+:*Most items required for [[Collector]]
+:*Colored [[Keys_%26_Intel#The_Lab|keycards]]
+:*[[Tetriz portable game console]]
+:*[[Gas analyzer]]
+* Group of skills leveling boost: [[Character_skills#Combat|Combat]]
+* Ability to display up to 7 favorite items on player profile
+| 18 hours
+|-
+!3
+|
+* 1 [[Set of files "Master"]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Electric drill]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Bronze lion figurine]] found [[Found in raid|<font color="red">in raid</font>]]
+* 15 [[Energy-saving lamp]]
+* 3 [[KEKTAPE duct tape]] found [[Found in raid|<font color="red">in raid</font>]]
+* 6 [[T-Shaped plug]]
+* 15 [[Metal spare parts]]
+* 5 [[Power cord]]
+|
+* Ability to store 10 [[Dogtags]] and 24 small + 24 large trophies of the following items:
+:*[[Loot#Valuables|Valuables]]
+:*Most items required for [[Collector]]
+:*Colored [[Keys_%26_Intel#The_Lab|keycards]]
+:*[[Tetriz portable game console]]
+:*[[Gas analyzer]]
+* Group of skills leveling boost: [[Character_skills#Combat|Combat]]
+* Ability to display up to 7 favorite items on player profile
+| 24 hours 
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Heating
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 25,000 [[Roubles]]
+* 2 [[Classic matches]]
+|
+* Energy regeneration rate <font color="green">+2.4 EP/hr</font>
+| Instant
+|-
+!2
+|
+* 50,000 [[Roubles]]
+* 5 [[Dry fuel]]
+* 2 [[Hunting matches]]
+* 5 [[Crickent lighter]]
+* [[Endurance|Endurance skill]] level 1
+* Level 1 [[Hideout#Modules|Vents]]
+|
+* Energy regeneration rate <font color="green">+4.8 EP/hr</font> (7.2 in total)
+| 1 hour
+|-
+!3
+|
+* 2 [[Military corrugated tube]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Radiator helix]]
+* 10 [[Bundle of wires]]
+* 4 [[Phase control relay]] found [[Found in raid|<font color="red">in raid</font>]]
+* [[Ragman]] LL2
+* Level 2 [[Hideout#Modules|Generator]]
+* Level 2 [[Hideout#Modules|Workbench]]
+|
+* Energy regeneration rate <font color="green">+7.2 EP/hr</font> (14.4 in total)
+* Negative effects removal rate <font color="green">-50%</font>
+| 8 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Illumination
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 10,000 [[Roubles]]
+* 1 [[Crickent lighter]]
+|
+* Adds the candles illumination option
+| Instant
+|-
+!2
+|
+* 14 [[Light bulb]]
+* 10 [[Bundle of wires]]
+* Level 1 [[Hideout#Modules|Generator]]
+|
+* Adds the light bulbs illumination option
+| Instant
+|-
+!3
+|
+* 50,000 [[Roubles]]
+* 12 [[Energy-saving lamp]]
+* 7 [[Capacitors]] found [[Found in raid|<font color="red">in raid</font>]]
+* 12 [[Bundle of wires]]
+* Level 2 [[Hideout#Modules|Generator]]
+* Level 1 [[Hideout#Modules|Workbench]]
+|
+* Adds the gas lamps illumination option
+| 6 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Intelligence Center
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 1 [[Power cord]]
+* 1 [[Intelligence folder]]
+* 1 [[Topographic survey maps]]
+* 1 [[Factory plan map]]
+* 1 [[Working LCD]]
+* Level 1 [[Hideout#Modules|Security]]
+* Level 1 [[Hideout#Modules|Vents]]
+* Level 1 [[Hideout#Modules|Generator]]
+* Level 1 [[Hideout#Modules|Workbench]]
+|
+* Craft [[Activated Kruglov's RFID keycard]]
+* Craft [[Decrypted Sliderkey flash drive marked with A.P.]]
+* Craft [[Hard drive printout]]
+* Craft [[Reprogrammed RFID keycard with Mr. Kerman's hash codes]]
+* Craft [[Reprogrammed RFID keycard with Prapor's hash codes]]
+* Craft [[Reprogrammed keycard for A.P.'s apartment lock (Blue)]]
+* Craft [[Reprogrammed keycard for A.P.'s apartment lock (Green)]]
+* Craft [[Reprogrammed keycard for A.P.'s apartment lock (Red)]]
+* Craft [[SAS drive]]
+* Craft [[SSD with TerraGroup evidence]]
+* Craft [[Secure Flash drive]]
+* Craft [[Secure magnetic tape cassette]]
+* Craft [[Station 14-4 KORD Arshavin K. pass (Restored)]]
+* Craft [[Topographic survey maps]]
+* Scav cooldown timer <font color="green">-15%</font>
+* Quest money reward boost <font color="green">+5%</font>
+* Unlocks [[Scavs#Scav_tasks|Scav Tasks]] from [[Fence]]
+| Instant
+|-
+!2
+|
+* 3 [[Intelligence folder]]
+* 3 [[Secure Flash drive]]
+* 7 [[Power cord]]
+* 8 [[Damaged hard drive]]
+* [[Attention|Attention skill]] level 3
+* Level 2 [[Hideout#Modules|Security]]
+* Level 2 [[Hideout#Modules|Medstation]]
+* Level 2 [[Hideout#Modules|Nutrition Unit]]
+|
+* Craft [[TerraGroup Labs access keycard]]
+* Craft [[Digital secure DSP radio transmitter]]
+* Craft [[TerraGroup "Blue Folders" materials]]
+* Craft [[UHF RFID Reader]]
+* Craft [[Virtex programmable processor]]
+* Craft [[Military COFDM Wireless Signal Transmitter]]
+* Craft [[VPX Flash Storage Module]]
+* Craft [[Object 11SR keycard]]
+* Quest money reward boost <font color="green">+10%</font> (+15% in total)
+* [[Insurance]] return time <font color="green">-20%</font>
+| 1 hour
+|-
+!3
+|
+* 8 [[Military cable]]
+* 2 [[Military COFDM Wireless Signal Transmitter]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Far-forward GPS Signal Amplifier Unit]]
+* 2 [[VPX Flash Storage Module]]
+* 8 [[Military flash drive]]
+* 2 [[Secure magnetic tape cassette]]
+* Level 3 [[Hideout#Modules|Workbench]]
+* Level 3 [[Hideout#Modules|Generator]]
+|
+* Craft [[Military flash drive]]
+* Craft [[Graphics card]]
+* Craft [[TerraGroup Labs keycard (Green)]]
+* Craft [[TerraGroup Labs keycard (Red)]]
+* Craft [[Intelligence folder]]
+* Craft [[TerraGroup Labs keycard (Violet)]]
+* Scav cooldown timer <font color="green">-20%</font> (-35% in total)
+* Flea market commission <font color="green">-30%</font>
+|24 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Lavatory
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 2,000 [[Roubles]]
+* 1 [[Toilet paper]]
+* 1 [[Toothpaste]]
+* 1 [[Soap]]
+* 1 [[Awl]]
+|
+* Craft [[AK-74 5.45x39 6L31 60-round magazine]]
+* Craft [[Gas mask air filter]]
+* Craft [[Army bandage]]
+* Craft [[6B47 Ratnik-BSh helmet (EMR cover)]]
+* Craft [[Scav backpack]]
+* Craft [[Toilet paper]]
+* Craft [[Aseptic bandage]]
+* Craft [[Aramid fiber fabric]]
+* Craft [[Schaman shampoo]]
+* Craft [[Ripstop fabric]]
+* Craft [[Cordura polyamide fabric]]
+* Craft [[Soap]]
+* Craft [[BNTI Module-3M body armor]]
+* Craft [[6B23-2 body armor (Mountain Flora)]]
+* Craft [[BNTI Zhuk body armor (Press)]]
+* Craft [[Corrugated hose]]
+* Craft [[RDG-2B smoke grenade]]
+* Unlocks armor repair via [[Body armor repair kit|repair kits]]
+| Instant
+|-
+!2
+|
+* 3 [[KEKTAPE duct tape]]
+* 6 [[Corrugated hose]]
+* 6 [[Pack of screws]]
+* 1 [[Electric drill]]
+* 2 [[Sewing kit]]
+* Level 1 [[Hideout#Modules|Water Collector]]
+* Level 1 [[Hideout#Modules|Vents]]
+|
+* Craft [[6B13 custom ballistic plates (Back)]]
+* Craft [[First Spear Strandhogg plate carrier (Ranger Green)]]
+* Craft [[Ox bleach]]
+* Craft [[Clin window cleaner]]
+* Craft [[Eberlestock F5 Switchblade backpack (Dry Earth)]]
+* Craft [[Fleece fabric]]
+* Craft [[BlackHawk! Commando chest harness (Black)]]
+* Craft [[BlackRock chest rig (Gray)]]
+* Craft [[Expeditionary fuel tank]]
+* Craft [[MSA ACH TC-2002 MICH Series helmet (Olive Drab)]]
+* Craft [[KEKTAPE duct tape]]
+* Craft [[Water filter]]
+* Craft [[WD-40 (100ml)]]
+* Craft [[Ars Arma A18 Skanda plate carrier (MultiCam)]]
+* Craft [[Magazine case]]
+* Craft [[Paracord]]
+* Craft [[Lucky Scav Junk box]]
+* Craft [[Grenade case]]
+* Reduces armor repair cost using repair kits <font color="green">-3%</font>
+| 1 hour
+|-
+!3
+|
+* 6 [[Xenomorph sealing foam]]
+* 10 [[Corrugated hose]]
+* 2 [[Pressure gauge]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Toolset]] found [[Found in raid|<font color="red">in raid</font>]]
+* Level 2 [[Hideout#Modules|Vents]]
+* Level 2 [[Hideout#Modules|Water Collector]]
+|
+* Craft [[Pilgrim tourist backpack]]
+* Craft [[Rys-T assault helmet (Black)]]
+* Craft [[ANA Tactical M2 plate carrier (OD Green)]]
+* Craft [[NPP KlASS Bagariy plate carrier (EMR)]]
+* Craft [[FP-100 filter absorber]]
+* Craft [[5.11 Tactical TacTec plate carrier (Ranger Green)]]
+* Reduces armor repair cost using repair kits <font color="green">-6%</font> (-9% in total)
+| 7 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Library
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 400,000 [[Roubles]]
+* 1 [[BakeEzy cook book]] found [[Found in raid|<font color="red">in raid</font>]]
+* 5 [[Slim diary]]
+* 5 [[Diary]]
+* 8 [[Tech manual]]
+* 2 [[Chainlet]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Horse figurine]] found [[Found in raid|<font color="red">in raid</font>]]
+* [[Hideout Management|Hideout Management skill]] level 5
+* Level 3 [[Hideout#Modules|Rest Space]]
+|
+* Additional raid experience <font color="green">+15%</font>
+* Group of skills leveling boost: [[Character skills#Practical|Practical]] <font color="green">+30%</font>
+| 54 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Medstation
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 50,000 [[Roubles]]
+* 1 [[Disposable syringe]]
+* 1 [[Pile of meds]]
+* 2 [[Aseptic bandage]]
+* 1 [[Bottle of OLOLO Multivitamins]]
+|
+* Craft [[AI-2 medkit]]
+* Craft [[CALOK-B hemostatic applicator]]
+* Craft [[Salewa first aid kit]]
+* Craft [[CMS surgical kit]]
+* Craft [[Disposable syringe]]
+* Health regeneration rate <font color="green">+27.4 HP/hr</font>
+| Instant
+|-
+!2
+|
+* 150,000 [[Roubles]]
+* 6 [[Bottle of saline solution]]
+* 3 [[Medical tools]]
+* 2 [[Medical bloodset]]
+* 10 [[Esmarch tourniquet]]
+* [[Health|Health skill]] level 2
+* Level 1 [[Hideout#Modules|Generator]]
+|
+* Craft [[Medical bloodset]]
+* Craft [[AHF1-M stimulant injector]]
+* Craft [[Pile of meds]]
+* Craft [[IFAK individual first aid kit]]
+* Craft [[Aluminum splint]]
+* Craft [[Vaseline balm]]
+* Craft [[PNB (Product 16) stimulant injector]]
+* Craft [[xTG-12 antidote injector]]
+* Craft [[Morphine]]
+* Craft [[2A2-(b-TG) stimulant injector]]
+* Craft [[ETG-change regenerative stimulant injector]]
+* Craft [[SJ1 TGLabs combat stimulant injector]]
+* Craft [[M.U.L.E. stimulant injector]]
+* Craft [[Portable defibrillator]]
+* Health regeneration rate <font color="green">+54.8 HP/hr</font> (82.2 HP/hr in total)
+| 1 hour
+|-
+!3
+|
+* 500,000 [[Roubles]]
+* 1 [[Ophthalmoscope]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Bottle of saline solution]]
+* 1 [[LEDX Skin Transilluminator]]
+* [[Vitality|Vitality skill]] level 3
+* Level 2 [[Hideout#Modules|Generator]]
+* Level 2 [[Hideout#Modules|Lavatory]]
+|
+* Craft [[AFAK tactical individual first aid kit]]
+* Craft [[Perfotoran (Blue Blood) stimulant injector]]
+* Craft [[Grizzly medical kit]]
+* Craft [[Surv12 field surgical kit]]
+* Craft [[SJ6 TGLabs combat stimulant injector]]
+* Craft [[Zagustin hemostatic drug injector]]
+* Craft [[Propital regenerative stimulant injector]]
+* Craft [[LEDX Skin Transilluminator]]
+* Health regeneration rate <font color="green">+91.3 HP/hr</font> (173.5 HP/hr in total)
+| 12 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Nutrition Unit
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 25,000 [[Roubles]]
+* 1 [[Can of white salt]]
+* 1 [[Power cord]]
+* 2 [[Phase control relay]]
+* Level 1 [[Hideout#Modules|Generator]]
+|
+* Craft [[Salty Dog beef sausage]]
+* Craft [[MRE ration pack]]
+* Craft [[Iskra ration pack]]
+* Craft [[Bottle of Norvinsky Yadreniy premium kvass (0.6L)]]
+* Craft [[Emergency Water Ration]]
+* Craft [[Can of beef stew (Small)]]
+* Craft [[Can of Max Energy energy drink]]
+* Energy regeneration rate <font color="green">+6 EP/hr</font>
+| Instant
+|-
+!2
+|
+* 2 [[Alkaline cleaner for heat exchangers]]
+* 4 [[Wrench]]
+* 4 [[Corrugated hose]]
+* 3 [[Phase control relay]]
+* Level 2 [[Hideout#Modules|Lavatory]]
+|
+* Craft [[Slickers chocolate bar]]
+* Craft [[Can of Majaica coffee beans]]
+* Craft [[Can of beef stew (Large)]]
+* Craft [[Can of condensed milk]]
+* Craft [[Pack of sugar]]
+* Craft [[Wilston cigarettes]]
+* Craft [[Aquamari water bottle with filter]]
+* Energy regeneration rate <font color="green">+12 EP/hr</font> (18 EP/hr in total)
+* Health regeneration rate <font color="green">+32 HP/hr</font>
+| Instant
+|-
+!3
+|
+* 125,000 [[Roubles]]
+* 5 [[Can of Majaica coffee beans]]
+* 5 [[Pack of sodium bicarbonate]]
+* 2 [[Smoked Chimney drain cleaner]] found [[Found in raid|<font color="red">in raid</font>]]
+* [[Metabolism|Metabolism skill]] level 3
+* Level 2 [[Hideout#Modules|Generator]]
+* Level 2 [[Hideout#Modules|Lavatory]]
+* Level 2 [[Hideout#Modules|Stash]]
+|
+* Craft [[Bottle of Tarkovskaya vodka]]
+* Craft [[Bottle of Dan Jackiel whiskey]]
+* Craft [[Bottle of water (0.6L)]]
+* Craft [[Bottle of Pevko Light beer]]
+* Craft [[Can of Hot Rod energy drink]]
+* Energy regeneration rate <font color="green">+18 EP/hr</font> (36 EP/hr in total)
+* Hydration regeneration rate <font color="green">+12 WP/hr</font>
+| 14 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Rest Space
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 10,000 [[Roubles]]
+* 1 [[Classic matches]]
+* 1 [[Duct tape]]
+* Level 1 [[Hideout#Modules|Vents]]
+|
+* Negative effects removal rate <font color="green">-10%</font>
+| Instant
+|-
+!2
+|
+* 75,000 [[Roubles]]
+* 1 [[Magnet]]
+* 1 [[DVD drive]]
+* 5 [[Energy-saving lamp]]
+* Level 1 [[Hideout#Modules|Generator]]
+|
+* Energy regeneration rate <font color="green">+3 EP/hr</font>
+* Health regeneration rate <font color="green">+22.8 HP/hr</font>
+| 1 hour
+|-
+!3
+|
+* 4 [[GreenBat lithium battery]]
+* 10 [[Bundle of wires]]
+* 5 [[Capacitors]]
+* 5 [[Power cord]]
+|
+* Health regeneration rate <font color="green">+45.7 HP/hr</font> (68.5 HP/hr in total)
+* Maximum energy reserve <font color="green">+10 points</font>
+| 10 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Scav Case
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 1 [[Golden rooster figurine]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Lucky Scav Junk box]]
+* 3 [[Bottle of Fierce Hatchling moonshine]] found [[Found in raid|<font color="red">in raid</font>]]
+* 4 [[Roler Submariner gold wrist watch]] found [[Found in raid|<font color="red">in raid</font>]]
+* 8 [[Golden neck chain]] found [[Found in raid|<font color="red">in raid</font>]]
+* 6 [[Gold skull ring]] found [[Found in raid|<font color="red">in raid</font>]]
+* 3 [[Bronze lion figurine]] found [[Found in raid|<font color="red">in raid</font>]]
+* Level 2 [[Hideout#Modules|Intelligence Center]]
+|
+* Scavs will try to find various items for you if you pay properly, of course.<br/>There are multiple Tier costs, each returning roughly the amount invested (results can vary drastically).<br/>Each case brings you items with [[found in raid]] status, with different rarities depending on the case selected.<br/>Your turnaround time is affected by your [[Fence]] reputation.
+* 2,500 Roubles - 41min 40sec turnaround - 1-3 Items
+* 15,000 Roubles - 2h 8min 20sec turnaround - 2-4 Items
+* 95,000 Roubles - 2h 15min turnaround - 2-5 Items
+* 1x [[Bottle of Fierce Hatchling moonshine]] - 4h 40min turnaround - 4-6 Items
+* 1x [[Intelligence folder]] - 5h 20min turnaround - 4-7 Items
+| 80 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Security
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 20,000 [[Roubles]]
+* 1 [[Construction measuring tape]]
+| None
+| Instant
+|-
+!2
+|
+* 45,000 [[Roubles]]
+* 2 [[WD-40 (100ml)]]
+* 1 [[Pliers Elite]]
+* 2 [[TP-200 TNT brick]]
+* [[Endurance|Endurance skill]] level 2
+* Level 1 [[Hideout#Modules|Illumination]]
+| None
+| 1 hour
+|-
+!3
+|
+* 8 [[NIXXOR lens]]
+* 2 [[Working LCD]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Bundle of wires]]
+* 1 [[SSD drive]] found [[Found in raid|<font color="red">in raid</font>]]
+* Level 3 [[Hideout#Modules|Illumination]]
+| None
+| 17 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Shooting Range
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 20,000 [[Roubles]]
+* 1 [[Metal spare parts]]
+* 1 [[Bolts]]
+* 1 [[Screw nuts]]
+* Level 1 [[Hideout#Modules|Illumination]]
+|
+* The ability to test out your firearms
+* Metal targets and paper targets
+| 1 Hour
+|-
+!2
+|
+* 3 [[Electric motor]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Construction measuring tape]] found [[Found in raid|<font color="red">in raid</font>]]
+* 3 [[Tube of Poxeram cold welding]]
+* 1 [[Toolset]] found [[Found in raid|<font color="red">in raid</font>]]
+* 3 [[Pack of screws]]
+* 1 [[Electric drill]] found [[Found in raid|<font color="red">in raid</font>]]
+* 8 [[Metal spare parts]]
+* 3 [[WI-FI Camera]]
+* 6 [[Bundle of wires]]
+* 6 [[Energy-saving lamp]]
+* Level 3 [[Hideout#Modules|Illumination]]
+* Level 2 [[Hideout#Modules|Workbench]]
+|
+* Ceiling targets with 3 speed levels
+| 24 hours
+|-
+!3
+|
+* 1 [[Set of files "Master"]] found [[Found in raid|<font color="red">in raid</font>]]
+* 5 [[Printed circuit board]]
+* 10 [[Bundle of wires]]
+* 5 [[Metal spare parts]]
+* 5 [[Capacitors]]
+* 5 [[Phase control relay]]
+* 5 [[Power cord]]
+* 1 [[Leatherman Multitool]]
+* 1 [[Tech manual]] found [[Found in raid|<font color="red">in raid</font>]]
+|
+* Group of skills leveling boost: [[Character_skills#Combat|Combat]] <font color="green">+10%</font>
+* Popper targets and training program activated from laptop
+| 24 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Solar Power
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 25,000 [[Euros]]
+* 6 [[Phased array element]]
+* 1 [[Advanced current converter]]
+* 3 [[Working LCD]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Military cable]]
+* 10 [[Military power filter]]
+* Level 3 [[Hideout#Modules|Generator]]
+* Level 3 [[Hideout#Modules|Workbench]]
+|
+* Fuel consumption <font color="green">-50%</font>
+| 72 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Stash
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* Owning standard game edition
+|
+* Stash size <font color="green">10x30</font>
+| N/A
+|-
+!2
+|
+* Owning "Left Behind" game edition
+Or
+* 2,500,000 [[Roubles]]
+* 4 [[WD-40 (100ml)]]
+* 1 [[Hand drill]]
+* 5 [[Pack of nails]]
+* 10 [[Pack of screws]]
+* Level 1 [[Hideout#Modules|Vents]]
+|
+* Stash size <font color="green">10x40</font>
+| 1 hour
+|-
+!3
+|
+* Owning "Prepare for Escape" game edition
+Or
+* 8,500,000 [[Roubles]]
+* 2 [[Electric drill]]
+* 15 [[Pack of screws]]
+* 7 [[Pack of nails]]
+* Level 2 [[Hideout#Modules|Vents]]
+* Level 2 [[Hideout#Modules|Heating]]
+|
+* Stash size <font color="green">10x50</font>
+| 12 hours
+|-
+!4
+|
+* Owning "Edge of Darkness" or "The Unheard" game edition
+Or
+* 200,000 [[Euros]]
+* 10 [[Screw nuts]]
+* 10 [[Bolts]]
+* 8 [[Shustrilo sealing foam]]
+* 2 [[Ratchet wrench]] found [[Found in raid|<font color="red">in raid</font>]]
+* Level 3 [[Hideout#Modules|Generator]]
+* Level 3 [[Hideout#Modules|Workbench]]
+* Level 3 [[Hideout#Modules|Heating]]
+* Level 2 [[Hideout#Modules|Intelligence Center]]
+|
+* Stash size <font color="green">10x68</font>
+:(Unheard <font color="green">10x72</font>)
+| 96 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Vents
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 25,000 [[Roubles]]
+| None
+| Instant
+|-
+!2
+|
+* 5 [[Metal spare parts]]
+* 5 [[CPU fan]]
+* 1 [[Car battery]]
+* 1 [[Electric motor]]
+| None
+| 1 hour
+|-
+!3
+|
+* 5 [[Printed circuit board]]
+* 4 [[Electric motor]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Metal spare parts]]
+* 14 [[Bundle of wires]]
+* 4 [[Car battery]] found [[Found in raid|<font color="red">in raid</font>]]
+* [[Strength|Strength skill]] level 2
+* Level 1 [[Hideout#Modules|Generator]]
+| None
+| 10 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Water Collector<br/><font color="red">Note:</font> This module needs a water filter at Level 3 in order to run.
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 3 [[Duct tape]]
+* 5 [[Screw nuts]]
+* 5 [[Bolts]]
+* 4 [[Corrugated hose]]
+|
+* Craft [[Bottle of water (0.6L)]]
+* Hydration regeneration rate <font color="green">+6 WP/hr</font>
+| Instant
+|-
+!2
+|
+* 2 [[Toolset]]
+* 6 [[Corrugated hose]]
+* 2 [[Electric motor]]
+* 5 [[KEKTAPE duct tape]]
+* [[Attention|Attention skill]] level 3
+* Level 1 [[Hideout#Modules|Workbench]]
+|
+* Craft [[Emergency Water Ration]]
+* Craft [[Aquamari water bottle with filter]]
+* Hydration regeneration rate <font color="green">+12 WP/hr</font> (+18 WP/hr in total)
+| 2 hours
+|-
+!3
+|
+* 20,000 [[Roubles]]
+* 1 [[Ratchet wrench]] found [[Found in raid|<font color="red">in raid</font>]]
+* 2 [[Pliers Elite]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Shustrilo sealing foam]]
+* Level 3 [[Hideout#Modules|Generator]]
+* Level 2 [[Hideout#Modules|Heating]]
+|
+* Craft [[Canister with purified water]]
+* Additional [[Water filter]] slots <font color="green">+1</font>
+* Hydration regeneration rate <font color="green">+18 WP/hr</font> (+36 WP/hr in total)
+| 16 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Weapon Rack
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 5 [[Pack of nails]]
+* 5 [[Energy-saving lamp]]
+* 5 [[Insulating tape]]
+* 1 [[Hand drill]] found [[Found in raid|<font color="red">in raid</font>]]
+* 15 [[Bolts]]
+* 1 [[Metal cutting scissors]] found [[Found in raid|<font color="red">in raid</font>]]
+* 5 [[Xenomorph sealing foam]]
+* [[Mechanic]] LL2
+* Level 3 [[Hideout#Modules|Illumination]]
+* Level 2 [[Hideout#Modules|Stash]]
+| 
+* Ability to stash functional weapons on a new inventory space
+* Stash size <font color="green">9x6</font> x2
+* Ability to display up to 3 favorite weapons on player profile
+| 12 hours
+|-
+!2
+|
+* 10 [[Metal spare parts]]
+* 10 [[Pack of screws]]
+* 1 [[Electric drill]] found [[Found in raid|<font color="red">in raid</font>]]
+* 10 [[Bundle of wires]]
+* 1 [[Set of files "Master"]] found [[Found in raid|<font color="red">in raid</font>]]
+* 3 [[Tube of Poxeram cold welding]]
+* 10 [[Energy-saving lamp]]
+* 10 [[Duct tape]]
+* 5 [[Weapon parts]]
+* Level 2 [[Hideout#Modules|Shooting Range]]
+* Level 2 [[Hideout#Modules|Workbench]]
+* Level 3 [[Hideout#Modules|Stash]]
+|
+* Ability to stash functional weapons on a new inventory space
+* Stash size <font color="green">11x6</font> x2
+* Ability to display up to 3 favorite weapons on player profile
+| 18 hours
+|-
+!3
+|
+* 1 [[Electric drill]] found [[Found in raid|<font color="red">in raid</font>]]
+* 15 [[Energy-saving lamp]]
+* 10 [[Metal spare parts]]
+* 5 [[KEKTAPE duct tape]] found [[Found in raid|<font color="red">in raid</font>]]
+* 15 [[Bundle of wires]]
+* 5 [[Shustrilo sealing foam]]
+* 1 [[Tech manual]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[FireKlean gun lube|#FireKlean gun lube]] found [[Found in raid|<font color="red">in raid</font>]]
+* Level 3 [[Hideout#Modules|Shooting Range]]
+* Level 3 [[Hideout#Modules|Workbench]]
+|
+* Ability to stash functional weapons on a new inventory space
+* Stash size <font color="green">13x7</font> x2
+* Ability to display up to 3 favorite weapons on player profile
+| 24 hours
+|-
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Workbench
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 2 [[Screw nuts]]
+* 2 [[Bolts]]
+* 1 [[Leatherman Multitool]]
+|
+* Craft [[.366 TKM AP-M]]
+* Craft [[12/70 Piranha]]
+* Craft [[12/70 flechette]]
+* Craft [[7.62x39mm FMJ]]
+* Craft [[9x18mm PM SP8 gzh]]
+* Craft [[9x18mm PMM PstM gzh]]
+* Craft [[9x21mm P gzh]]
+* Craft [[Broken GPhone smartphone]]
+* Craft [[Broken LCD]]
+* Craft [[Bundle of wires]]
+* Craft [[Capacitors]]
+* Craft [[Gas analyzer]]
+* Craft [[Gunpowder "Hawk"]]
+* Craft [[Gunpowder "Kite"]]
+* Craft [[Hand drill]]
+* Craft [[Kalashnikov AK-74N 5.45x39 assault rifle]]
+* Craft [[Kalashnikov AKM 7.62x39 assault rifle]]
+* Craft [[Light bulb]]
+* Craft [[Magnet]]
+* Craft [[Moreman's audio tape 1|Moreman's audio tape #1]]
+* Craft [[Moreman's audio tape 2|Moreman's audio tape #2]]
+* Craft [[PM 9x18PM 84-round makeshift drum magazine]]
+* Craft [[PP-9 Klin 9x18PMM submachine gun]]
+* Craft [[Piece of plexiglass]]
+* Craft [[Power cord]]
+* Craft [[Printed circuit board]]
+* Craft [[Printed circuit board]]
+* Craft [[RGD-5 hand grenade]]
+* Craft [[Radio repeater]]
+* Craft [[Round pliers]]
+* Craft [[Secure container Gamma]]
+* Craft [[Secure container Gamma|Secure container Gamma (Battle-worn)]]
+* Craft [[T-Shaped plug]]
+* Craft [[Toolset]]
+* Craft [[Unlocked equipment crate (BattlePass 0)]]
+* Craft [[Unlocked equipment crate (Rare)]]
+* Craft [[Unlocked supply crate (Rare)]]
+* Craft [[Unlocked valuables crate (Rare)]]
+* Craft [[Unlocked weapon crate (Rare)]]
+* Craft [[Weapon parts]]
+* Craft [[Weapon parts]]
+* Craft [[Zarya stun grenade]]
+* Unlocks weapon repair via [[Weapon repair kit|repair kits]]
+| Instant
+|-
+!2
+|
+* 10 [[Bolts]]
+* 3 [[Toolset]]
+* 1 [[Set of files "Master"]]
+* 2 [[Electric drill]]
+* 3 [[Weapon parts]]
+* Level 1 [[Hideout#Modules|Illumination]]
+|
+* Craft [[Working LCD]]
+* Craft [[5.7x28mm L191]]
+* Craft [[12/70 makeshift .50 BMG slug]]
+* Craft [[Rechargeable battery]]
+* Craft [[Electric motor]]
+* Craft [[VOG-17 Khattabka improvised hand grenade]]
+* Craft [[Kalashnikov AK-74M 5.45x39 assault rifle]]
+* Craft [[Geiger-Muller counter]]
+* Craft [[9x19mm Luger CCI]]
+* Craft [[Gunpowder "Eagle"]]
+* Craft [[7.62x51mm BCP FMJ]]
+* Craft [[VOG-25 Khattabka improvised hand grenade]]
+* Craft [[5.56x45mm MK 318 Mod 0 (SOST)]]
+* Craft [[Gunpowder "Hawk"]]
+* Craft [[Spark plug]]
+* Craft [[9x39mm PAB-9 gs]]
+* Craft [[Military circuit board]]
+* Craft [[5.45x39mm PP gs]]
+* Craft [[GreenBat lithium battery]]
+* Craft [[NIXXOR lens]]
+* Craft [[Car battery]]
+* Craft [[Can of thermite]]
+* Craft [[7.62x54mm R LPS gzh]]
+* Craft [[Bulbex cable cutter]]
+* Reduces weapon repair cost using repair kits <font color="green">-3%</font>
+| 1 hour
+|-
+!3
+|
+* 395,000 [[Roubles]]
+* 5 [[Can of thermite]]
+* 2 [[Pliers Elite]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[FireKlean gun lube|#FireKlean gun lube]] found [[Found in raid|<font color="red">in raid</font>]]
+* Level 2 [[Hideout#Modules|Generator]]
+* Level 2 [[Hideout#Modules|Stash]]
+|
+* Craft [[Body armor repair kit]]
+* Craft [[Weapon repair kit]]
+* Craft [[9x19mm AP 6.3]]
+* Craft [[7.62x51mm M80A1]]
+* Craft [[12/70 AP-20 armor-piercing slug]]
+* Craft [[5.56x45mm M855A1]]
+* Craft [[5.7x28mm SS190]]
+* Craft [[7.62x39mm BP gzh]]
+* Craft [[7.62x54mm R BT gzh]]
+* Craft [[4.6x30mm AP SX]]
+* Craft [[.45 ACP AP]]
+* Craft [[.300 Blackout AP]]
+* Craft [[.338 Lapua Magnum FMJ]]
+* Craft [[23x75mm Zvezda flashbang round]]
+* Craft [[Trijicon REAP-IR thermal scope]]
+* Craft [[.300 Blackout M62 Tracer]]
+* Craft [[FLIR RS-32 2.25-9x 35mm 60Hz thermal riflescope]]
+* Craft [[5.45x39mm BP gs]]
+* Craft [[OFZ 30x165mm shell]]
+* Craft [[Microcontroller board]]
+* Craft [[TheAKGuy AK-50 .50 BMG anti-materiel rifle]]
+* Reduces weapon repair cost using repair kits <font color="green">-6%</font> (-9% in total)
+| 11 hours
+|}
+</div><div class="wds-tab__content">
+{| class="wikitable"
+! colspan=4 | Christmas Tree<br/><font color="red">Note:</font> This module only appears in the Hideout for a limited time during Christmas.
+|-
+!Level
+!Requirements
+!Function
+!Construction Time
+|-
+!1
+|
+* 1 [[Christmas tree ornament (Red)]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Christmas tree ornament (Silver)]] found [[Found in raid|<font color="red">in raid</font>]]
+* 1 [[Christmas tree ornament (Violet)]] found [[Found in raid|<font color="red">in raid</font>]]
+* Level 1 [[Hideout#Modules|Generator]]
+|
+* Adds the Christmas lights illumination option
+| 
+* Instant
+|}
+</div></div>
+
+==Additional Modules Information==
+===Gym===
+To be able to start a training session you need to have at least 60 Energy and 60 Hydration. In a training session you can do up to 15 quick time events (QTE) where each successful one can randomly grant [[Strength]] or [[Endurance]] skill points based on your current skill level. For every successful QTE you lose 2 Energy and 2 Hydration, while for failing a QTE you lose 4 Energy and 4 Hydration.
+
+In order to do a QTE, you need to left-click the mouse when the shrinking hexagon hits the border of the inner hexagon, so that the border turns green. Failing to do so will result in a red border. The size of inner hexagon varies each attempt.
+
+After the first training session you get the [[File:Mildmusclepain.png|46px|Mild Muscle Pain]] effect for 24h where you can gain only 50% [[Strength]] and [[Endurance]] skill points in the next training session.
+
+After the second training session you get the [[File:Severemusclepain.png|46px|Severe Muscle Pain]] effect where you gain 0 skill points for both skills.
+
+When failing a QTE, there is a 10% chance to get a [[File:Fracture.png|46px|Fracture]] and stop the session.
+
+===Hall of Fame===
+The Hall of Fame gives skill leveling bonuses based on the amount and levels of stored opposing faction dogtags.
+
+The dogtag bonus is equal to the sum of levels divided by 5 and multiplied by the 0.1% bonus, where the decimal number is rounded up in favor of the player starting from level 3 (levels 3-7 = 0.1% bonus, levels 8-12 = 0.2% bonus).
+
+===Bitcoin Farm===
+The Bitcoin Farm produces [[Physical Bitcoin]]s at a rate of <code>1/(300000/(1+(GC-1)*0.041225)/3600)</code> items/hour, where GC is the number of installed [[Graphics card]]s. Production stops if there are no installed graphics cards, the power is off, or there are 3 Bitcoins awaiting collection. (5 with Elite [[Hideout Management|Hideout Management skill]]). The hour/Bitcoin rate of any given graphics card amount can be calculated with <code>300000/(1+(GC-1)*0.041225)/3600</code>.
+
+===Cultist Circle===
+* You can sacrifice up to 5 items to the Cultist circle.
+* The base values (in ₽) of the sacrificed items are added up. 
+* The total value determines the possible value of items received as gift from the Cultists.
+** When the value of a sacrifice is ₽350,001 or more, there is an increased chance to receive rare and high value items. If the threshold is reached, the sacrifice will take 14 hours.
+** When the value of a sacrifice is ₽400,000 or more, there is a 25% chance to receive items needed for active quests and unfinished Hideout modules. If the chance is triggered, the sacrifice will take 6 hours. If not, it will be 14 hours.
+** The value of sacrificed items can be increased by 15% through placing a [[Sacred Amulet]] in the amulet slot (Each sacrifice consumes 1 use).
+*** The [[Hideout Management|Hideout Management skill]] further increases the amulet bonus.
+
+=====Unique Sacrifices=====
+Some items trigger a special ritual with a unique outcome when they are sacrificed. The vast majority of them can only be done '''once''', but there are few exceptions which can be [[Hideout#Repeatable Sacrifices|repeated indefinitely]].
+{| class="wikitable sortable"
+! colspan="2" |Sacrificed Item
+! Duration
+! colspan="2" |Outcome
+|-
+![[File:Secure container Gamma TUE Icon.png|link=Secure container Gamma]] x1<br/>[[Secure container Gamma|Secure container Gamma (The Unheard Edition)]]
+!<big>→</big>
+!6 min
+!<big>→</big>
+![[File:Secure container Gamma EOD Icon.png|link=Secure container Gamma]] x1<br/>[[Secure container Gamma|Secure container Gamma (Edge of Darkness Edition)]]
+|-
+![[File:Kappa icon.png|link=Secure container Kappa]] x1<br/>[[Secure container Kappa]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Desecrated Kappa icon.png|link=Secure container Kappa (Desecrated)]] x1<br/>[[Secure container Kappa (Desecrated)]]
+|-
+![[File:BEAR operative figurine icon.png|link=BEAR operative figurine]] x1<br/>[[BEAR operative figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:EFT Grizzly Icon.png|link=Grizzly medical kit]] x1<br/>[[Grizzly medical kit]]
+|-
+![[File:Black Division Operator figurine icon.png|link=Black Division Operator figurine]] x1<br/>[[Black Division Operator figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:First Spear Siege-R Optimized M.A.S.S. Plate Carrier (Black Division) icon.png|link=First Spear Siege-R Optimized M.A.S.S. Plate Carrier (Black Division)]] x1<br/>[[First Spear Siege-R Optimized M.A.S.S. Plate Carrier (Black Division)]]
+|-
+![[File:Black Division Team Leader figurine icon.png|link=Black Division Team Leader figurine]] x1<br/>[[Black Division Team Leader figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Spiritus Systems LV-119 Plate Carrier (Black Division V1) icon.png|link=Spiritus Systems LV-119 Plate Carrier (Black Division V1)]] x1<br/>[[Spiritus Systems LV-119 Plate Carrier (Black Division V1)]]
+|-
+![[File:Black Division Operator figurine icon.png|link=Black Division Operator figurine]] x1<br/>[[Black Division Operator figurine]]<br/>+<br/>[[File:Black Division Team Leader figurine icon.png|link=Black Division Team Leader figurine]] x1<br/>[[Black Division Team Leader figurine]]<br/>+<br/>[[File:Wedge figurine icon.png|link=Wedge figurine]] x1<br/>[[Wedge figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:M18 Green Icon.png|link=M18 smoke grenade (Green)]] x4<br/>[[M18 smoke grenade (Green)]]<br/>+<br/>[[File:Sudak-Tudak marine repair kit icon.png|link=Sudak-Tudak marine repair kit]] x1<br/>[[Sudak-Tudak marine repair kit]]
+|-
+![[File:BTR figurine icon.png|link=BTR figurine]] x1<br/>[[BTR figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:30x160mmShellicon.png|link=OFZ 30x165mm shell]] x1<br/>[[OFZ 30x165mm shell]]
+|-
+![[File:Cultist figurine icon.png|link=Cultist figurine]] x1<br/>[[Cultist figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:SpookySkullMaskIcon.png|link=Spooky skull mask]] x1<br/>[[Spooky skull mask]]
+|-
+![[File:Ded Moroz Figurine icon.png|link=Ded Moroz figurine]] x1<br/>[[Ded Moroz figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Santas Bag Icon.png|link=Santa's Bag]] x1<br/>[[Santa's Bag]]
+|-
+![[File:Den figurine Icon.png|link=Den figurine]] x1<br/>[[Den figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Deadlyslobs beard oil icon.png|link=Deadlyslob's beard oil]]<br/>[[Deadlyslob's beard oil]]<br/>and/or<br/>[[File:Baddie icon.png|link=Baddie's red beard]]<br/>[[Baddie's red beard]]<br/>(2 items total)
+|-
+![[File:El icon.png|link=Elvisvista figurine]] x1<br/>[[Elvisvista figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Baseball cap icon.png|link=Baseball cap]] x1<br/>[[Baseball cap]]<br/>+<br/>[[File:El icon.png|link=Elvisvista figurine]] x1<br/>[[Elvisvista figurine]]
+|-
+![[File:Fence figurine icon.png|link=Fence figurine]] x1<br/>[[Fence figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Fence figurine icon.png|link=Fence figurine]] x3<br/>[[Fence figurine]]
+|-
+![[File:Hideout Cat figurine icon.png|link=Hideout Cat figurine]] x1<br/>[[Hideout Cat figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:caticon.png|link=Cat figurine]] x1<br/>[[Cat figurine]]
+|-
+![[File:Jaeger figurine icon.png|link=Jaeger figurine]] x1<br/>[[Jaeger figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:MTs-255-12 Icon.png|link=MTs-255-12 12ga shotgun]] x1<br/>[[MTs-255-12 12ga shotgun]]<br/>+<br/>[[File:Salty dog sausage icon.png|link=Salty Dog beef sausage]] x1<br/>[[Salty Dog beef sausage]]
+|-
+![[File:Killa figurine Icon.png|link=Killa figurine]] x1<br/>[[Killa figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:KillaHelmet with FS.png|link=Maska-1SCh bulletproof helmet (Killa Edition)]] x1<br/>[[Maska-1SCh bulletproof helmet (Killa Edition)|Maska-1SCh bulletproof helmet (Killa Edition) with face shield]]
+|-
+![[File:Lightkeeper figurine icon.png|link=Lightkeeper figurine]] x1<br/>[[Lightkeeper figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Sacred Amulet icon.png|link=Sacred Amulet]] x1<br/>[[Sacred Amulet]]
+|-
+![[File:Mastichin figurine icon.png|link=Mastichin figurine]] x1<br/>[[Mastichin figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Voron Icon.png|link=Voron's hideout key]] x1<br/>[[Voron's hideout key]]<br/>+<br/>[[File:Note with code word Voron icon.png|link=Note with code word Voron]] x1<br/>[[Note with code word Voron]]<br/>+<br/>[[File:Raven figurine icon.png|link=Raven figurine]] x1<br/>[[Raven figurine]]
+|-
+![[File:Mechanic figurine icon.png|link=Mechanic figurine]] x1<br/>[[Mechanic figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Screwnuticon.png|link=Screw nuts]] x2<br/>[[Screw nuts]]<br/>+<br/>[[File:Multitoolicon.png|link=Leatherman Multitool]] x1<br/>[[Leatherman Multitool]]
+|-
+![[File:MutkevichFigurineGrid.png|link=Politician Mutkevich figurine]] x1<br/>[[Politician Mutkevich figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:VodkaIcon.png|link=Bottle of Tarkovskaya vodka]] x3<br/>[[Bottle of Tarkovskaya vodka]]
+|-
+![[File:Peacekeeper figurine icon.png|link=Peacekeeper figurine]] x1<br/>[[Peacekeeper figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:UNTARArmorIcon.png|link=MF-UNTAR body armor]] x2<br/>[[MF-UNTAR body armor]]
+|-
+![[File:Prapor figurine icon.png|link=Prapor figurine]] x1<br/>[[Prapor figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:EnglishTeaIcon.png|link=42 Signature Blend English Tea]] x1<br/>[[42 Signature Blend English Tea]]
+|-
+![[File:Ragman figurine icon.png|link=Ragman figurine]] x1<br/>[[Ragman figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Shemagicon.png|link=Shemagh (Green)]]<br/>[[Shemagh (Green)]]<br/>and/or<br/>[[File:Round frame sunglasses icon.png|link=Round frame sunglasses]]<br/>[[Round frame sunglasses]]<br/>and/or<br/>[[File:RayBench Hipster Reserve Sunglasses icon.png|link=RayBench Hipster Reserve sunglasses]]<br/>[[RayBench Hipster Reserve sunglasses]]<br/>and/or<br/>[[File:GHOSTBalaclavaIcon.png|link=Ghost balaclava]]<br/>[[Ghost balaclava]]<br/>(4 items total)
+|-
+![[File:Reshala figurine Icon.png|link=Reshala figurine]] x1<br/>[[Reshala figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:GoldenTTIcon.png|link=Tokarev TT-33 7.62x25 TT pistol (Golden)]] x1<br/>[[Tokarev TT-33 7.62x25 TT pistol (Golden)]]
+|-
+![[File:Ryzhy icon.png|link=Ryzhy figurine]] x1<br/>[[Ryzhy figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Cocktail Obdolbos Icon.png|link=Obdolbos cocktail injector]] x1<br/>[[Obdolbos cocktail injector]]<br/>+<br/>[[File:Sugar icon.png|link=Pack of sugar]] x1<br/>[[Pack of sugar]]
+|-
+![[File:scavfigurineico.png|link=Scav figurine]] x1<br/>[[Scav figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:ScavBP Icon.png|link=Scav backpack]]<br/>[[Scav backpack]]<br/>and/or<br/>[[File:Scav Vest icon.png|link=Scav Vest]]<br/>[[Scav Vest]]<br/>(2 items total)
+|-
+![[File:Skier figurine icon.png|link=Skier figurine]] x1<br/>[[Skier figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Pompon hat icon.png|link=Pompon hat]] x1<br/>[[Pompon hat]]<br/>+<br/>[[File:Broken GPhone Icon.png|link=Broken GPhone smartphone]] x1<br/>[[Broken GPhone smartphone]]
+|-
+![[File:Tagilla figurine Icon.png|link=Tagilla figurine]] x1<br/>[[Tagilla figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Tagilla Mask Gorilla Icon.png|link=Tagilla's welding mask "Gorilla"]] x1<br/>[[Tagilla's welding mask "Gorilla"]]<br/>or<br/>[[File:Tagilla Mask Ubey Icon.png|link=Tagilla's welding mask "UBEY"]] x1<br/>[[Tagilla's welding mask "UBEY"]]
+|-
+![[File:Therapist figurine icon.png|link=Therapist figurine]] x1<br/>[[Therapist figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:EFT Salewa-First-Aid-Kit Icon 2.png|link=Salewa first aid kit]] x1<br/>[[Salewa first aid kit]]
+|-
+![[File:USEC-Figurine-Icon.png|link=USEC operative figurine]] x1<br/>[[USEC operative figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Highcom Trooper TFO armor (multicam) icon.png|link=HighCom Trooper TFO body armor (MultiCam)]] x1<br/>[[HighCom Trooper TFO body armor (MultiCam)]]
+|-
+![[File:Walking Tank figurine icon.png|link=Walking Tank figurine]] x1<br/>[[Walking Tank figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Kiver-M Helmet icon.png|link=FORT Kiver-M bulletproof helmet]]<br/>[[FORT Kiver-M bulletproof helmet]]<br/>and/or<br/>[[File:3M icon.png|link=BNTI Module-3M body armor]]<br/>[[BNTI Module-3M body armor]]<br/>and/or<br/>[[File:Wartech gear rig icon.png|link=WARTECH TV-109 + TV-106 chest rig (A-TACS FG)]]<br/>[[WARTECH TV-109 + TV-106 chest rig (A-TACS FG)]]<br/>and/or<br/>[[File:AK-74 icon.png|link=Kalashnikov AK-74 5.45x39 assault rifle]]<br/>[[Kalashnikov AK-74 5.45x39 assault rifle]]<br/>and/or<br/>[[File:MosinInfIcon.png|link=Mosin 7.62x54R bolt-action rifle (Infantry)]]<br/>[[Mosin 7.62x54R bolt-action rifle (Infantry)]]<br/>(5 items total)
+|-
+![[File:Wedge figurine icon.png|link=Wedge figurine]] x1<br/>[[Wedge figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Model 8230 CS gas grenade icon.png|link=Model 8230 CS gas grenade]] x1<br/>[[Model 8230 CS gas grenade]]
+|-
+![[File:Xenoalien figurine icon.png|link=Xenoalien figurine]] x1<br/>[[Xenoalien figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Xenoicon.png|link=Xenomorph sealing foam]] x1<br/>[[Xenomorph sealing foam]]
+|-
+![[File:Petya Crooker figurine icon.png|link=Petya Crooker figurine]] x1<br/>[[Petya Crooker figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Video cassette with the Cyborg Killer movie icon.png|link=Video cassette with the Cyborg Killer movie]] x1<br/>[[Video cassette with the Cyborg Killer movie]]
+|-
+![[File:Nailhead figurine icon.png|link=Nailhead figurine]] x1<br/>[[Nailhead figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Nailsicon.png|link=Pack of nails]] x1<br/>[[Pack of nails]]
+|-
+![[File:Count Bloodsucker figurine icon.png|link=Count Bloodsucker figurine]] x1<br/>[[Count Bloodsucker figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Medical Bloodset Icon.png|link=Medical bloodset]] x1<br/>[[Medical bloodset]]
+|-
+![[File:Count Bloodsucker figurine icon.png|link=Count Bloodsucker figurine]] x1<br/>[[Count Bloodsucker figurine]]<br/>+<br/>[[File:Nailhead figurine icon.png|link=Nailhead figurine]] x1<br/>[[Nailhead figurine]]<br/>+<br/>[[File:Petya Crooker figurine icon.png|link=Petya Crooker figurine]] x1<br/>[[Petya Crooker figurine]]<br/>+<br/>[[File:Pointy guy figurine icon.png|link=Pointy guy figurine]] x1<br/>[[Pointy guy figurine]]<br/>+<br/>[[File:Xenoalien figurine icon.png|link=Xenoalien figurine]] x1<br/>[[Xenoalien figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Tagilla's welding mask ZABEY (Replica) icon.png|link=Tagilla's welding mask "ZABEY" (Replica)]] x1<br/>[[Tagilla's welding mask "ZABEY" (Replica)]]
+|-
+![[File:Can of duck pate icon.png|link=Can of duck pate]] x5<br/>[[Can of duck pate]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Duck figurine icon.png|link=Duck figurine]] x1<br/>[[Duck figurine]]
+|-
+![[File:Domontovich ushanka hat icon.png|link=Domontovich ushanka hat]] x1<br/>[[Domontovich ushanka hat]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Supply department director's office key icon.png|link=Supply department director's office key]] x1<br/>[[Supply department director's office key]]<br/>+<br/>[[File:SP-81 Icon.png|link=ZiD SP-81 26x75 signal pistol]] x1<br/>[[ZiD SP-81 26x75 signal pistol]]<br/>+<br/>[[File:Whiskey icon.png|link=Bottle of Dan Jackiel whiskey]] x1<br/>[[Bottle of Dan Jackiel whiskey]]
+|-
+![[File:Labrys research notes icon.png|link=Labrys research notes]] x1<br/>[[Labrys research notes]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Labrys access keycard icon.png|link=Labrys access keycard]] x1<br/>[[Labrys access keycard]]
+|-
+![[File:Mil Batt icon.png|link=6-STEN-140-M military battery]] x1<br/>[[6-STEN-140-M military battery]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Old house toilet key icon.png|link=Old house toilet key]] x1<br/>[[Old house toilet key]]
+|-
+![[File:Tigzresq splint icon.png|link=Tigzresq splint]] x1<br/>[[Tigzresq splint]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Golden egg icon.png|link=Golden egg]] x1<br/>[[Golden egg]]
+|-
+![[File:Nut Sack balaclava icon.png|link=Nut Sack balaclava]] x1<br/>[[Nut Sack balaclava]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:SSH-68Icon.png|link=SSh-68 steel helmet (Olive Drab)]] x1<br/>[[SSh-68 steel helmet (Olive Drab)]]<br/>+<br/>[[File:Boss Cap Icon.png|link=BOSS cap]] x1<br/>[[BOSS cap]]<br/>+<br/>[[File:Ushanka icon.png|link=Ushanka ear flap hat]] x2<br/>[[Ushanka ear flap hat]]<br/>+<br/>[[File:BomberBeanie icon.png|link=Bomber beanie]] x1<br/>[[Bomber beanie]]
+|-
+![[File:Dundukk sport sunglasses icon.png|link=Dundukk sport sunglasses]] x1<br/>[[Dundukk sport sunglasses]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Axel parrot icon.png|link=Axel parrot figurine]] x1<br/>[[Axel parrot figurine]]
+|-
+![[File:RelatationRoomKeyIcon.png|link=Relaxation room key]] x1<br/>[[Relaxation room key]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Fiece hatchling moonshine icon.png|link=Bottle of Fierce Hatchling moonshine]] x1<br/>[[Bottle of Fierce Hatchling moonshine]]
+|-
+![[File:Soap icon.png|link=Soap]] x1<br/>[[Soap]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Awl icon.png|link=Awl]] x1<br/>[[Awl]]
+|-
+![[File:Zarya stun grenade icon.png|link=Zarya stun grenade]] x1<br/>[[Zarya stun grenade]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Bulb icon.png|link=Light bulb]] x2<br/>[[Light bulb]]
+|-
+![[File:Water icon.png|link=Bottle of water (0.6L)]] x1<br/>[[Bottle of water (0.6L)]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Fleece Icon.png|link=Fleece fabric]] x1<br/>[[Fleece fabric]]
+|-
+![[File:EFT Augmentin-antibiotic-pills Icon.png|link=Augmentin antibiotic pills]] x1<br/>[[Augmentin antibiotic pills]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:XTG-12icon.png|link=XTG-12 antidote injector]] x1<br/>[[XTG-12 antidote injector]]
+|-
+![[File:Wd-40400icon.png|link=WD-40 (400ml)]] x1<br/>[[WD-40 (400ml)]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:WD40 100ml Icon.png|link=WD-40 (100ml)]] x1<br/>[[WD-40 (100ml)]]
+|-
+![[File:PumpkinLootContainerIcon.png|link=Pumpkin with sweets]] x1<br/>[[Pumpkin with sweets]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:PumpkinHelmetIcon.png|link=Jack-o'-lantern tactical pumpkin helmet]] x1<br/>[[Jack-o'-lantern tactical pumpkin helmet]]
+|-
+![[File:Christmas ornament red icon.png|link=Christmas tree ornament (Red)]] x1<br/>[[Christmas tree ornament (Red)]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Christmas ornament silver icon.png|link=Christmas tree ornament (Silver)]] x1<br/>[[Christmas tree ornament (Silver)]]
+|-
+![[File:Christmas ornament silver icon.png|link=Christmas tree ornament (Silver)]] x1<br/>[[Christmas tree ornament (Silver)]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Christmas ornament violet icon.png|link=Christmas tree ornament (Violet)]] x1<br/>[[Christmas tree ornament (Violet)]]
+|-
+![[File:Christmas ornament violet icon.png|link=Christmas tree ornament (Violet)]] x1<br/>[[Christmas tree ornament (Violet)]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Christmas ornament red icon.png|link=Christmas tree ornament (Red)]] x1<br/>[[Christmas tree ornament (Red)]]
+|-
+![[File:Christmas ornament red icon.png|link=Christmas tree ornament (Red)]] x1<br/>[[Christmas tree ornament (Red)]]<br/>+<br/>[[File:Christmas ornament silver icon.png|link=Christmas tree ornament (Silver)]] x1<br/>[[Christmas tree ornament (Silver)]]<br/>+<br/>[[File:Christmas ornament violet icon.png|link=Christmas tree ornament (Violet)]] x1<br/>[[Christmas tree ornament (Violet)]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Ded Moroz Figurine icon.png|link=Ded Moroz figurine]] x2<br/>[[Ded Moroz figurine]]
+|-
+![[File:Mr Kerman's cat hologram Icon.png|link=Mr Kerman's cat hologram]] x1<br/>[[Mr Kerman's cat hologram]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Mr Kerman's cat hologram Icon.png|link=Mr Kerman's cat hologram]] x1<br/>[[Mr Kerman's cat hologram]]<br/>+<br/>[[File:Terragroup Labs access keycard icon.png|link=TerraGroup Labs access keycard]] x1<br/>[[TerraGroup Labs access keycard]]
+|-
+![[File:Pointy guy figurine icon.png|link=Pointy guy figurine]] x1<br/>[[Pointy guy figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:RustedIcon.png|link=Rusted bloody key]] x1<br/>[[Rusted bloody key]]
+|-
+![[File:Cultist figurine icon.png|link=Cultist figurine]] x5<br/>[[Cultist figurine]]
+!<big>→</big>
+!11 h 6 min
+!<big>→</big>
+![[File:Cultist Knife icon.png|link=Cultist knife]] x1<br/>[[Cultist knife]]
+|-
+![[File:TransilluminatorIcon.png|link=LEDX Skin Transilluminator]] x1<br/>[[LEDX Skin Transilluminator]]
+!<big>→</big>
+!11 h 6 min
+!<big>→</big>
+![[File:Blue Folders materials icon.png|link=TerraGroup "Blue Folders" materials]] x1<br/>[[TerraGroup "Blue Folders" materials]]
+|-
+![[File:Bitcoin icon.png|link=Physical Bitcoin]] x1<br/>[[Physical Bitcoin]]
+!<big>→</big>
+!11 h 6 min
+!<big>→</big>
+![[File:GreenBat Icon.png|link=GreenBat lithium battery]] x2<br/>[[GreenBat lithium battery]]<br/>+<br/>[[File:Tetriz icon.png|link=Tetriz portable game console]] x2<br/>[[Tetriz portable game console]]
+|-
+|}
+
+=====Repeatable Sacrifices=====
+{| class="wikitable sortable"
+! colspan="2" |Sacrificed Item
+! Duration
+! colspan="2" |Outcome
+|-
+![[File:Left half of a Physical Bitcoin icon.png|link=Left half of a Physical Bitcoin]] x1<br/>[[Left half of a Physical Bitcoin]]
+!<big>→</big>
+!11 min 6 sec
+!<big>→</big>
+![[File:Right half of a Physical Bitcoin icon.png|link=Right half of a Physical Bitcoin]] x1<br/>[[Right half of a Physical Bitcoin]]
+|-
+![[File:Right half of a Physical Bitcoin icon.png|link=Right half of a Physical Bitcoin]] x1<br/>[[Right half of a Physical Bitcoin]]
+!<big>→</big>
+!11 min 6 sec
+!<big>→</big>
+![[File:Left half of a Physical Bitcoin icon.png|link=Left half of a Physical Bitcoin]] x1<br/>[[Left half of a Physical Bitcoin]]
+|-
+![[File:Left half of a Physical Bitcoin icon.png|link=Left half of a Physical Bitcoin]] x1<br/>[[Left half of a Physical Bitcoin]]<br/>+<br/>[[File:Right half of a Physical Bitcoin icon.png|link=Right half of a Physical Bitcoin]] x1<br/>[[Right half of a Physical Bitcoin]]
+!<big>→</big>
+!11 min 6 sec
+!<big>→</big>
+![[File:Bitcoin icon.png|link=Physical Bitcoin]] x1<br/>[[Physical Bitcoin]]
+|-
+![[File:Mazoni golden dumbbell icon.png|link=Mazoni golden dumbbell]] x1<br/>[[Mazoni golden dumbbell]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Mazoni golden dumbbell icon.png|link=Mazoni golden dumbbell]] x1<br/>[[Mazoni golden dumbbell]]
+|-
+![[File:Secure container Gamma (Loui Peeton) icon.png|link=Secure container Gamma (Loui Peeton)]] x1<br/>[[Secure container Gamma (Loui Peeton)]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:Secure container Gamma (Loui Peeton) icon.png|link=Secure container Gamma (Loui Peeton)]] x1<br/>[[Secure container Gamma (Loui Peeton)]]
+|-
+![[File:PMC Origins figurine icon.png|link=PMC Origins figurine]] x1<br/>[[PMC Origins figurine]]
+!<big>→</big>
+!1 h 6 min
+!<big>→</big>
+![[File:PMC Origins figurine icon.png|link=PMC Origins figurine]] x1<br/>[[PMC Origins figurine]]
+|-
+![[File:Ref figurine icon.png|link=Ref figurine]] x5<br/>[[Ref figurine]]
+!<big>→</big>
+!11 h 6 min
+!<big>→</big>
+!Any 1 item from the Arena BattlePass<br/>[[Arena BattlePass#Season_0|Season 0]] or [[Arena BattlePass#Season_1|Season 1]],<br/>from the [[Customs Tactical Map]],<br/>or from [[Ref's Drop I]].
+|-
+|}
+
+==Customization==
+The Hideout can be customized with different ceilings, walls, floors and shooting range targets. It is also possible to install [[posters]] and trophies at the different modules.
+<div style="display:table"><tabber>Ceilings=
+{| class="wikitable"
+|-
+!Image
+!Name
+!Requirement
+|-
+![[File:Bare ceiling image.png|200px]]
+|Bare ceiling
+|Default
+|-
+![[File:Gray ceiling image.png|200px]]
+|Gray ceiling
+|PMC level 20
+|-
+![[File:White ceiling image.png|200px]]
+|White ceiling
+|[[Antique Enthusiast]] quest
+|-
+![[File:Dirty ceiling image.png|200px]]
+|Dirty ceiling
+|[[Minute of Fame]] quest
+|-
+![[File:Factory ceiling image.png|200px]]
+|Factory ceiling
+|What Not To Wear [[achievement]]
+|-
+![[File:Whitewashed Ceiling image.png|200px]]
+|Whitewashed Ceiling
+|Firefly [[achievement]]
+|-
+![[File:Minotaur's Lair ceiling image.png|200px]]
+|Minotaur's Lair
+|Dungeon Master event [[Achievements#Event_achievements|achievement]]
+|-
+![[File:Dropped ceiling image.png|200px]]
+|Dropped ceiling
+|[[Prestige]] level 3
+|-
+![[File:Gilded ceiling image.png|200px]]
+|Gilded ceiling
+|[[Prestige]] level 6
+|-
+![[File:Black wood ceiling image.png|200px]]
+|Black wood ceiling
+|[[BattlePass#Season_1%3A_KORD_BREACH|BattlePass Season 1]] page 1
+5 Documents
+|-
+![[File:Savior's ceiling image.png|200px]]
+|Savior's ceiling
+|Escape from Tarkov with the "Savior" ending
+|-
+![[File:Survivor's ceiling image.png|200px]]
+|Survivor's ceiling
+|Escape from Tarkov with the "Survivor" ending
+|-
+![[File:Mercenary's ceiling image.png|200px]]
+|Mercenary's ceiling
+|Escape from Tarkov with the "Debtor" ending
+|-
+![[File:Fallen in the Darkness ceiling image.png|200px]]
+|Fallen in the Darkness ceiling
+|Escape from Tarkov with the "Fallen" ending
+|-
+![[File:Boot Camp ceiling image.png|200px]]
+|Boot Camp
+|Operator reward from the [https://www.escapefromtarkov.com/exfil_brothers_program "EXFIL Brothers" program]
+|-
+![[File:Sunshine image.png|200px]]
+|Sunshine
+|Can only be obtained during [https://www.escapefromtarkov.com/news/id/325 special events]
+|-
+![[File:Rotten ceiling image.png|200px]]
+|Rotten ceiling
+|Can only be obtained during [https://www.escapefromtarkov.com/news/id/361 special events]
+|-
+![[File:Echo Of Battle ceiling image.png|200px]]
+|Echo Of Battle
+|Preordered any game edition
+|-
+![[File:Forgotten ceiling image.png|200px]]
+|Forgotten
+|Preordered "The Unheard" or "Edge of Darkness" game edition
+|-
+![[File:Dark Ceiling image.png|200px]]
+|Dark Ceiling
+|Buying the related expansion in the Expansion Hub
+|-
+![[File:Paper Lanterns image.png|200px]]
+|Paper Lanterns
+|Buying the related expansion in the Expansion Hub
+|-
+![[File:Exposed Ceiling image.png|200px]]
+|Exposed Ceiling
+|Buying the related expansion in the Expansion Hub
+|-
+|}
+|-|Walls=
+{| class="wikitable"
+|-
+!Image
+!Name
+!Requirement
+|-
+![[File:Standard walls image.png|200px]]
+|Standard walls
+|Default
+|-
+![[File:Orange paint image.png|200px]]
+|Orange paint
+|PMC level 10
+|-
+![[File:Red paint image.png|200px]]
+|Red paint
+|[[Crisis]] quest 
+|-
+![[File:Bricks image.png|200px]]
+|Bricks
+|[[Antique Enthusiast]] quest
+|-
+![[File:Blue paint image.png|200px]]
+|Blue paint
+|Ready for Anything [[achievement]]
+|-
+![[File:Factory walls image.png|200px]]
+|Factory walls
+|Hammer and Scythe [[achievement]]
+|-
+![[File:Modest wallpaper image.png|200px]]
+|Modest wallpaper
+|All-Wheel Drive [[achievement]]
+|-
+![[File:Lighthouse Walls image.png|200px]]
+|Lighthouse Walls
+|Firefly [[achievement]]
+|-
+![[File:Minotaur's Lair walls image.png|200px]]
+|Minotaur's Lair
+|Dungeon Master event [[Achievements#Event_achievements|achievement]]
+|-
+![[File:Quiet Luxury image.png|200px]]
+|Quiet Luxury
+|[[Prestige]] level 2
+|-
+![[File:White walls image.png|200px]]
+|White walls
+|[[Prestige]] level 5
+|-
+![[File:White accent walls image.png|200px]]
+|White accent walls
+|[[BattlePass#Season_1%3A_KORD_BREACH|BattlePass Season 1]] page 8
+13 Documents
+|-
+![[File:Red accent walls image.png|200px]]
+|Red accent walls
+|"Ruthless" league rank in [[Season_1:_KORD_BREACH|Season 1: KORD BREACH]]
+|-
+![[File:Savior's walls image.png|200px]]
+|Savior's walls
+|Escape from Tarkov with the "Savior" ending
+|-
+![[File:Survivor's walls image.png|200px]]
+|Survivor's walls
+|Escape from Tarkov with the "Survivor" ending
+|-
+![[File:Mercenary's walls image.png|200px]]
+|Mercenary's walls
+|Escape from Tarkov with the "Debtor" ending
+|-
+![[File:Fallen in the Darkness walls image.png|200px]]
+|Fallen in the Darkness walls
+|Escape from Tarkov with the "Fallen" ending
+|-
+![[File:Boot Camp walls image.png|200px]]
+|Boot Camp
+|Operator reward from the [https://www.escapefromtarkov.com/exfil_brothers_program "EXFIL Brothers" program]
+|-
+![[File:Tranquility image.png|200px]]
+|Tranquility
+|Can only be obtained during [https://www.escapefromtarkov.com/news/id/325 special events]
+|-
+![[File:Concrete image.png|200px]]
+|Concrete
+|Can only be obtained during [https://www.escapefromtarkov.com/news/id/361 special events]
+|-
+![[File:Echo Of Battle walls image.png|200px]]
+|Echo Of Battle
+|Preordered any game edition
+|-
+![[File:Forgotten walls image.png|200px]]
+|Forgotten
+|Preordered "The Unheard" or "Edge of Darkness" game edition
+|-
+![[File:Graffiti Walls image.png|200px]]
+|Graffiti Walls
+|Buying the related expansion in the Expansion Hub
+|-
+![[File:Geshen image.png|200px]]
+|Geshen
+|Buying the related expansion in the Expansion Hub
+|-
+![[File:OSB with posters image.png|200px]]
+|OSB with posters
+|Buying the related expansion in the Expansion Hub
+|-
+|}
+|-|Floors=
+{| class="wikitable"
+|-
+!Image
+!Name
+!Requirement
+|-
+![[File:Standard floor image.png|200px]]
+|Standard floor
+|Default
+|-
+![[File:Linoleum image.png|200px]]
+|Linoleum
+|PMC level 15
+|-
+![[File:Laminate image.png|200px]]
+|Laminate
+|[[Combat Proven]] quest
+|-
+![[File:English herringbone image.png|200px]]
+|English herringbone
+|[[Delivery From the Past]] quest
+|-
+![[File:Parquet image.png|200px]]
+|Parquet
+|[[Between Two Fires]] or [[Decisions, Decisions]] or [[Postponed Reward]] quest
+|-
+![[File:Factory floor image.png|200px]]
+|Factory floor
+|Make a Notch [[achievement]]
+|-
+![[File:Small tiles image.png|200px]]
+|Small tiles
+|Jack of All Trades [[achievement]]
+|-
+![[File:Universal Linoleum image.png|200px]]
+|Universal Linoleum
+|Firefly [[achievement]]
+|-
+![[File:Minotaur's Lair floor image.png|200px]]
+|Minotaur's Lair
+|Dungeon Master event [[Achievements#Event_achievements|achievement]]
+|-
+![[File:Luxury flooring image.png|200px]]
+|Luxury flooring
+|[[Prestige]] level 1
+|-
+![[File:Gray wood image.png|200px]]
+|Gray wood
+|[[Prestige]] level 4
+|-
+![[File:Black Herringbone image.png|200px]]
+|Black Herringbone
+|[[BattlePass#Season_1%3A_KORD_BREACH|BattlePass Season 1]] page 1
+7 Documents
+|-
+![[File:Savior's floor image.png|200px]]
+|Savior's floor
+|Escape from Tarkov with the "Savior" ending
+|-
+![[File:Survivor's floor image.png|200px]]
+|Survivor's floor
+|Escape from Tarkov with the "Survivor" ending
+|-
+![[File:Mercenary's floor image.png|200px]]
+|Mercenary's floor
+|Escape from Tarkov with the "Debtor" ending
+|-
+![[File:Fallen in the Darkness floor image.png|200px]]
+|Fallen in the Darkness
+|Escape from Tarkov with the "Fallen" ending
+|-
+![[File:Boot Camp floor image.png|200px]]
+|Boot Camp
+|Operator reward from the [https://www.escapefromtarkov.com/exfil_brothers_program "EXFIL Brothers" program]
+|-
+![[File:Synthetic grass image.png|200px]]
+|Synthetic grass
+|Can only be obtained during [https://www.escapefromtarkov.com/news/id/325 special events]
+|-
+![[File:Bare concrete image.png|200px]]
+|Bare concrete
+|Can only be obtained during [https://www.escapefromtarkov.com/news/id/361 special events]
+|-
+![[File:Echo Of Battle floor image.png|200px]]
+|Echo Of Battle
+|Preordered any game edition
+|-
+![[File:Forgotten floor image.png|200px]]
+|Forgotten
+|Preordered "The Unheard" or "Edge of Darkness" game edition
+|-
+![[File:Neon Floor image.png|200px]]
+|Neon Floor
+|Buying the related expansion in the Expansion Hub
+|-
+![[File:Dragon image.png|200px]]
+|Dragon
+|Buying the related expansion in the Expansion Hub
+|-
+![[File:Crime Scene image.png|200px]]
+|Crime Scene
+|Buying the related expansion in the Expansion Hub
+|-
+|}
+|-|Targets=
+{| class="wikitable"
+|-
+!Image
+!Name
+!Requirement
+|-
+![[File:Standard target image.png|200px]]
+|Standard target
+|Default
+|-
+![[File:Sports target image.png|200px]]
+|Sports target
+|Shooting Range level 3
+|-
+![[File:Bear target image.png|200px]]
+|Bear target
+|[[The Survivalist Path - Wounded Beast]] quest
+|-
+![[File:Hog target image.png|200px]]
+|Hog target
+|[[The Huntsman Path - Big Game]] quest
+|-
+![[File:Bottle target image.png|200px]]
+|Bottle target
+|[[Booze]] quest
+|-
+![[File:Colored target image.png|200px]]
+|Colored target
+|[[The Tarkov Shooter - Part 3]] quest
+|-
+![[File:Duck target image.png|200px]]
+|Duck target
+|[[Power of Persuasion]] quest
+|-
+![[File:Scavenger target image.png|200px]]
+|Scavenger target
+|Duck Hunt event [[Achievements#Event_achievements|achievement]]
+|-
+![[File:Crow target image.png|200px]]
+|Crow target
+|[[Prestige]] level 3 in the PvP game mode
+|-
+![[File:Darts target image.png|200px]]
+|Darts target
+|[[Prestige]] level 4 in the PvP game mode
+|-
+![[File:Rat target image.png|200px]]
+|Rat target
+|[[Prestige]] level 5 in the PvP game mode
+|-
+![[File:Rooster target image.png|200px]]
+|Rooster target
+|[[Prestige]] level 6 in the PvP game mode
+|-
+![[File:Mosquito target image.png|200px]]
+|Mosquito target
+|[[Prestige]] level 3 in the PvE game mode
+|-
+![[File:Ant target image.png|200px]]
+|Ant target
+|[[Prestige]] level 4 in the PvE game mode
+|-
+![[File:Bumblebee target image.png|200px]]
+|Bumblebee target
+|[[Prestige]] level 5 in the PvE game mode
+|-
+![[File:Scolopendra target image.png|200px]]
+|Scolopendra target
+|[[Prestige]] level 6 in the PvE game mode
+|-
+![[File:Scorpion target image.png|200px]]
+|Scorpion target
+|[[BattlePass#Season_1%3A_KORD_BREACH|BattlePass Season 1]] page 2
+3 Documents
+|-
+![[File:Black Division target image.png|200px]]
+|Black Division target
+|[[BattlePass#Season_1%3A_KORD_BREACH|BattlePass Season 1]] page 5
+5 Documents
+|-
+![[File:Wedge target image.png|200px]]
+|Wedge target
+|"Veteran" league rank in [[Season_1:_KORD_BREACH|Season 1: KORD BREACH]]
+|-
+![[File:Killa target image.png|200px]]
+|Killa target
+|Can only be obtained during special events
+|-
+![[File:Tagilla target image.png|200px]]
+|Tagilla target
+|Can only be obtained during special events
+|-
+![[File:Zryachiy target image.png|200px]]
+|Zryachiy target
+|Can only be obtained during special events
+|-
+![[File:Knight target image.png|200px]]
+|Knight target
+|Can only be obtained during special events
+|-
+![[File:Axeman target image.png|200px]]
+|Axeman target
+|Preordered any game edition
+|-
+![[File:Ace Of Spades target image.png|200px]]
+|Ace Of Spades target
+|Preordered "The Unheard" or "Edge of Darkness" game edition
+|-
+|}
+</tabber></div>
+
+==Gallery==
+<center>
+<li style="display: inline-block;"><gallery mode="slideshow">
+File:Hideout Showcase 23.png
+File:Hideout Showcase 1.png
+File:Hideout Showcase 2.png
+File:Hideout Showcase 3.png
+File:Hideout Showcase 4.png
+File:Hideout Showcase 5.png
+File:Hideout Showcase 6.png
+File:Hideout Showcase 7.png
+File:Hideout Showcase 8.png
+File:Hideout Showcase 9.png
+File:Hideout Showcase 10.png
+File:Hideout Showcase 11.png
+File:Hideout Showcase 12.png
+File:Hideout Showcase 13.png
+File:Hideout Showcase 14.png
+File:Hideout Showcase 15.png
+File:Hideout Showcase 16.png
+File:Hideout Showcase 17.png
+File:Hideout Showcase 18.png
+File:Hideout Showcase 19.png
+File:Hideout Showcase 20.png
+File:Hideout Showcase 21.png
+File:Hideout Showcase 22.png
+</gallery></li>
+</center>
+
+==Trivia==
+<li style="display: inline-block;"><gallery widths="300" heights="169" mode="packed">
+File:AprilFools-Toothpaste.png|Comically large toothpaste added for the 2022 April fools event
+</gallery></li>
+
+{{Navbox locations}}
+[[Category:Locations]]
+
+[[cs:Úkryt]]
+[[de:Hideout]]
+[[fr:Planque]]
+[[ru:Убежище]]

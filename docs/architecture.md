@@ -1,0 +1,31 @@
+# Architecture
+
+The executable owns an in-memory State and an exclusive operating-system file lock for its local data directory. egui renders only on input or requested redraws. There is no service, embedded browser, network client, or game integration.
+
+State contains schema_version, selected_profile, and independent profiles. Each profile owns monotonically allocated entry IDs. Entries contain a mission/construction kind, manual status, location, free-form guide notes, and item requirements. Completing requirements does not automatically complete a mission.
+
+Load and import validate schema version, profile selection, IDs, titles, and quantities. Files over 10 MB are refused. On edit the app serializes valid state to a new temporary file, flushes it, moves the previous main save to .bak, and renames the temporary file into place. This rotation is recoverable but is not a transactional database; crashes can leave intermediate files. Startup blocks editing if the main file is corrupt or missing with a backup present. A stale .tmp is preserved for manual review.
+
+Exports use the same versioned format. Imports validate before persisting and only then replace the live state. A running application holds an fs2 file lock, released by the OS even after a crash. A second instance shows a startup error.
+
+Application code uses manual data only. Future catalog data should live separately from player progress and carry source attribution, game version, and fetch date. Preserve stable identifiers and define migrations before adding catalog sync.
+
+Platform target: Windows MSVC. Linux/macOS portability is not configured or verified. Packaging produces a portable ZIP. Installer support, signing, and clean-PC validation remain release work.
+
+## Bundled wiki catalog
+src/catalog.rs installs data/catalog.json into both profiles using stable source keys. New optional fields on saved entries deserialize old backups without changing schema version. Installation adds missing entries; it preserves existing objective definitions and completion flags. Objective checkboxes are saved independently from overall mission status. Raw source revisions, attribution, coverage, and refresh policy are documented in data/README.md. Runtime remains offline.
+
+## Saved presentation and catalog metadata
+State.settings contains appearance and validated text sizing with serde defaults for old backups. Catalog metadata now includes trader and map names identified in objective text. Installation refreshes only these metadata fields, preserving objective completion, recipes, notes, and statuses. scripts/catalog-metadata.cjs derives metadata from the saved source and is called during future wiki imports.
+
+src/checklist_ui.rs groups missions and renders station cards. Station identity comes from stable catalog keys; level ordering is numeric. Map buttons open the user's browser without adding runtime network requests or embedding a browser engine. Exact objective locations and embedded map imagery are not implemented.
+
+## Offline maps and trader cards (current behavior)
+External-map-only behavior is superseded. src/map_viewer.rs displays embedded PNG assets from src/map_assets.rs. The viewer accepts a mission title, direction text, and suggested locations. Decoding runs in one worker with bounded dimensions/allocation and a bounded result channel. It requests a redraw on completion rather than polling. Only the selected decoded map and texture are retained; the texture is released on close. Image PNG support reuses an existing transitive dependency as a direct dependency, without additional decoder packages.
+
+Mission navigation now starts with trader cards; selecting one shows mission cards. All missions / list remains available. Rendering is bounded to 18 mission cards or 50 list rows per page. UI selection and map cache are transient and never replace saved progress. Map world images are offline references; exact objective coordinates and automated pins remain outside current coverage.
+
+## Unlock metadata and focused mission state
+Optional tier and unlock_order fields are migrated from catalog metadata without replacing progress. Settings persists MissionSort and wheel_sensitivity with serde defaults; imported values are validated. scripts/import-unlocks.cjs refreshes mission infobox metadata and revision identifiers; scripts/catalog-metadata.cjs reapplies the saved metadata during normal catalog refreshes. Tier means wiki loyalty level; unlock_order is the wiki LL quests-completed threshold, not an invented graph depth. Exact dependency graphs and player availability remain outside current scope.
+
+MissionView owns transient focus and closing state, reset on profile/trader navigation. Detail editing lives outside the card grid. egui animations request repaint only until the 160 ms focus transition settles. The map canvas uses the existing one-texture cache; wheel zoom changes its draw transform rather than decoding another image.

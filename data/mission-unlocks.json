@@ -1,0 +1,6484 @@
+{
+  "retrieved_at": "2026-12-26T17:15:51.240Z",
+  "source": "https://escapefromtarkov.fandom.com",
+  "missions": [
+    {
+      "title": "Debut",
+      "revision": 365352,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Background Check",
+      "revision": 365226,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Oil Run",
+      "revision": 365670,
+      "tier": 1,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Shootout Picnic",
+      "revision": 365811,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Delivery From the Past",
+      "revision": 365358,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Bad Rep Evidence",
+      "revision": 365230,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Ice Cream Cones",
+      "revision": 365543,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Postman Pat - Part 1",
+      "revision": 365707,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Shaking Up the Teller",
+      "revision": 365801,
+      "tier": 1,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "5"
+      }
+    },
+    {
+      "title": "The Punisher - Part 2",
+      "revision": 371101,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Punisher - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Punisher - Part 3",
+      "revision": 365919,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Punisher - Part 2"
+      ],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Punisher - Part 4",
+      "revision": 365920,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Punisher - Part 3"
+      ],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Punisher - Part 5",
+      "revision": 367713,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Punisher - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Punisher - Part 6",
+      "revision": 369158,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Punisher - Part 5"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Big Customer",
+      "revision": 366783,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Chemical - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Ironclad Proof",
+      "revision": 367043,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "The Tarkov Import",
+      "revision": 365938,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Grenadier",
+      "revision": 365496,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Regulated Materials",
+      "revision": 365747,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Bunker",
+      "revision": 368424,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Anesthesia",
+      "revision": 365211,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Search Mission",
+      "revision": 365781,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Documents",
+      "revision": 365370,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "No Place for Renegades",
+      "revision": 365658,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Intimidator",
+      "revision": 365561,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Capturing Outposts",
+      "revision": 365275,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Escort",
+      "revision": 367747,
+      "tier": 4,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "2"
+      }
+    },
+    {
+      "title": "The Punisher - Part 1",
+      "revision": 368546,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Easy Job",
+      "revision": 365389,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Power of Persuasion",
+      "revision": 365710,
+      "tier": 1,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Job for a Patriot",
+      "revision": 365571,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Shooting Cans",
+      "revision": 367746,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Luxurious Life",
+      "revision": 365602,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Properties All Around",
+      "revision": 365730,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Getting Some Air",
+      "revision": 365469,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Easy-Breezy",
+      "revision": 365393,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Belka and Strelka",
+      "revision": 365239,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Unique Experience",
+      "revision": 366007,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "The Art of Explosion",
+      "revision": 365875,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Special Order",
+      "revision": 368113,
+      "tier": 4,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Shortage",
+      "revision": 367764,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [
+        "First in Line",
+        "Operation Aquarius",
+        "Supply Plans"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Sanitary Standards",
+      "revision": 365772,
+      "tier": 2,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Operation Aquarius",
+      "revision": 365676,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Blood in the Water",
+      "revision": 365250,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [
+        "First in Line",
+        "Operation Aquarius",
+        "Supply Plans"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Charity",
+      "revision": 367633,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Pharmacist",
+      "revision": 365700,
+      "tier": 1,
+      "unlock_order": 2,
+      "prerequisites": [
+        "First in Line",
+        "Operation Aquarius",
+        "Supply Plans"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Supply Plans",
+      "revision": 365860,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "General Wares",
+      "revision": 367762,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Car Repair",
+      "revision": 367761,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Health Care Privacy - Part 1",
+      "revision": 368547,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Health Care Privacy - Part 5",
+      "revision": 371115,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Health Care Privacy - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Health Care Privacy - Part 4",
+      "revision": 371113,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [
+        "Health Care Privacy - Part 3"
+      ],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Health Care Privacy - Part 3",
+      "revision": 365507,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Health Care Privacy - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Health Care Privacy - Part 2",
+      "revision": 371110,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [
+        "Health Care Privacy - Part 1"
+      ],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Decontamination Service",
+      "revision": 370728,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Colleagues",
+      "revision": 365315,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Disease History",
+      "revision": 367752,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Our Own Land",
+      "revision": 368480,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Reconnaissance",
+      "revision": 365744,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "You've Got Mail",
+      "revision": 366047,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Best Job in the World",
+      "revision": 371248,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Kings of the Rooftops",
+      "revision": 365583,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Green Corridor",
+      "revision": 365495,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Glory to CPSU",
+      "revision": 365488,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "District Patrol",
+      "revision": 367700,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "First in Line",
+      "revision": 365428,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Good Times - Part 1",
+      "revision": 368334,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Good Times - Part 1#Requirements"
+      ],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hell on Earth - Part 1",
+      "revision": 365511,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Good Times - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Good Times - Part 2",
+      "revision": 365889,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Airmail"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Viewer",
+      "revision": 367730,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Minute of Fame"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hell on Earth - Part 2",
+      "revision": 368437,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Hell on Earth - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Possessor",
+      "revision": 365706,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Health Care Privacy - Part 6",
+      "revision": 365510,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [
+        "Health Care Privacy - Part 5"
+      ],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Special Comms",
+      "revision": 365831,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Shipping Delay - Part 1",
+      "revision": 365806,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "A Helping Hand"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Forge a Friendship",
+      "revision": 365441,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Swift Retribution",
+        "Natural Exchange"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Half-Empty",
+      "revision": 365500,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Forge a Friendship"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Stick in the Wheel",
+      "revision": 365848,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Half-Empty"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Oil Change",
+      "revision": 368307,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Oil Change#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Fall Ailment",
+      "revision": 365416,
+      "tier": 1,
+      "unlock_order": 4,
+      "prerequisites": [
+        "First in Line",
+        "Operation Aquarius",
+        "Supply Plans"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Postman Pat - Part 2",
+      "revision": 365708,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Postman Pat - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Out of Curiosity",
+      "revision": 366790,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Chemical - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Aid Stations",
+      "revision": 365196,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Collector",
+      "revision": 368418,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Collector#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Tarkov-Style Diplomacy",
+      "revision": 365869,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "A Difficult Choice",
+      "revision": 369442,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Huntsman Path - Sadist"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Choice",
+      "revision": 368403,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Punisher - Part 6"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Crisis",
+      "revision": 368114,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Seaside Vacation",
+      "revision": 365782,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Lost Contact",
+      "revision": 365600,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Compensation for Damage - Wager",
+      "revision": 368549,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [
+        "Compensation for Damage - Wager#Requirements"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Compensation for Damage - Trust",
+      "revision": 368548,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [
+        "Compensation for Damage - Trust#Requirements"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Compensation for Damage - Barkeep",
+      "revision": 368550,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [
+        "Compensation for Damage - Barkeep#Requirements"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Drug Trafficking",
+      "revision": 366135,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Population Census",
+      "revision": 365705,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Urban Medicine",
+      "revision": 370420,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Pets Won't Need It",
+      "revision": 365698,
+      "tier": 2,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Paramedic",
+      "revision": 365685,
+      "tier": 2,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Against the Conscience - Part 1",
+      "revision": 369947,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Hold the Lead",
+        "Create a Distraction - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Between Two Fires",
+      "revision": 369950,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Against the Conscience - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Quality Standard",
+      "revision": 365739,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Good Times - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Establish Contact",
+      "revision": 368313,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Establish Contact#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Friend Among Strangers",
+      "revision": 366060,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Establish Contact"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Immunity (quest)",
+      "revision": 366061,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Friend Among Strangers"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Small Business - Part 1",
+      "revision": 366460,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Immunity (quest)"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Small Business - Part 2",
+      "revision": 366063,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Small Business - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Small Business - Part 3",
+      "revision": 366064,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Small Business - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Thirsty - Echo",
+      "revision": 369414,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Thirsty - Delivery"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Thirsty - Secrets",
+      "revision": 369415,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Thirsty - Echo"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "A Healthy Alternative",
+      "revision": 365172,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "One Less Loose End"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "All Is Revealed",
+      "revision": 365205,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Beneath The Streets",
+      "revision": 367631,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Is This a Reference?",
+      "revision": 369879,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Is This a Reference?#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Abandoned Cargo",
+      "revision": 365182,
+      "tier": 1,
+      "unlock_order": 2,
+      "prerequisites": [
+        "First in Line",
+        "Operation Aquarius",
+        "Supply Plans"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Shipment Tracking",
+      "revision": 365805,
+      "tier": 1,
+      "unlock_order": 4,
+      "prerequisites": [
+        "First in Line",
+        "Operation Aquarius",
+        "Supply Plans"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "4"
+      }
+    },
+    {
+      "title": "The Tarkov Butcher",
+      "revision": 365937,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "This Tape Sucks",
+      "revision": 367716,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Offensive Reconnaissance"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Biochemistry",
+      "revision": 365248,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "War Never Changes"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "War Never Changes",
+      "revision": 368376,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "War Never Changes#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Invasive Therapy",
+      "revision": 365564,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Supplier",
+      "revision": 366067,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Extortionist",
+      "revision": 366069,
+      "tier": 1,
+      "unlock_order": 2,
+      "prerequisites": [
+        "Burning Rubber",
+        "Supplier"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Stirrup",
+      "revision": 366070,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "What’s on the Flash Drive?",
+      "revision": 366072,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [
+        "Burning Rubber",
+        "Supplier"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Golden Swag",
+      "revision": 367731,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [
+        "Burning Rubber",
+        "Supplier"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Polikhim Hobo",
+      "revision": 366071,
+      "tier": 1,
+      "unlock_order": 2,
+      "prerequisites": [
+        "Burning Rubber",
+        "Supplier"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Chemical - Part 1",
+      "revision": 371270,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [
+        "Burning Rubber",
+        "Supplier"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Chemical - Part 2",
+      "revision": 366075,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Chemical - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Chemical - Part 4",
+      "revision": 366784,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Chemical - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Chemical - Part 3",
+      "revision": 368333,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Chemical - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Friend From the West",
+      "revision": 366078,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Vitamins",
+      "revision": 366079,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Supplements",
+      "revision": 366080,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Informed Means Armed",
+      "revision": 367732,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [
+        "Burning Rubber",
+        "Supplier"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Chumming",
+      "revision": 368431,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Bullshit",
+      "revision": 366147,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Silent Caliber",
+      "revision": 367702,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "From Hand to Hand",
+      "revision": 368093,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Setup",
+      "revision": 366145,
+      "tier": 2,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Rigged Game",
+      "revision": 366148,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Classified Technologies",
+      "revision": 367414,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Safe Corridor",
+      "revision": 366149,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Night Sweep",
+      "revision": 366150,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Missing Cargo",
+      "revision": 367407,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Long Road",
+      "revision": 367406,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Compensation for Damage - Collection",
+      "revision": 368551,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [
+        "Compensation for Damage - Collection#Requirements"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Compensation for Damage - Wergild",
+      "revision": 368552,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [
+        "Compensation for Damage - Wergild#Requirements"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Top Secret",
+      "revision": 368494,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "House Arrest",
+      "revision": 370634,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Debtor",
+      "revision": 367410,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Beyond the Red Meat",
+      "revision": 367411,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Secret Recipe",
+      "revision": 370655,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Burning Rubber",
+      "revision": 366068,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Pyramid Scheme",
+      "revision": 370673,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Exit Here",
+      "revision": 367424,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Walls Have Eyes",
+      "revision": 370665,
+      "tier": 2,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Private Club",
+      "revision": 369771,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [
+        "Burning Rubber",
+        "Supplier"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "A Familiar Face...",
+      "revision": 366655,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Scope the Clearing",
+      "revision": 366644,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "A Familiar Face..."
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Stimulating Demand",
+      "revision": 367738,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Fishing Gear",
+      "revision": 367443,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Tigr Safari",
+      "revision": 367444,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Scrap Metal",
+      "revision": 367445,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Eagle Eye",
+      "revision": 367446,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Humanitarian Supplies",
+      "revision": 370667,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "The Cult",
+      "revision": 367729,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "One-Way Ticket",
+      "revision": 367451,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Fuel Shortage",
+      "revision": 367452,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "I Need More Power",
+      "revision": 367734,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Master Key",
+      "revision": 367454,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Weapons Circulation",
+      "revision": 368883,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Metal Birds",
+      "revision": 367733,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "No Swiping",
+      "revision": 367718,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [
+        "Burning Rubber",
+        "Supplier"
+      ],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Easy Money - Part 1",
+      "revision": 368401,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Minute of Fame",
+      "revision": 367418,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Good Times - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Serious Allegations",
+      "revision": 367419,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Viewer"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Proper Comeback",
+      "revision": 367420,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Camera, Action!"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Thirsty - Breadwinner",
+      "revision": 367421,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Thirsty - Hounds"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Thirsty - Delivery",
+      "revision": 367422,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Thirsty - Breadwinner"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Irresistible",
+      "revision": 367719,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Dangerous Props",
+      "revision": 367720,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [
+        "Irresistible"
+      ],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Connections Up North",
+      "revision": 365328,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "The Higher They Fly",
+      "revision": 367427,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Swift Retribution",
+        "Inevitable Response"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Route Deviation",
+      "revision": 368378,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Higher They Fly"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hindsight 20/20",
+      "revision": 368379,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Route Deviation"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Key Partner",
+      "revision": 368557,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Hindsight 20/20"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Killer Argument",
+      "revision": 368558,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Key Partner"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Choose Your Friends Wisely",
+      "revision": 369371,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Discombobulate",
+        "Killer Argument"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Indisputable Authority",
+      "revision": 367430,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Offensive Reconnaissance"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Profitable Venture",
+      "revision": 368408,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Safety Guarantee",
+      "revision": 368404,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Never Too Late To Learn",
+      "revision": 368885,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Profitable Venture"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Get a Foothold",
+      "revision": 367438,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Never Too Late To Learn"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Profit Retention",
+      "revision": 367436,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "A Life Lesson"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "A Life Lesson",
+      "revision": 367433,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Safety Guarantee"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Consolation Prize",
+      "revision": 369210,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Profit Retention",
+        "Get a Foothold"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Fair Price - Part 1",
+      "revision": 367440,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Hobby Club"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Fair Price - Part 2",
+      "revision": 367441,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Fair Price - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hiking",
+      "revision": 367842,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Secret Message",
+      "revision": 367843,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Wet Job - Part 6",
+      "revision": 367463,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Wet Job - Part 5"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Chemical Experiments",
+      "revision": 367455,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Wet Job - Part 1",
+      "revision": 368391,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Cargo X",
+      "revision": 367456,
+      "tier": 3,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Tracker",
+      "revision": 368190,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Wet Job - Part 2",
+      "revision": 367459,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Wet Job - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Wet Job - Part 3",
+      "revision": 367460,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [
+        "Wet Job - Part 2"
+      ],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Wet Job - Part 4",
+      "revision": 367461,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Wet Job - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Wet Job - Part 5",
+      "revision": 367462,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [
+        "Wet Job - Part 4"
+      ],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith - MP-133",
+      "revision": 371451,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith - AKS-74U",
+      "revision": 371351,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Gunsmith - HK MP5",
+      "revision": 372005,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Insomnia",
+      "revision": 367472,
+      "tier": 4,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Peacekeeping Mission",
+      "revision": 371470,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "The Guide",
+      "revision": 368374,
+      "tier": 4,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Introduction",
+      "revision": 367996,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Samples",
+      "revision": 367465,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "TerraGroup Employee",
+      "revision": 367726,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Revision - Reserve",
+      "revision": 367467,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Cleaner",
+      "revision": 369880,
+      "tier": 3,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Special Equipment",
+      "revision": 365832,
+      "tier": 4,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Gifts from Tarkov",
+      "revision": 367711,
+      "tier": 3,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Overpopulation",
+      "revision": 367706,
+      "tier": 3,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Revision - Lighthouse",
+      "revision": 371636,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Counteraction",
+      "revision": 367473,
+      "tier": 4,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Trophies",
+      "revision": 367475,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Revision - Streets of Tarkov",
+      "revision": 367476,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Your Car Needs a Service",
+      "revision": 367724,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Worst Job in the World",
+      "revision": 367723,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Road Closed",
+      "revision": 367477,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Saving the Mole",
+      "revision": 367993,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "One Less Loose End",
+      "revision": 367725,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "New Paths",
+      "revision": 367837,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Seizing the Initiative",
+      "revision": 367838,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Confidential Info",
+      "revision": 367839,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Offensive Reconnaissance"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Peaceful Atom",
+      "revision": 367841,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Oil Change"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Wiring the Vessel",
+      "revision": 367840,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Peaceful Atom"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Demonstration Model",
+      "revision": 367844,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - Bite the Dust",
+      "revision": 367845,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - Fallen Bird"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Ease the Move",
+      "revision": 366647,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Scope the Clearing"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith - OP-SKS",
+      "revision": 368023,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Gunsmith - Model 870",
+      "revision": 368021,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Gunsmith - AKM",
+      "revision": 371344,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Playing the Market",
+      "revision": 368040,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Farming",
+      "revision": 368041,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Semiconductor Crisis",
+      "revision": 368044,
+      "tier": 3,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Ill-Wisher",
+      "revision": 368045,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Rat Hunting",
+      "revision": 368047,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Bad Habit",
+      "revision": 368048,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Scout",
+      "revision": 368049,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Gunsmith - M4A1",
+      "revision": 371413,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith - AKS-74N",
+      "revision": 371348,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Gunsmith - AK-105",
+      "revision": 371340,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Gunsmith - Vector 9x19",
+      "revision": 368025,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Gunsmith - MPX",
+      "revision": 371556,
+      "tier": 3,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 1",
+      "revision": 371611,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith - AS VAL",
+      "revision": 371141,
+      "tier": 3,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 3",
+      "revision": 369147,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Shooter Born in Heaven",
+      "revision": 368053,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Psycho Sniper",
+      "revision": 368052,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Fertilizers",
+      "revision": 368051,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Import",
+      "revision": 368050,
+      "tier": 3,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Chemistry Closet",
+      "revision": 368054,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Surplus Goods",
+      "revision": 368055,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Back Door",
+      "revision": 368057,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith - P226R",
+      "revision": 368024,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 2",
+      "revision": 368027,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 4",
+      "revision": 368029,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 9",
+      "revision": 368034,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 8"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 7",
+      "revision": 368032,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 6"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 5",
+      "revision": 368030,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 6",
+      "revision": 368031,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 5"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 10",
+      "revision": 368036,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 9"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 11",
+      "revision": 368893,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 10"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 13",
+      "revision": 368039,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 12"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Black Swan",
+      "revision": 368077,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Passion for Ergonomics",
+      "revision": 367995,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 12",
+      "revision": 368038,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 11"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Goals and Means",
+      "revision": 368079,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Gunsmith Master - Part 8",
+      "revision": 368033,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gunsmith Master - Part 7"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Calibration",
+      "revision": 368058,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Courier",
+      "revision": 368059,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Corporate Secrets",
+      "revision": 370561,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Energy Crisis",
+      "revision": 368061,
+      "tier": 3,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Broadcast - Part 1",
+      "revision": 368062,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Broadcast - Part 2",
+      "revision": 370661,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Broadcast - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Surveillance",
+      "revision": 370662,
+      "tier": 2,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "3"
+      }
+    },
+    {
+      "title": "Watching You",
+      "revision": 370663,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - Getting Acquainted",
+      "revision": 368569,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - The Other Side"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Make Amends - Security",
+      "revision": 368394,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Make Amends - Security#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Make Amends - Equipment",
+      "revision": 368073,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Make Amends - Buyout"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Make Amends - Buyout",
+      "revision": 368395,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Make Amends - Buyout#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Make Amends - Sweep Up",
+      "revision": 368087,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Make Amends - Security"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Make Amends",
+      "revision": 368072,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Make Amends - Equipment",
+        "Make Amends - Sweep Up",
+        "Make Amends - Quarantine"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Door",
+      "revision": 370646,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "The Secret to Productivity",
+      "revision": 368068,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Corporate Perks",
+      "revision": 368067,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Steady Signal",
+      "revision": 368069,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Make Amends - Software",
+      "revision": 368393,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Make Amends - Software#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Make Amends - Quarantine",
+      "revision": 368089,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Make Amends - Software"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Airmail",
+      "revision": 368075,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Quality Standard"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Camera, Action!",
+      "revision": 368076,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Serious Allegations"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Secrets of Polikhim",
+      "revision": 368078,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "A Helping Hand",
+      "revision": 368400,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Shady Contractor",
+      "revision": 367815,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Needle in a Haystack",
+      "revision": 368080,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Shady Contractor"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hidden Layer",
+      "revision": 368081,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Needle in a Haystack"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Offensive Reconnaissance",
+      "revision": 370669,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [
+        "Hidden Layer"
+      ],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hypotheses Testing",
+      "revision": 368083,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Offensive Reconnaissance"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hobby Club",
+      "revision": 368402,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Setting Priorities",
+      "revision": 368138,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - Trust but Verify",
+      "revision": 368560,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - Trust but Verify#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - False Call",
+      "revision": 368561,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - Trust but Verify"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - Clip Their Wings",
+      "revision": 370347,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - False Call"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - Fallen Bird",
+      "revision": 369455,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - Clip Their Wings"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - Dangerous Ambitions",
+      "revision": 368565,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - Fallen Bird"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - A Time to Throw Stones",
+      "revision": 369449,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - Bite the Dust"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - A Time to Gather Stones",
+      "revision": 368567,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - A Time to Throw Stones"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - The Other Side",
+      "revision": 369167,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - A Time to Gather Stones"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To the Light - Someone Called?",
+      "revision": 369454,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - False Call"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Make ULTRA Great Again",
+      "revision": 368155,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Big Sale",
+      "revision": 368158,
+      "tier": 2,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Fuel Crisis",
+      "revision": 368156,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Dressed to Kill",
+      "revision": 368160,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Inventory Files",
+      "revision": 368185,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "A Big Loss",
+      "revision": 368186,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Sew it Good - Part 1",
+      "revision": 368166,
+      "tier": 2,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Sew it Good - Part 3",
+      "revision": 365797,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Sew it Good - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Sew it Good - Part 4",
+      "revision": 368474,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Sew it Good - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Sew it Good - Part 2",
+      "revision": 368167,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Sew it Good - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Key to Success",
+      "revision": 368170,
+      "tier": 2,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Gratitude",
+      "revision": 368161,
+      "tier": 1,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Pathfinder",
+      "revision": 368157,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Supervisor",
+      "revision": 368173,
+      "tier": 2,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Living High is Not a Crime",
+      "revision": 368171,
+      "tier": 3,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Hot Delivery",
+      "revision": 368162,
+      "tier": 2,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Minibus",
+      "revision": 370681,
+      "tier": 2,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Small Things, Big Help",
+      "revision": 368159,
+      "tier": 1,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Scavenger",
+      "revision": 368174,
+      "tier": 3,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Antique Enthusiast",
+      "revision": 369381,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Textile - Part 1",
+      "revision": 368168,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Textile - Part 2",
+      "revision": 368169,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Textile - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "A Fuel Matter",
+      "revision": 368176,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Long Line",
+      "revision": 368177,
+      "tier": 1,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Booze",
+      "revision": 370716,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Reserve Expert",
+      "revision": 368175,
+      "tier": 3,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Audit",
+      "revision": 368179,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Ballet Lover",
+      "revision": 368181,
+      "tier": 2,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Audiophile",
+      "revision": 368180,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Nothing Fishy About This",
+      "revision": 368251,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Dandies",
+      "revision": 368250,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Drip-Out - Part 1",
+      "revision": 368252,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Drip-Out - Part 2",
+      "revision": 368253,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Invisible Hand",
+      "revision": 368254,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Key to the City",
+      "revision": 368259,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Proper Comeback"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Circulate",
+      "revision": 368255,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Invisible Hand"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Special Offer",
+      "revision": 368256,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Circulate"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Combat Proven",
+      "revision": 368257,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Special Offer"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Old Patterns",
+      "revision": 368258,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Combat Proven"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Break the Deal",
+      "revision": 368261,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Acquaintance",
+      "revision": 368270,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Survivalist Path - Unprotected but Dangerous",
+      "revision": 370202,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Survivalist Path - Zhivchik"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Survivalist Path - Thrifty",
+      "revision": 368271,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Survivalist Path - Zhivchik",
+      "revision": 368272,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Survivalist Path - Thrifty"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Survivalist Path - Wounded Beast",
+      "revision": 368274,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Survivalist Path - Unprotected but Dangerous"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Survivalist Path - Tough Guy",
+      "revision": 368275,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Survivalist Path - Wounded Beast"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Survivalist Path - Cold Blooded",
+      "revision": 368277,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Huntsman Path - Controller"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Survivalist Path - Eagle-Owl",
+      "revision": 368278,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Survivalist Path - Cold Blooded"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Huntsman Path - Secured Perimeter",
+      "revision": 368280,
+      "tier": 3,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "2"
+      }
+    },
+    {
+      "title": "The Huntsman Path - Trophy",
+      "revision": 369212,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "The Huntsman Path - Forest Cleaning",
+      "revision": 368282,
+      "tier": 3,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "4"
+      }
+    },
+    {
+      "title": "The Huntsman Path - Controller",
+      "revision": 368276,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Survivalist Path - Tough Guy"
+      ],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Huntsman Path - Sellout",
+      "revision": 369291,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "BEAR: 4<br/>USEC: 5"
+      }
+    },
+    {
+      "title": "The Huntsman Path - Woods Keeper",
+      "revision": 369182,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "The Huntsman Path - Justice",
+      "revision": 369211,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "The Huntsman Path - Angry Watchman",
+      "revision": 368287,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "First Aid",
+      "revision": 368292,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "Nostalgia",
+      "revision": 368329,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Fishing Place",
+      "revision": 368294,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Courtesy Visit",
+      "revision": 368295,
+      "tier": 2,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Reserve (quest)",
+      "revision": 368297,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Survivalist Path - Junkie",
+      "revision": 368279,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Survivalist Path - Eagle-Owl"
+      ],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Huntsman Path - Crooked Cop",
+      "revision": 369292,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Huntsman Path - Justice",
+        "The Huntsman Path - Trophy"
+      ],
+      "raw": {
+        "tier": "2",
+        "order": "BEAR: 5<br/>USEC: 2"
+      }
+    },
+    {
+      "title": "Know Your Place!",
+      "revision": 368260,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "New Beginning (Prestige 1)",
+      "revision": 371838,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Another Shipping Delay",
+      "revision": 368554,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Hot Wheels",
+        "Natural Exchange"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Stabilize Business",
+      "revision": 368556,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Ask for Directions"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "New Beginning (Prestige 2)",
+      "revision": 371839,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "New Beginning (Prestige 1)"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Sensory Analysis - Part 1",
+      "revision": 368371,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Hidden Layer"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Vacate the Premises",
+      "revision": 370675,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Offensive Reconnaissance"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "New Beginning (Prestige 3)",
+      "revision": 371840,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "New Beginning (Prestige 2)"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "New Beginning (Prestige 4)",
+      "revision": 371841,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "New Beginning (Prestige 3)"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "New Beginning (Prestige 5)",
+      "revision": 368416,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "New Beginning (Prestige 4)"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "New Beginning (Prestige 6)",
+      "revision": 368417,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "New Beginning (Prestige 5)"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Fresh Stock",
+      "revision": 370502,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Fresh Stock#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Huntsman Path - Control",
+      "revision": 368291,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "Pay the Fare!",
+      "revision": 368370,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Pay the Fare!#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Can't Drink Away Skill",
+      "revision": 368265,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Is This a Reference?"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Sisyphus",
+      "revision": 371372,
+      "tier": 3,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Akimbo",
+      "revision": 368267,
+      "tier": 3,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "4"
+      }
+    },
+    {
+      "title": "The Tarkov Shooter - Part 1",
+      "revision": 369185,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "The Tarkov Shooter - Part 2",
+      "revision": 368299,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Tarkov Shooter - Part 1"
+      ],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Tarkov Shooter - Part 3",
+      "revision": 368300,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Tarkov Shooter - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Tarkov Shooter - Part 4",
+      "revision": 368301,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Tarkov Shooter - Part 3"
+      ],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Tarkov Shooter - Part 5",
+      "revision": 368302,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Tarkov Shooter - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Tarkov Shooter - Part 6",
+      "revision": 368303,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Tarkov Shooter - Part 5"
+      ],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Tarkov Shooter - Part 7",
+      "revision": 368304,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Tarkov Shooter - Part 6"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Huntsman Path - Eraser",
+      "revision": 368288,
+      "tier": 3,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "2"
+      }
+    },
+    {
+      "title": "The Huntsman Path - Liberation",
+      "revision": 368481,
+      "tier": 3,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Hunting Trip",
+      "revision": 370578,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "The Huntsman Path - Sadist",
+      "revision": 369443,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "All This Filth...",
+      "revision": 368318,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Pest Control",
+      "revision": 370294,
+      "tier": 3,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "2"
+      }
+    },
+    {
+      "title": "The Huntsman Path - Factory Chief",
+      "revision": 369289,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "BEAR: 0<br/>USEC: 4"
+      }
+    },
+    {
+      "title": "Swift",
+      "revision": 370201,
+      "tier": 1,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "1"
+      }
+    },
+    {
+      "title": "The Huntsman Path - Relentless",
+      "revision": 368309,
+      "tier": 4,
+      "unlock_order": 1,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": "1"
+      }
+    },
+    {
+      "title": "The Hermit",
+      "revision": 368319,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Huntsman Path - Outcasts",
+      "revision": 368482,
+      "tier": 3,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Stray Dogs",
+      "revision": 368320,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Delicious Sausage",
+      "revision": 368322,
+      "tier": 2,
+      "unlock_order": 2,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "2"
+      }
+    },
+    {
+      "title": "Cease Fire!",
+      "revision": 368324,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Slaughterhouse",
+      "revision": 368335,
+      "tier": 4,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "4",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Huntsman Path - Administrator",
+      "revision": 368314,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Broadcast - Part 3",
+      "revision": 368325,
+      "tier": 3,
+      "unlock_order": null,
+      "prerequisites": [
+        "Broadcast - Part 2"
+      ],
+      "raw": {
+        "tier": "3",
+        "order": ""
+      }
+    },
+    {
+      "title": "Broadcast - Part 4",
+      "revision": 368326,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Broadcast - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Huntsman Path - Big Game",
+      "revision": 369290,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [
+        "The Huntsman Path - Justice",
+        "The Huntsman Path - Trophy"
+      ],
+      "raw": {
+        "tier": "2",
+        "order": "BEAR: 2<br/>USEC: 0"
+      }
+    },
+    {
+      "title": "Broadcast - Part 5",
+      "revision": 368327,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Broadcast - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Easy Money - Part 2",
+      "revision": 370333,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Easy Money - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Balancing - Part 1",
+      "revision": 368573,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Easy Money - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Balancing - Part 2",
+      "revision": 368574,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Balancing - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Thirsty - Hounds",
+      "revision": 368369,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [
+        "Thirsty - Hounds#Requirements"
+      ],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Rough Tarkov",
+      "revision": 368340,
+      "tier": 1,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": ""
+      }
+    },
+    {
+      "title": "Claustrophobia",
+      "revision": 368343,
+      "tier": 2,
+      "unlock_order": 5,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": "5"
+      }
+    },
+    {
+      "title": "Every Hunter Knows This",
+      "revision": 369181,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Dragnet",
+      "revision": 368341,
+      "tier": 2,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "2",
+        "order": ""
+      }
+    },
+    {
+      "title": "Forester's Duty",
+      "revision": 368344,
+      "tier": 3,
+      "unlock_order": 4,
+      "prerequisites": [],
+      "raw": {
+        "tier": "3",
+        "order": "4"
+      }
+    },
+    {
+      "title": "Provide Viewership",
+      "revision": 368572,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Easy Money - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Work Smarter",
+      "revision": 368345,
+      "tier": 1,
+      "unlock_order": 3,
+      "prerequisites": [],
+      "raw": {
+        "tier": "1",
+        "order": "3"
+      }
+    },
+    {
+      "title": "A Wedge Between Us",
+      "revision": 370508,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "A Wedge Between Us#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Cut Down to the Root",
+      "revision": 366659,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Scope the Clearing"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Surprise",
+      "revision": 368575,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Balancing - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Create a Distraction - Part 1",
+      "revision": 368576,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Surprise"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Create a Distraction - Part 2",
+      "revision": 368577,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Create a Distraction - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To Great Heights! - Part 1",
+      "revision": 369941,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Professional Fitness - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To Great Heights! - Part 2",
+      "revision": 369942,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To Great Heights! - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To Great Heights! - Part 3",
+      "revision": 369944,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To Great Heights! - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To Great Heights! - Part 4",
+      "revision": 369945,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To Great Heights! - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To Great Heights! - Part 5",
+      "revision": 369946,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To Great Heights! - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Against the Conscience - Part 2",
+      "revision": 369948,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Against the Conscience - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Decisions, Decisions",
+      "revision": 369949,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Between Two Fires"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Postponed Reward",
+      "revision": 369951,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Surprise Gift"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "To Great Heights! - Part 6",
+      "revision": 369953,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To Great Heights! - Part 5"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Professional Fitness - Part 1",
+      "revision": 369954,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Balancing - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Arena Business",
+      "revision": 368578,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Balancing - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Professional Fitness - Part 2",
+      "revision": 369955,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Professional Fitness - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hold the Lead",
+      "revision": 369956,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To Great Heights! - Part 6"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "First Introduction",
+      "revision": 368592,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Part 1",
+      "revision": 368593,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "First Introduction"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Part 2",
+      "revision": 369298,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Part 3",
+      "revision": 369299,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Part 4",
+      "revision": 369300,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Part 5",
+      "revision": 369301,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Part 6",
+      "revision": 369302,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Part 5"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Part 7",
+      "revision": 369303,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Part 6"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Part 8",
+      "revision": 369304,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Part 7"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Part 9",
+      "revision": 369305,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Part 8"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Part 10",
+      "revision": 369306,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Part 9"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Life - Final Exam",
+      "revision": 369307,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Part 10"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Doping - Part 1",
+      "revision": 369308,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Life - Final Exam"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Doping - Part 2",
+      "revision": 369309,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Doping - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Doping - Part 3",
+      "revision": 369310,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Doping - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Gladiator Doping - Part 4",
+      "revision": 369311,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Doping - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "No Limit to Perfection - Part 1",
+      "revision": 369315,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Professional - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "No Limit to Perfection - Part 2",
+      "revision": 369316,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "No Limit to Perfection - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "No Limit to Perfection - Part 3",
+      "revision": 369317,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "No Limit to Perfection - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "No Limit to Perfection - Part 4",
+      "revision": 369318,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "No Limit to Perfection - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "No Limit to Perfection - Part 5",
+      "revision": 369319,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "No Limit to Perfection - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Professional - Part 1",
+      "revision": 369312,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Doping - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Professional - Part 2",
+      "revision": 369313,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Professional - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Professional - Part 3",
+      "revision": 369314,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Professional - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Information Source",
+      "revision": 369343,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "To the Light - Getting Acquainted"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Missing Informant",
+      "revision": 369344,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Information Source"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Snatch",
+      "revision": 369345,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Missing Informant"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Return the Favor",
+      "revision": 369346,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Snatch"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Payback",
+      "revision": 369347,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Return the Favor"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Provocation",
+      "revision": 369348,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Payback"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Following the Bread Crumbs",
+      "revision": 369349,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Provocation"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Spotter",
+      "revision": 369350,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Following the Bread Crumbs"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Make an Impression",
+      "revision": 369351,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Spotter"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Trouble in the Big City",
+      "revision": 369352,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Make an Impression"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Shipping Delay - Part 2",
+      "revision": 369357,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "A Helping Hand"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hot Wheels",
+      "revision": 369358,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Shipping Delay - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hot Wheels - Let's Try Again",
+      "revision": 369359,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Hot Wheels"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Simple Side Job",
+      "revision": 369353,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Swift Retribution"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Order From Outside",
+      "revision": 369354,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Inevitable Response"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Keeper's Word",
+      "revision": 369355,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Sensory Analysis - Part 2",
+        "Hypotheses Testing",
+        "Vacate the Premises",
+        "Confidential Info",
+        "Indisputable Authority",
+        "This Tape Sucks"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Surprise Gift",
+      "revision": 370345,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Between Two Fires"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Superhuman",
+      "revision": 369341,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "All for the Show - Major Sponsor"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "All for the Show - Major Sponsor",
+      "revision": 369340,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "All for the Show - Supremacy"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Advertising Business - Part 1",
+      "revision": 369327,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "All for the Show - Death from Above"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Advertising Business - Part 2",
+      "revision": 369329,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "All for the Show - Big Tour"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Advertising Business - Part 3",
+      "revision": 369332,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "All for the Show - Soldier"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Advertising Business - Part 4",
+      "revision": 369333,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Advertising Business - Part 3"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Advertising Business - Part 5",
+      "revision": 369334,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Advertising Business - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Advertising Business - Part 6",
+      "revision": 369335,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Advertising Business - Part 5"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "I Am Speed - Part 2",
+      "revision": 369337,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "I Am Speed - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "I Am Speed - Part 3",
+      "revision": 369338,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "I Am Speed - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "All for the Show - Death from Above",
+      "revision": 369326,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "All for the Show - Heroism"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "All for the Show - Heroism",
+      "revision": 369325,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Jack of All Trades"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "All for the Show - Big Tour",
+      "revision": 369328,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Advertising Business - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "All for the Show - Soldier",
+      "revision": 369331,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Jack of All Trades - Pro"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "All for the Show - Supremacy",
+      "revision": 369339,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "I Am Speed - Part 3",
+        "No Limit to Perfection - Part 9"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "I Am Speed - Part 1",
+      "revision": 369336,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Advertising Business - Part 6"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Jack of All Trades - Pro",
+      "revision": 369330,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Advertising Business - Part 2"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Jack of All Trades",
+      "revision": 369324,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Gladiator Doping - Part 4"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "No Limit to Perfection - Part 9",
+      "revision": 369323,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "No Limit to Perfection - Part 8"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "No Limit to Perfection - Part 6",
+      "revision": 369320,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "No Limit to Perfection - Part 5"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "No Limit to Perfection - Part 7",
+      "revision": 369321,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "No Limit to Perfection - Part 6"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "No Limit to Perfection - Part 8",
+      "revision": 369322,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "No Limit to Perfection - Part 7"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Preserve a Valuable Piece",
+      "revision": 366660,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Cut Down to the Root"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Inevitable Response",
+      "revision": 369363,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Hot Wheels - Let's Try Again"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Building Foundations",
+      "revision": 369362,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Swift Retribution",
+        "Inevitable Response"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Natural Exchange",
+      "revision": 369364,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Building Foundations"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Swift Retribution",
+      "revision": 369360,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Hot Wheels"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Ask for Directions",
+      "revision": 369365,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Another Shipping Delay"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Battery Change",
+      "revision": 369366,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Stick in the Wheel",
+        "Stabilize Business"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Protect the Sky",
+      "revision": 369367,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Battery Change"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Discombobulate",
+      "revision": 371249,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Protect the Sky"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "The Price of Independence",
+      "revision": 369369,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Discombobulate"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Sensory Analysis - Part 2",
+      "revision": 369370,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Sensory Analysis - Part 1"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Stick to It",
+      "revision": 369372,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Stick to It#Requirements"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Saving Private Roman",
+      "revision": 369373,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Stick to It"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "A Bitter Victory",
+      "revision": 369374,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Saving Private Roman"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Hangover",
+      "revision": 369375,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "A Bitter Victory"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "Honest Review",
+      "revision": 369376,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    },
+    {
+      "title": "I'm Something of a BTR Myself",
+      "revision": 369377,
+      "tier": null,
+      "unlock_order": null,
+      "prerequisites": [
+        "Honest Review"
+      ],
+      "raw": {
+        "tier": "",
+        "order": ""
+      }
+    }
+  ]
+}

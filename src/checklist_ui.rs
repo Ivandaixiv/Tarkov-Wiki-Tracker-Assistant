@@ -1,0 +1,590 @@
+use crate::model::{self, Entry, Kind, Profile, Requirement, Status};
+use eframe::egui;
+
+fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
+    ui.horizontal_wrapped(|ui| {
+        ui.label("Status");
+        for status in [Status::Planned, Status::Active, Status::Complete] {
+            *dirty |= ui
+                .selectable_value(&mut entry.status, status, format!("{status:?}"))
+                .changed();
+        }
+    });
+    ui.horizontal(|ui| {
+        ui.label("Map / trader / station");
+        *dirty |= ui.text_edit_singleline(&mut entry.location).changed();
+    });
+    if !entry.source.is_empty() {
+        ui.hyperlink_to("Wiki guide and source", &entry.source);
+    }
+    for objective in &mut entry.objectives {
+        *dirty |= ui
+            .checkbox(&mut objective.complete, &objective.text)
+            .changed();
+    }
+    ui.label("Personal guide notes");
+    *dirty |= ui.text_edit_multiline(&mut entry.notes).changed();
+    let mut remove = None;
+    for (index, item) in entry.requirements.iter_mut().enumerate() {
+        ui.push_id(index, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                *dirty |= ui.text_edit_singleline(&mut item.item).changed();
+                ui.label("Have");
+                *dirty |= ui
+                    .add(egui::DragValue::new(&mut item.collected).range(0..=item.needed))
+                    .changed();
+                ui.label("Need");
+                *dirty |= ui
+                    .add(egui::DragValue::new(&mut item.needed).range(1..=99999))
+                    .changed();
+                if item.collected > item.needed {
+                    item.collected = item.needed;
+                    *dirty = true;
+                }
+                *dirty |= ui
+                    .checkbox(&mut item.found_in_raid, "Found in raid required")
+                    .changed();
+                if ui.small_button("Remove item").clicked() {
+                    remove = Some(index);
+                }
+            });
+        });
+    }
+    if let Some(index) = remove {
+        entry.requirements.remove(index);
+        *dirty = true;
+    }
+    if ui.button("+ Item requirement").clicked() {
+        entry.requirements.push(Requirement {
+            item: "New item".into(),
+            needed: 1,
+            collected: 0,
+            found_in_raid: false,
+        });
+        *dirty = true;
+    }
+}
+
+pub fn checklist(
+    ui: &mut egui::Ui,
+    profile: &mut Profile,
+    kind: Kind,
+    search: &str,
+    dirty: &mut bool,
+    view: &mut MissionView,
+    maps: &mut crate::map_viewer::MapViewer,
+) {
+    let query = search.to_lowercase();
+    if kind == Kind::Mission {
+        missions(ui, profile, &query, dirty, view, maps);
+    } else {
+        let columns = if ui.available_width() >= 900.0 {
+            3
+        } else if ui.available_width() >= 580.0 {
+            2
+        } else {
+            1
+        };
+        let width = (ui.available_width() - 16.0 * (columns - 1) as f32) / columns as f32;
+        egui::Grid::new("station_cards")
+            .num_columns(columns)
+            .spacing([16.0, 16.0])
+            .show(ui, |ui| {
+                let mut count = 0;
+                for (station, indices) in model::station_levels(profile) {
+                    if !station.to_lowercase().contains(&query) {
+                        continue;
+                    }
+                    ui.allocate_ui_with_layout(
+                        egui::vec2(width, 0.0),
+                        egui::Layout::top_down(egui::Align::Min),
+                        |ui| {
+                            ui.set_width(width);
+                            egui::Frame::group(ui.style()).show(ui, |ui| {
+                                ui.set_width((width - 20.0).max(100.0));
+                                ui.heading(&station);
+                                let current = indices
+                                    .iter()
+                                    .copied()
+                                    .find(|i| profile.entries[*i].status != Status::Complete);
+                                if let Some(index) = current {
+                                    let entry = &mut profile.entries[index];
+                                    ui.strong(&entry.title);
+                                    let mut complete = false;
+                                    if ui.checkbox(&mut complete, "Upgrade complete").changed() {
+                                        entry.status = Status::Complete;
+                                        *dirty = true;
+                                    }
+                                    egui::CollapsingHeader::new("Upgrade recipe and requirements")
+                                        .id_salt(entry.id)
+                                        .default_open(true)
+                                        .show(ui, |ui| {
+                                            details(ui, entry, dirty);
+                                        });
+                                } else {
+                                    ui.strong("Max level");
+                                }
+                                egui::CollapsingHeader::new("All levels / undo completion")
+                                    .id_salt((&station, "history"))
+                                    .show(ui, |ui| {
+                                        for index in &indices {
+                                            let entry = &mut profile.entries[*index];
+                                            let mut complete = entry.status == Status::Complete;
+                                            if ui.checkbox(&mut complete, &entry.title).changed() {
+                                                entry.status = if complete {
+                                                    Status::Complete
+                                                } else {
+                                                    Status::Planned
+                                                };
+                                                *dirty = true;
+                                            }
+                                        }
+                                    });
+                            });
+                        },
+                    );
+                    count += 1;
+                    if count % columns == 0 {
+                        ui.end_row();
+                    }
+                }
+            });
+    }
+}
+
+#[derive(Default)]
+pub struct MissionView {
+    pub sort: model::MissionSort,
+    focused: Option<u64>,
+    closing: bool,
+    profile_name: String,
+    all: bool,
+    trader: Option<String>,
+    page: usize,
+    query: String,
+}
+
+fn pager(ui: &mut egui::Ui, page: &mut usize, total: usize, size: usize) -> std::ops::Range<usize> {
+    let pages = total.div_ceil(size).max(1);
+    *page = (*page).min(pages - 1);
+    ui.horizontal(|ui| {
+        if ui
+            .add_enabled(*page > 0, egui::Button::new("Previous"))
+            .clicked()
+        {
+            *page -= 1;
+        }
+        ui.label(format!(
+            "Page {} / {} - {} missions",
+            *page + 1,
+            pages,
+            total
+        ));
+        if ui
+            .add_enabled(*page + 1 < pages, egui::Button::new("Next"))
+            .clicked()
+        {
+            *page += 1;
+        }
+    });
+    (*page * size)..((*page + 1) * size).min(total)
+}
+
+fn missions(
+    ui: &mut egui::Ui,
+    profile: &mut Profile,
+    query: &str,
+    dirty: &mut bool,
+    view: &mut MissionView,
+    maps: &mut crate::map_viewer::MapViewer,
+) {
+    if view.profile_name != profile.name {
+        view.profile_name = profile.name.clone();
+        view.focused = None;
+        view.page = 0;
+    }
+    if view.query != query {
+        view.query = query.into();
+        view.page = 0;
+    }
+    ui.horizontal_wrapped(|ui| {
+        if ui.selectable_label(!view.all, "Traders / cards").clicked() {
+            view.all = false;
+            view.focused = None;
+            view.trader = None;
+            view.page = 0;
+        }
+        if ui
+            .selectable_label(view.all, "All missions / list")
+            .clicked()
+        {
+            view.focused = None;
+            view.all = true;
+            view.page = 0;
+        }
+        if view.trader.is_some() && !view.all && ui.button("Back to traders").clicked() {
+            view.trader = None;
+            view.page = 0;
+        }
+    });
+    let mut groups = std::collections::BTreeMap::<String, Vec<usize>>::new();
+    for (index, entry) in profile
+        .entries
+        .iter()
+        .enumerate()
+        .filter(|(_, e)| e.kind == Kind::Mission)
+    {
+        if !query.is_empty()
+            && !entry.title.to_lowercase().contains(query)
+            && !entry.trader.to_lowercase().contains(query)
+            && !entry
+                .objectives
+                .iter()
+                .any(|o| o.text.to_lowercase().contains(query))
+        {
+            continue;
+        }
+        groups
+            .entry(if entry.trader.is_empty() {
+                "Custom missions".into()
+            } else {
+                entry.trader.clone()
+            })
+            .or_default()
+            .push(index);
+    }
+    let columns = if ui.available_width() >= 900.0 {
+        3
+    } else if ui.available_width() >= 580.0 {
+        2
+    } else {
+        1
+    };
+    let width = (ui.available_width() - 16.0 * (columns - 1) as f32) / columns as f32;
+    if !view.all && view.trader.is_none() {
+        egui::Grid::new("trader_cards")
+            .num_columns(columns)
+            .spacing([16.0, 16.0])
+            .show(ui, |ui| {
+                for (count, (trader, indices)) in groups.iter().enumerate() {
+                    ui.allocate_ui_with_layout(
+                        egui::vec2(width, 0.0),
+                        egui::Layout::top_down(egui::Align::Min),
+                        |ui| {
+                            ui.set_width(width);
+                            egui::Frame::group(ui.style()).show(ui, |ui| {
+                                ui.set_width((width - 20.0).max(100.0));
+                                ui.heading(trader);
+                                let complete = indices
+                                    .iter()
+                                    .filter(|i| profile.entries[**i].status == Status::Complete)
+                                    .count();
+                                ui.label(format!("{} / {} complete", complete, indices.len()));
+                                ui.add(egui::ProgressBar::new(
+                                    complete as f32 / indices.len().max(1) as f32,
+                                ));
+                                if ui.button("View mission cards").clicked() {
+                                    view.trader = Some(trader.clone());
+                                    view.page = 0;
+                                }
+                            });
+                        },
+                    );
+                    if (count + 1) % columns == 0 {
+                        ui.end_row();
+                    }
+                }
+            });
+        return;
+    }
+    let mut indices: Vec<usize> = if view.all {
+        groups.values().flatten().copied().collect()
+    } else {
+        groups
+            .get(view.trader.as_deref().unwrap_or(""))
+            .cloned()
+            .unwrap_or_default()
+    };
+    if !view.all {
+        ui.horizontal_wrapped(|ui| {
+            ui.label("Sort missions");
+            if ui
+                .selectable_value(
+                    &mut view.sort,
+                    model::MissionSort::Unlock,
+                    "Tier / unlock requirement",
+                )
+                .changed()
+            {
+                view.page = 0;
+            }
+            if ui
+                .selectable_value(
+                    &mut view.sort,
+                    model::MissionSort::Alphabetical,
+                    "Alphabetical",
+                )
+                .changed()
+            {
+                view.page = 0;
+            }
+        });
+        ui.small("Tier = trader loyalty level. Unlock count = completed quests at that tier. Unspecified tiers follow known tiers; no requirement is inferred.");
+    }
+    model::sort_missions(
+        profile,
+        &mut indices,
+        if view.all {
+            model::MissionSort::Alphabetical
+        } else {
+            view.sort
+        },
+    );
+    if !view.all {
+        ui.heading(view.trader.as_deref().unwrap_or("Missions"));
+    }
+    let range = pager(
+        ui,
+        &mut view.page,
+        indices.len(),
+        if view.all { 50 } else { 18 },
+    );
+    if view.all {
+        for &index in &indices[range] {
+            let entry = &mut profile.entries[index];
+            egui::CollapsingHeader::new(format!(
+                "{} / {} - {:?}",
+                entry.trader, entry.title, entry.status
+            ))
+            .id_salt(entry.id)
+            .show(ui, |ui| {
+                mission_details(ui, entry, dirty, maps);
+            });
+        }
+    } else {
+        if let Some(id) = view.focused {
+            if indices.iter().any(|i| profile.entries[*i].id == id) {
+                focus_panel(ui, profile, &indices[range], dirty, view, maps);
+                return;
+            }
+            view.focused = None;
+        }
+        ui.ctx()
+            .animate_bool_with_time(egui::Id::new("mission_focus_fade"), false, 0.0);
+        egui::Grid::new("mission_cards")
+            .num_columns(columns)
+            .spacing([16.0, 16.0])
+            .show(ui, |ui| {
+                for (count, &index) in indices[range].iter().enumerate() {
+                    let entry = &profile.entries[index];
+                    let label = format!(
+                        "{}\n{}\n{:?} - {} / {} objectives\nOpen mission",
+                        entry.title,
+                        tier_label(entry),
+                        entry.status,
+                        entry.objectives.iter().filter(|o| o.complete).count(),
+                        entry.objectives.len()
+                    );
+                    let response = ui
+                        .push_id(entry.id, |ui| {
+                            ui.add_sized(egui::vec2(width, 160.0), egui::Button::new(label).wrap())
+                        })
+                        .inner;
+                    if response.clicked() {
+                        view.focused = Some(entry.id);
+                        view.closing = false;
+                    }
+                    if (count + 1) % columns == 0 {
+                        ui.end_row();
+                    }
+                }
+            });
+    }
+}
+
+fn tier_label(entry: &Entry) -> String {
+    match entry.tier {
+        Some(tier) => format!(
+            "Tier {} / {}",
+            tier,
+            entry
+                .unlock_order
+                .map(|n| format!("{n} LL quests completed"))
+                .unwrap_or_else(|| "no LL quest count listed".into())
+        ),
+        None => "Tier unspecified".into(),
+    }
+}
+
+fn focus_panel(
+    ui: &mut egui::Ui,
+    profile: &mut Profile,
+    indices: &[usize],
+    dirty: &mut bool,
+    view: &mut MissionView,
+    maps: &mut crate::map_viewer::MapViewer,
+) {
+    let progress =
+        ui.ctx()
+            .animate_bool_with_time(egui::Id::new("mission_focus_fade"), !view.closing, 0.16);
+    if view.closing && progress <= 0.001 {
+        view.focused = None;
+        view.closing = false;
+        ui.ctx().request_repaint();
+        return;
+    }
+    if ui.button("Back to mission cards").clicked() {
+        view.closing = true;
+    }
+    let id = view.focused.unwrap_or(0);
+    let Some(index) = profile.entries.iter().position(|entry| entry.id == id) else {
+        view.focused = None;
+        return;
+    };
+    let width = ui.available_width();
+    let sidebar = (width * 0.3).clamp(180.0, 280.0);
+    let height = (ui.ctx().screen_rect().height() * 0.6).max(260.0);
+    ui.horizontal_top(|ui| {
+        ui.allocate_ui_with_layout(
+            egui::vec2(sidebar, height),
+            egui::Layout::top_down(egui::Align::Min),
+            |ui| {
+                ui.set_width(sidebar);
+                ui.strong("Other missions");
+                egui::ScrollArea::vertical()
+                    .id_salt("focus_mission_list")
+                    .max_height(height)
+                    .show(ui, |ui| {
+                        for &other in indices {
+                            let entry = &profile.entries[other];
+                            if ui
+                                .add_sized(
+                                    egui::vec2(sidebar - 12.0, 50.0),
+                                    egui::Button::new(format!(
+                                        "{}\n{:?}",
+                                        entry.title, entry.status
+                                    ))
+                                    .selected(entry.id == id)
+                                    .wrap(),
+                                )
+                                .clicked()
+                                && view.focused != Some(entry.id)
+                            {
+                                view.focused = Some(entry.id);
+                                view.closing = false;
+                                ui.ctx().animate_bool_with_time(
+                                    egui::Id::new("mission_focus_fade"),
+                                    false,
+                                    0.0,
+                                );
+                                ui.ctx().request_repaint();
+                            }
+                        }
+                    });
+            },
+        );
+        ui.allocate_ui_with_layout(
+            egui::vec2((width - sidebar - 16.0).max(150.0), height),
+            egui::Layout::top_down(egui::Align::Min),
+            |ui| {
+                ui.set_opacity(progress);
+                ui.add_space(10.0 * (1.0 - progress));
+                egui::Frame::group(ui.style()).show(ui, |ui| {
+                    ui.set_max_width((width - sidebar - 40.0).max(120.0));
+                    let entry = &mut profile.entries[index];
+                    ui.heading(&entry.title);
+                    ui.label(tier_label(entry));
+                    egui::ScrollArea::vertical()
+                        .id_salt(("focused_mission", entry.id))
+                        .max_height(height)
+                        .show(ui, |ui| {
+                            mission_details(ui, entry, dirty, maps);
+                        });
+                });
+            },
+        );
+    });
+}
+
+fn mission_details(
+    ui: &mut egui::Ui,
+    entry: &mut Entry,
+    dirty: &mut bool,
+    maps: &mut crate::map_viewer::MapViewer,
+) {
+    if ui.button("Open built-in map").clicked() {
+        maps.open(entry);
+    }
+    details(ui, entry, dirty);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn trader_cards_mission_cards_and_all_list_render_at_supported_sizes() {
+        let mut state = crate::model::State::default();
+        crate::catalog::install(&mut state).unwrap();
+        let ctx = egui::Context::default();
+        let mut maps = crate::map_viewer::MapViewer::default();
+        for width in [760.0, 1080.0] {
+            for text_size in [16.0, 26.0] {
+                ctx.style_mut(|style| {
+                    for font in style.text_styles.values_mut() {
+                        font.size = text_size;
+                    }
+                });
+                for (all, trader, focused) in [
+                    (false, None, false),
+                    (false, Some("Prapor".to_string()), false),
+                    (false, Some("Prapor".to_string()), true),
+                    (true, None, false),
+                ] {
+                    let mut view = MissionView {
+                        all,
+                        trader,
+                        profile_name: state.profiles[0].name.clone(),
+                        focused: if focused {
+                            state.profiles[0]
+                                .entries
+                                .iter()
+                                .find(|e| e.trader == "Prapor")
+                                .map(|e| e.id)
+                        } else {
+                            None
+                        },
+                        ..Default::default()
+                    };
+                    let mut dirty = false;
+                    let output = ctx.run(
+                        egui::RawInput {
+                            screen_rect: Some(egui::Rect::from_min_size(
+                                egui::Pos2::ZERO,
+                                egui::vec2(width, 760.0),
+                            )),
+                            ..Default::default()
+                        },
+                        |ctx| {
+                            egui::CentralPanel::default().show(ctx, |ui| {
+                                egui::ScrollArea::both().show(ui, |ui| {
+                                    checklist(
+                                        ui,
+                                        &mut state.profiles[0],
+                                        Kind::Mission,
+                                        "",
+                                        &mut dirty,
+                                        &mut view,
+                                        &mut maps,
+                                    );
+                                });
+                            });
+                        },
+                    );
+                    assert!(!output.shapes.is_empty());
+                    assert!(!dirty, "Rendering must not modify user progress");
+                }
+            }
+        }
+    }
+}

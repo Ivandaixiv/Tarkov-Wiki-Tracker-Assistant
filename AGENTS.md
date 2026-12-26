@@ -1,0 +1,26 @@
+# Tarkov Field Log
+
+## Purpose and architecture
+Windows-first, offline Escape from Tarkov mission and Hideout construction tracker.
+Rust + eframe/egui native UI; no browser runtime, server, game-process integration, or background polling.
+- src/main.rs: native interface and application lifecycle.
+- src/model.rs: versioned profiles, entries, item requirements, validation, domain tests.
+- src/storage.rs: local JSON persistence, backup rotation, validated imports, storage tests.
+- docs/: product scope, design, architecture, decisions, and progress.
+
+## Commands
+- cargo run: development launch.
+- cargo fmt: format Rust.
+- powershell -NoProfile -File scripts/check.ps1: format, lint, tests, release check.
+- powershell -NoProfile -File scripts/package.ps1: verify, build portable Windows ZIP.
+
+## Rules
+Keep dependencies minimal and preserve the native, event-driven architecture. Do not add networking, account login, telemetry, overlays, or process inspection without a scoped requirement.
+Keep PvE and PvP progress separate. Validate every import before replacing state; preserve old saves and reject unknown schema versions. Never silently reset corrupted data.
+Game data changes frequently: never present manually entered or unverified requirements as a current official catalog. Keep guides separate from player progress.
+Run format, clippy with warnings denied, tests, and a release build after substantive changes; report unavailable checks honestly. Verify persistence and backup/restore manually on Windows.
+Do not install dependencies, publish, push, or deploy without authorization. Dependency declarations are proposals until first authorized restore.
+Commit Cargo.lock after the first authorized dependency resolution, then use locked builds for releases. Update relevant docs when behavior changes. Do not bloat these instructions.
+
+## Map assets
+Keep maps offline, lazy-loaded, and bounded to one active texture. Regenerate assets only with explicit source review and preserve creator attribution. Map changes require decoding/dimension tests. Mission cards and the all-missions list must remain available with bounded pagination.

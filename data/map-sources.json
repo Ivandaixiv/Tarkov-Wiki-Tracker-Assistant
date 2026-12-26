@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Ground Zero",
+    "revision": 371833,
+    "files": [
+      "GroundZero3DMapByRe3mr.png",
+      "GroundZeroByxTycho.png",
+      "Ground Zero Map.png",
+      "Ground_Zero_Underground_Map.png"
+    ]
+  },
+  {
+    "name": "Customs",
+    "revision": 371827,
+    "files": [
+      "re3mrCustoms2.jpg",
+      "CustomsDormsByre3mr.jpg",
+      "Customs Map 0.5.4.823.jpg"
+    ]
+  },
+  {
+    "name": "Woods",
+    "revision": 371828,
+    "files": [
+      "WikiWoodsRe3mr.jpg",
+      "Glory4lyfeWoods map v4 marked.png",
+      "Woods Map 0.5.4.823.jpg"
+    ]
+  },
+  {
+    "name": "Interchange",
+    "revision": 371832,
+    "files": [
+      "InterchangeMapByre3mr.jpg",
+      "OfficialInterchangePaperMap.jpg"
+    ]
+  },
+  {
+    "name": "Factory",
+    "revision": 371087,
+    "files": [
+      "Factory2DMapbyRe3mr.jpg",
+      "Factory Map 0.5.4.823.jpg"
+    ]
+  },
+  {
+    "name": "Shoreline",
+    "revision": 371834,
+    "files": [
+      "ShorelineQuestsRe3mr.jpg",
+      "Shoreline2DMapByMonkiUpdatedByJindouz.png",
+      "ShorelineResortRoomsByreemr.png",
+      "Map Shoreline.jpg",
+      "Map Shoreline Resort.jpg"
+    ]
+  },
+  {
+    "name": "Reserve",
+    "revision": 371092,
+    "files": [
+      "Re3mrReserveCardinalNorthWikiVer.jpg",
+      "JindouzReserve v1 2dmap.png",
+      "ReserveUnderground2DMapByRe3mr.png",
+      "Reserve Map Translated.png"
+    ]
+  },
+  {
+    "name": "Lighthouse",
+    "revision": 371831,
+    "files": [
+      "Re3mrLighthouseVerticalDay-min.jpg",
+      "Jindouz_Lighthouse_Map_V1.png"
+    ]
+  },
+  {
+    "name": "Streets of Tarkov",
+    "revision": 371829,
+    "files": [
+      "StreetsOfTarkov3DMapByRE3MR.jpg",
+      "StreetsOfTarkov2DMapByJindouz.png",
+      "StreetsOfTarkovByxTycho.png"
+    ]
+  },
+  {
+    "name": "The Lab",
+    "revision": 371096,
+    "files": [
+      "TheLabMapFull.png"
+    ]
+  },
+  {
+    "name": "Terminal",
+    "revision": 371095,
+    "files": [
+      "Terminal2DMapByRE3MR.jpg",
+      "WikiTerminalMap.jpg",
+      "TerminaElectricalPanelMap.jpg"
+    ]
+  }
+]

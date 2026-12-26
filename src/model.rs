@@ -1,0 +1,385 @@
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum MissionSort {
+    #[default]
+    Unlock,
+    Alphabetical,
+}
+fn default_wheel_sensitivity() -> f32 {
+    1.0
+}
+
+pub const SCHEMA_VERSION: u32 = 1;
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Settings {
+    #[serde(default = "default_wheel_sensitivity")]
+    pub wheel_sensitivity: f32,
+    #[serde(default)]
+    pub mission_sort: MissionSort,
+    pub dark_mode: bool,
+    pub text_size: f32,
+}
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            wheel_sensitivity: 1.0,
+            mission_sort: MissionSort::Unlock,
+            dark_mode: true,
+            text_size: 16.0,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct State {
+    #[serde(default)]
+    pub settings: Settings,
+    pub schema_version: u32,
+    pub selected_profile: usize,
+    pub profiles: Vec<Profile>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Profile {
+    pub name: String,
+    pub entries: Vec<Entry>,
+    pub next_id: u64,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Kind {
+    Mission,
+    Construction,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Status {
+    Planned,
+    Active,
+    Complete,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Objective {
+    pub text: String,
+    pub complete: bool,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Entry {
+    #[serde(default)]
+    pub tier: Option<u32>,
+    #[serde(default)]
+    pub unlock_order: Option<u32>,
+    #[serde(default)]
+    pub trader: String,
+    #[serde(default)]
+    pub maps: Vec<String>,
+    #[serde(default)]
+    pub catalog_key: Option<String>,
+    #[serde(default)]
+    pub source: String,
+    #[serde(default)]
+    pub objectives: Vec<Objective>,
+    pub id: u64,
+    pub kind: Kind,
+    pub title: String,
+    pub location: String,
+    pub status: Status,
+    pub notes: String,
+    pub requirements: Vec<Requirement>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Requirement {
+    pub item: String,
+    pub needed: u32,
+    pub collected: u32,
+    pub found_in_raid: bool,
+}
+
+impl Default for State {
+    fn default() -> Self {
+        Self {
+            settings: Settings::default(),
+            schema_version: SCHEMA_VERSION,
+            selected_profile: 0,
+            profiles: ["PvE", "PvP"]
+                .into_iter()
+                .map(|name| Profile {
+                    name: name.into(),
+                    entries: Vec::new(),
+                    next_id: 1,
+                })
+                .collect(),
+        }
+    }
+}
+
+impl State {
+    pub fn validate(&self) -> Result<(), String> {
+        if !self.settings.text_size.is_finite() || !(12.0..=26.0).contains(&self.settings.text_size)
+        {
+            return Err("Text size must be between 12 and 26.".into());
+        }
+        if !self.settings.wheel_sensitivity.is_finite()
+            || !(0.2..=3.0).contains(&self.settings.wheel_sensitivity)
+        {
+            return Err("Map wheel sensitivity must be between 0.2 and 3.".into());
+        }
+        if self.schema_version != SCHEMA_VERSION {
+            return Err("Unsupported backup version; use a compatible app version.".into());
+        }
+        if self.profiles.is_empty() || self.selected_profile >= self.profiles.len() {
+            return Err("Backup has no valid selected profile.".into());
+        }
+        for profile in &self.profiles {
+            if profile.name.trim().is_empty() {
+                return Err("Profile names cannot be empty.".into());
+            }
+            let mut ids = std::collections::HashSet::new();
+            for entry in &profile.entries {
+                if entry.id == 0 || !ids.insert(entry.id) || entry.id >= profile.next_id {
+                    return Err("Backup has invalid or duplicate entry IDs.".into());
+                }
+                if entry.title.trim().is_empty() {
+                    return Err("Entry titles cannot be empty.".into());
+                }
+                for requirement in &entry.requirements {
+                    if requirement.item.trim().is_empty()
+                        || requirement.needed == 0
+                        || requirement.collected > requirement.needed
+                    {
+                        return Err("Backup contains an invalid item requirement.".into());
+                    }
+                }
+            }
+            if profile.next_id == 0 || profile.next_id == u64::MAX {
+                return Err("Profile entry limit reached.".into());
+            }
+        }
+        Ok(())
+    }
+}
+
+impl Profile {
+    pub fn add_entry(&mut self, kind: Kind, title: &str) -> Result<(), String> {
+        let title = title.trim();
+        if title.is_empty() {
+            return Err("Enter a title first.".into());
+        }
+        let next_id = self
+            .next_id
+            .checked_add(1)
+            .filter(|id| *id < u64::MAX)
+            .ok_or("Profile entry limit reached.")?;
+        self.entries.push(Entry {
+            tier: None,
+            unlock_order: None,
+            trader: String::new(),
+            maps: Vec::new(),
+            catalog_key: None,
+            source: String::new(),
+            objectives: Vec::new(),
+            id: self.next_id,
+            kind,
+            title: title.into(),
+            location: String::new(),
+            status: Status::Planned,
+            notes: String::new(),
+            requirements: Vec::new(),
+        });
+        self.next_id = next_id;
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn profiles_keep_independent_progress_and_ids() {
+        let mut state = State::default();
+        state.profiles[0].add_entry(Kind::Mission, "Debut").unwrap();
+        state.profiles[1]
+            .add_entry(Kind::Construction, "Workbench level 1")
+            .unwrap();
+        state.profiles[0].entries[0].status = Status::Complete;
+        assert_eq!(state.profiles[1].entries[0].status, Status::Planned);
+        assert_eq!(state.profiles[1].entries[0].id, 1);
+        assert!(state.validate().is_ok());
+    }
+
+    #[test]
+    fn invalid_backups_and_empty_titles_are_rejected() {
+        let mut state = State::default();
+        assert!(state.profiles[0].add_entry(Kind::Mission, "  ").is_err());
+        state.profiles[0].add_entry(Kind::Mission, "Task").unwrap();
+        let duplicate = state.profiles[0].entries[0].clone();
+        state.profiles[0].entries.push(duplicate);
+        assert!(state.validate().is_err());
+        state.schema_version += 1;
+        assert!(state.validate().is_err());
+    }
+
+    #[test]
+    fn backup_round_trip_preserves_notes_and_progress() {
+        let mut state = State::default();
+        state.profiles[0]
+            .add_entry(Kind::Construction, "Generator")
+            .unwrap();
+        state.profiles[0].entries[0].requirements.push(Requirement {
+            item: "Example item".into(),
+            needed: 3,
+            collected: 2,
+            found_in_raid: false,
+        });
+        state.profiles[0].entries[0].notes = "Check prerequisites".into();
+        let restored: State =
+            serde_json::from_str(&serde_json::to_string(&state).unwrap()).unwrap();
+        assert!(restored.validate().is_ok());
+        assert_eq!(restored.profiles[0].entries[0].requirements[0].collected, 2);
+        assert_eq!(restored.profiles[0].entries[0].notes, "Check prerequisites");
+    }
+}
+
+pub fn station_levels(profile: &Profile) -> std::collections::BTreeMap<String, Vec<usize>> {
+    let mut groups = std::collections::BTreeMap::<String, Vec<usize>>::new();
+    for (index, entry) in profile
+        .entries
+        .iter()
+        .enumerate()
+        .filter(|(_, e)| e.kind == Kind::Construction)
+    {
+        let station = entry
+            .catalog_key
+            .as_deref()
+            .and_then(|key| key.strip_prefix("hideout:"))
+            .and_then(|key| key.rsplit_once(':'))
+            .map(|(name, _)| name.to_string())
+            .unwrap_or_else(|| entry.title.clone());
+        groups.entry(station).or_default().push(index);
+    }
+    for indices in groups.values_mut() {
+        indices.sort_by_key(|index| {
+            profile.entries[*index]
+                .catalog_key
+                .as_deref()
+                .and_then(|key| key.rsplit(':').next())
+                .and_then(|level| level.parse::<u32>().ok())
+                .unwrap_or(0)
+        });
+    }
+    groups
+}
+
+#[cfg(test)]
+mod presentation_tests {
+    use super::*;
+    #[test]
+    fn settings_round_trip_and_old_saves_have_defaults() {
+        let mut state = State::default();
+        state.settings.dark_mode = false;
+        state.settings.text_size = 22.0;
+        let json = serde_json::to_value(&state).unwrap();
+        let restored: State = serde_json::from_value(json.clone()).unwrap();
+        assert!(!restored.settings.dark_mode);
+        assert_eq!(restored.settings.text_size, 22.0);
+        let mut old = json;
+        old.as_object_mut().unwrap().remove("settings");
+        assert!(
+            serde_json::from_value::<State>(old)
+                .unwrap()
+                .settings
+                .dark_mode
+        );
+        state.settings.text_size = 100.0;
+        assert!(state.validate().is_err());
+    }
+    #[test]
+    fn station_progress_advances_without_losing_recipe() {
+        let mut state = State::default();
+        crate::catalog::install(&mut state).unwrap();
+        let profile = &mut state.profiles[0];
+        let groups = station_levels(profile);
+        let indices = &groups["Workbench"];
+        assert_eq!(indices.len(), 3);
+        let recipe = profile.entries[indices[0]].objectives[0].text.clone();
+        profile.entries[indices[0]].status = Status::Complete;
+        assert_eq!(
+            indices
+                .iter()
+                .find(|i| profile.entries[**i].status != Status::Complete),
+            Some(&indices[1])
+        );
+        for index in indices {
+            profile.entries[*index].status = Status::Complete;
+        }
+        assert!(indices
+            .iter()
+            .all(|i| profile.entries[*i].status == Status::Complete));
+        profile.entries[indices[0]].status = Status::Planned;
+        assert_eq!(profile.entries[indices[0]].objectives[0].text, recipe);
+    }
+}
+
+pub fn sort_missions(profile: &Profile, indices: &mut [usize], sort: MissionSort) {
+    indices.sort_by(|a, b| {
+        let a = &profile.entries[*a];
+        let b = &profile.entries[*b];
+        let progression = match sort {
+            MissionSort::Unlock => (a.tier.unwrap_or(u32::MAX), a.unlock_order.unwrap_or(0))
+                .cmp(&(b.tier.unwrap_or(u32::MAX), b.unlock_order.unwrap_or(0))),
+            MissionSort::Alphabetical => std::cmp::Ordering::Equal,
+        };
+        progression
+            .then_with(|| a.title.cmp(&b.title))
+            .then_with(|| a.id.cmp(&b.id))
+    });
+}
+
+#[cfg(test)]
+mod sorting_tests {
+    use super::*;
+    #[test]
+    fn sorts_by_tier_and_unlock_count_with_unknowns_last_and_alphabetical_override() {
+        let mut state = State::default();
+        let profile = &mut state.profiles[0];
+        for title in ["Zeta", "Alpha", "Beta", "Custom"] {
+            profile.add_entry(Kind::Mission, title).unwrap();
+        }
+        profile.entries[0].tier = Some(1);
+        profile.entries[0].unlock_order = Some(3);
+        profile.entries[1].tier = Some(2);
+        profile.entries[1].unlock_order = Some(0);
+        profile.entries[2].tier = Some(1);
+        profile.entries[2].unlock_order = Some(1);
+        let mut indices = vec![0, 1, 2, 3];
+        sort_missions(profile, &mut indices, MissionSort::Unlock);
+        assert_eq!(indices, vec![2, 0, 1, 3]);
+        sort_missions(profile, &mut indices, MissionSort::Alphabetical);
+        assert_eq!(indices, vec![1, 2, 3, 0]);
+    }
+    #[test]
+    fn old_settings_receive_new_defaults_and_preferences_round_trip() {
+        let mut state = State::default();
+        let mut json = serde_json::to_value(&state).unwrap();
+        let old = json["settings"].as_object_mut().unwrap();
+        old.remove("wheel_sensitivity");
+        old.remove("mission_sort");
+        let restored: State = serde_json::from_value(json).unwrap();
+        assert_eq!(restored.settings.wheel_sensitivity, 1.0);
+        assert_eq!(restored.settings.mission_sort, MissionSort::Unlock);
+        state.settings.wheel_sensitivity = 2.0;
+        state.settings.mission_sort = MissionSort::Alphabetical;
+        let restored: State =
+            serde_json::from_str(&serde_json::to_string(&state).unwrap()).unwrap();
+        assert_eq!(restored.settings.wheel_sensitivity, 2.0);
+        assert_eq!(restored.settings.mission_sort, MissionSort::Alphabetical);
+        state.settings.wheel_sensitivity = 100.0;
+        assert!(state.validate().is_err());
+    }
+}

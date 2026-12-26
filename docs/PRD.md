@@ -1,0 +1,32 @@
+# Product requirements
+
+## Goal
+A lightweight Windows companion for tracking Escape from Tarkov missions and Hideout construction while the game is running. Remember each user's progress locally and support an easy move to another PC.
+
+## First increment
+Native Rust application. Separate PvE/PvP profiles on the current Windows account. Manual entries with mission/construction type, status, location, notes, and item requirements. Local validated JSON saves, single-instance protection, portable backups, and general guide text. Event-driven UI with no timers or background workers.
+
+## Acceptance criteria
+- Restart preserves profile selection, status, notes, and quantities.
+- Changing one profile does not change the other.
+- Invalid or unsupported backups are rejected before replacing data.
+- Export/restore on another Windows account preserves all profiles.
+- Closing after a failed save warns and blocks the close request until corrected.
+- Packaged executable runs on a clean supported Windows PC without development tools.
+
+These criteria require Windows runtime verification; they are not yet signed off.
+
+## Future scope and open decisions
+Choose an authoritative/licensed game-data source and patch/version policy before implementing a mission/Hideout catalog. User preference for online cached versus fully offline catalog remains pending. Later work: prerequisite graphs, aggregated shopping lists, profile creation/renaming, entry editing/deletion with undo, wipe archive/reset, guide links, installer and code signing.
+
+## Performance targets to validate
+No idle polling; no browser engine. Measure working set, startup time, idle CPU, and UI responsiveness alongside the game before claiming low resource use. Set numeric budgets after the first measured Windows build.
+
+## Non-goals for this increment
+Game memory access, automated gameplay, stash scanning, account authentication, cloud accounts, or cloud sync.
+
+## Prepopulated checklist requirement
+The manual-journal-only scope is superseded: missions, objectives, and Hideout construction levels are now bundled from an attributed wiki snapshot. See data/README.md for exact coverage and exclusions. Individual objectives must be checkable and persist per profile. Catalog installation must preserve existing progress and tolerate old backups.
+
+## Embedded map acceptance
+The application must open bundled reference maps inside the native UI without requiring a browser or network access. Loading is lazy, image dimensions and decoder allocations are bounded, and textures are released on close. Mission navigation must provide trader cards and mission cards, preserving an All missions list. Exact objective markers are not yet verified data and must not be invented.

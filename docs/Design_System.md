@@ -1,0 +1,22 @@
+# Design system
+
+Native dark egui controls, readable contrast, and a compact desktop layout. Initial minimum window: 760 × 560; initial window: 1080 × 760. No game imagery, web fonts, animations, or asset downloads.
+
+Top: identity, current profile, section tabs. Center: progress count, add/search controls, expandable entries with item counters and notes. Bottom: save status, real data path, backup controls. Display errors in text; never rely on color alone. Restore requires explicit confirmation.
+
+Use standard keyboard-focusable widgets and wrapped requirement rows. Verify keyboard navigation, 100–200% Windows scaling, long notes, and small-window behavior before release. egui screen-reader accessibility has not been evaluated.
+
+## Appearance and station cards
+Added a Settings tab for saved Light/Dark mode and text sizing from 12 to 26 points. Older saves receive defaults. UI text styles scale without repeatedly scaling the existing style.
+
+Missions now group by trader with alphabetical names. Map and mission-guide buttons open external wiki pages. Embedded maps and exact objective markers remain pending; external links are the current implementation. Construction uses responsive one-to-three-column cards, first unfinished level, a completion checkbox, Max level, retained recipes, and completion correction history.
+
+## Trader cards and embedded maps
+The mission landing view uses responsive trader cards with progress counts. Selecting a trader displays mission cards. Each card offers completion, built-in map access, and expandable objectives/notes. A separate All missions / list switch retains list browsing. Cards and lists are paginated to keep rendering bounded.
+
+The resizable map window shows local reference artwork, mission directions, location selection, Fit map, zoom, and scroll panning. It uses one texture and releases it on close. Native images are capped at 2048 pixels per axis; full-resolution external artwork is linked for attribution. These are reference maps with no inferred objective pins.
+
+## Mission focus and sort behavior
+Mission cards are fixed summary buttons. Focus moves details outside the grid into a dedicated pane with compact mission navigation; no card expands against a neighboring card. Focus changes and returns use a short 160 ms fade/slide, without an idle animation loop. All missions / list is retained.
+
+Default trader sorting uses the source's loyalty tier and completed-quests-at-tier requirement. An Alphabetical option is saved. Unknown tiers are explicitly labeled. Maps has its own navbar button, wheel zoom is cursor anchored, drag pans, and saved wheel sensitivity is available in Settings and the map window.

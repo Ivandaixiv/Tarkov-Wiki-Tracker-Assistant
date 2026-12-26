@@ -24,3 +24,5 @@ Commit Cargo.lock after the first authorized dependency resolution, then use loc
 
 ## Map assets
 Keep maps offline, lazy-loaded, and bounded to one active texture. Regenerate assets only with explicit source review and preserve creator attribution. Map changes require decoding/dimension tests. Mission cards and the all-missions list must remain available with bounded pagination.
+
+After completing each feature, include copyable Git commands in the report. Providing commands does not authorize executing commits or pushes.

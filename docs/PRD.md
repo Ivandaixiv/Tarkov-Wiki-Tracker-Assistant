@@ -30,3 +30,8 @@ The manual-journal-only scope is superseded: missions, objectives, and Hideout c
 
 ## Embedded map acceptance
 The application must open bundled reference maps inside the native UI without requiring a browser or network access. Loading is lazy, image dimensions and decoder allocations are bounded, and textures are released on close. Mission navigation must provide trader cards and mission cards, preserving an All missions list. Exact objective markers are not yet verified data and must not be invented.
+
+## Reference charts and counted subtasks
+Provide local ammunition statistics from EFT Ammo with a native armor-class comparison and damage/penetration chart. Provide a source-labeled headset comparison for approximate range and ambience rating. Keep different test datasets separate and do not invent missing measurements. The reference tab must work offline and avoid idle animation/network overhead.
+
+Explicit numeric mission objectives use saved bounded counters with plus/minus buttons and a leading current/target label. Non-numeric tasks retain checkboxes. Found-in-raid requirements receive subtle emphasis. Completed legacy progress and profile separation must survive migration, import, and catalog refresh.

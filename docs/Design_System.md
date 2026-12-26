@@ -20,3 +20,8 @@ The resizable map window shows local reference artwork, mission directions, loca
 Mission cards are fixed summary buttons. Focus moves details outside the grid into a dedicated pane with compact mission navigation; no card expands against a neighboring card. Focus changes and returns use a short 160 ms fade/slide, without an idle animation loop. All missions / list is retained.
 
 Default trader sorting uses the source's loyalty tier and completed-quests-at-tier requirement. An Alphabetical option is saved. Unknown tiers are explicitly labeled. Maps has its own navbar button, wheel zoom is cursor anchored, drag pans, and saved wheel sensitivity is available in Settings and the map window.
+
+## Reference and counted-objective design
+Ammo & headsets is a separate navbar tab with table, scatter-plot, and headset subviews. Armor comparison uses a numeric 0–6 heat scale with visible values, so interpretation does not depend on color alone. Missing source values are displayed as em dashes. Headset range is approximate and ambience is explicitly an ordinal 1–5 rating.
+
+Quantitative mission rows place a strong current/target value first, followed by small minus/plus controls with tooltips and disabled bounds. The objective text follows. Other objectives retain native checkboxes. Found in raid appears as a small muted text label to remain visible in both light and dark mode without dominating the card. Focused mission panels and the all-missions list share these controls.

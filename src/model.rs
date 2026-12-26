@@ -63,6 +63,12 @@ pub enum Status {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Objective {
+    #[serde(default)]
+    pub quantity: Option<u32>,
+    #[serde(default)]
+    pub collected: u32,
+    #[serde(default)]
+    pub found_in_raid: bool,
     pub text: String,
     pub complete: bool,
 }
@@ -146,6 +152,18 @@ impl State {
                 }
                 if entry.title.trim().is_empty() {
                     return Err("Entry titles cannot be empty.".into());
+                }
+                for objective in &entry.objectives {
+                    if let Some(quantity) = objective.quantity {
+                        if quantity == 0
+                            || objective.collected > quantity
+                            || objective.complete != (objective.collected == quantity)
+                        {
+                            return Err("Invalid objective counter progress.".into());
+                        }
+                    } else if objective.collected != 0 {
+                        return Err("Objective counter is missing its target.".into());
+                    }
                 }
                 for requirement in &entry.requirements {
                     if requirement.item.trim().is_empty()
@@ -381,5 +399,134 @@ mod sorting_tests {
         assert_eq!(restored.settings.mission_sort, MissionSort::Alphabetical);
         state.settings.wheel_sensitivity = 100.0;
         assert!(state.validate().is_err());
+    }
+}
+
+impl Objective {
+    pub fn new(text: String, counted: bool) -> Self {
+        let mut objective = Self {
+            text,
+            complete: false,
+            quantity: None,
+            collected: 0,
+            found_in_raid: false,
+        };
+        objective.prepare(counted);
+        objective
+    }
+    pub fn prepare(&mut self, counted: bool) -> bool {
+        let mut changed = false;
+        if counted && self.quantity.is_none() {
+            if let Some(quantity) = objective_quantity(&self.text) {
+                self.quantity = Some(quantity);
+                self.set_completed(self.complete);
+                changed = true;
+            }
+        }
+        let lower = self.text.to_lowercase();
+        let fir = lower.contains("found in raid")
+            || lower.contains("found-in-raid")
+            || (lower.starts_with("find ") && lower.contains("in raid"));
+        if fir && !self.found_in_raid {
+            self.found_in_raid = true;
+            changed = true;
+        }
+        changed
+    }
+    pub fn set_count(&mut self, count: u32) {
+        if let Some(quantity) = self.quantity {
+            self.collected = count.min(quantity);
+            self.complete = self.collected == quantity;
+        }
+    }
+    pub fn set_completed(&mut self, complete: bool) {
+        self.complete = complete;
+        if let Some(quantity) = self.quantity {
+            self.collected = if complete { quantity } else { 0 };
+        }
+    }
+}
+
+fn objective_quantity(text: &str) -> Option<u32> {
+    let text = text.trim().to_lowercase();
+    let text = text.strip_prefix("(optional)").unwrap_or(&text).trim();
+    let rest = [
+        "hand over ",
+        "find ",
+        "obtain ",
+        "collect ",
+        "eliminate ",
+        "kill ",
+        "plant ",
+        "stash ",
+        "mark ",
+        "destroy ",
+        "install ",
+        "deliver ",
+        "survive ",
+        "locate ",
+    ]
+    .iter()
+    .find_map(|action| text.strip_prefix(action))?;
+    for word in rest.split_whitespace().take(7) {
+        let word = word.trim_end_matches([',', ':', ';']);
+        if word.chars().all(|c| c.is_ascii_digit()) && !word.is_empty() {
+            return word.parse::<u32>().ok().filter(|n| *n > 0 && *n <= 99999);
+        }
+        if ![
+            "the", "any", "a", "an", "total", "of", "at", "least", "in", "raid", "found", "and",
+            "hand", "over", "extract",
+        ]
+        .contains(&word)
+        {
+            return None;
+        }
+    }
+    None
+}
+
+#[cfg(test)]
+mod objective_tests {
+    use super::*;
+    #[test]
+    fn counts_items_and_targets_without_treating_weapon_names_or_room_numbers_as_quantities() {
+        for (text, expected) in [
+            ("Find 4 Salewa first aid kits in raid", Some(4)),
+            ("Hand over 4 Salewa first aid kits", Some(4)),
+            ("Eliminate any 5 targets on Ground Zero", Some(5)),
+            ("Find the 5 item in raid: Adrenaline injector", Some(5)),
+            ("Find AK-74 5.45x39 ammunition", None),
+            ("(Optional) Find a way inside dorm room 114", None),
+            ("Reach level 15", None),
+            ("Find .45 ACP ammunition", None),
+            ("Find .366 TKM ammunition", None),
+        ] {
+            assert_eq!(
+                Objective::new(text.into(), true).quantity,
+                expected,
+                "{text}"
+            );
+        }
+        assert!(Objective::new("Find 4 Salewa kits in raid".into(), true).found_in_raid);
+        assert!(!Objective::new("Locate the camp on Woods".into(), true).found_in_raid);
+    }
+    #[test]
+    fn legacy_completion_and_partial_counts_survive_migration_and_backup() {
+        let old = r#"{"text":"Find 4 Salewa kits in raid","complete":true}"#;
+        let mut objective: Objective = serde_json::from_str(old).unwrap();
+        assert!(objective.prepare(true));
+        assert_eq!(objective.collected, 4);
+        objective.set_count(1);
+        assert!(!objective.complete);
+        assert!(!objective.prepare(true));
+        let restored: Objective =
+            serde_json::from_str(&serde_json::to_string(&objective).unwrap()).unwrap();
+        assert_eq!(restored.collected, 1);
+        assert_eq!(restored.quantity, Some(4));
+        objective.set_count(100);
+        assert!(objective.complete);
+        assert_eq!(objective.collected, 4);
+        objective.set_completed(false);
+        assert_eq!(objective.collected, 0);
     }
 }

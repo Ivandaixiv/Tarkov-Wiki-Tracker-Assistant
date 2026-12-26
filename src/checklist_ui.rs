@@ -17,10 +17,43 @@ fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
     if !entry.source.is_empty() {
         ui.hyperlink_to("Wiki guide and source", &entry.source);
     }
-    for objective in &mut entry.objectives {
-        *dirty |= ui
-            .checkbox(&mut objective.complete, &objective.text)
-            .changed();
+    for (index, objective) in entry.objectives.iter_mut().enumerate() {
+        ui.push_id(("objective", index), |ui| {
+            ui.horizontal_wrapped(|ui| {
+                if let Some(quantity) = objective.quantity {
+                    ui.strong(format!("{}/{}", objective.collected, quantity));
+                    if ui
+                        .add_enabled(objective.collected > 0, egui::Button::new("−"))
+                        .on_hover_text("Subtract one")
+                        .clicked()
+                    {
+                        objective.set_count(objective.collected.saturating_sub(1));
+                        *dirty = true;
+                    }
+                    if ui
+                        .add_enabled(objective.collected < quantity, egui::Button::new("+"))
+                        .on_hover_text("Add one")
+                        .clicked()
+                    {
+                        objective.set_count(objective.collected.saturating_add(1));
+                        *dirty = true;
+                    }
+                    ui.label(&objective.text);
+                } else {
+                    *dirty |= ui
+                        .checkbox(&mut objective.complete, &objective.text)
+                        .changed();
+                }
+                if objective.found_in_raid {
+                    ui.label(
+                        egui::RichText::new("Found in raid")
+                            .small()
+                            .color(ui.visuals().weak_text_color()),
+                    )
+                    .on_hover_text("This objective explicitly requires items found in raid.");
+                }
+            });
+        });
     }
     ui.label("Personal guide notes");
     *dirty |= ui.text_edit_multiline(&mut entry.notes).changed();

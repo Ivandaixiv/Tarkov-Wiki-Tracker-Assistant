@@ -4,6 +4,7 @@ mod catalog;
 mod checklist_ui;
 mod map_viewer;
 mod model;
+mod reference;
 mod storage;
 
 use eframe::egui;
@@ -16,11 +17,13 @@ enum Page {
     Hideout,
     Guide,
     Settings,
+    Reference,
 }
 
 struct Tracker {
     mission_view: checklist_ui::MissionView,
     maps: map_viewer::MapViewer,
+    reference: reference::ReferenceView,
     state: State,
     path: PathBuf,
     _lock: std::fs::File,
@@ -74,6 +77,7 @@ impl Tracker {
         Ok(Self {
             mission_view: Default::default(),
             maps: Default::default(),
+            reference: Default::default(),
             state,
             path,
             _lock: lock,
@@ -167,6 +171,7 @@ impl eframe::App for Tracker {
                 if ui.button("Maps").clicked() {
                     self.maps.open_library();
                 }
+                ui.selectable_value(&mut self.page, Page::Reference, "Ammo & headsets");
                 ui.selectable_value(&mut self.page, Page::Guide, "Field guide");
                 ui.selectable_value(&mut self.page, Page::Settings, "Settings");
             });
@@ -203,6 +208,7 @@ impl eframe::App for Tracker {
             }
         });
         egui::CentralPanel::default().show(ctx, |ui| {
+            if self.page == Page::Reference {self.reference.show(ui);return;}
             if self.page == Page::Settings {
                 ui.heading("Settings");
                 ui.add_enabled_ui(!self.blocked, |ui| {

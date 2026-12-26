@@ -37,6 +37,11 @@ pub fn install(state: &mut State) -> Result<usize, String> {
                 .iter_mut()
                 .find(|entry| entry.catalog_key.as_ref() == Some(&item.key))
             {
+                for objective in &mut entry.objectives {
+                    if objective.prepare(entry.kind == Kind::Mission) {
+                        added += 1;
+                    }
+                }
                 if entry.trader != item.trader
                     || entry.maps != item.maps
                     || entry.tier != item.tier
@@ -66,10 +71,7 @@ pub fn install(state: &mut State) -> Result<usize, String> {
             entry.objectives = item
                 .objectives
                 .iter()
-                .map(|text| Objective {
-                    text: text.clone(),
-                    complete: false,
-                })
+                .map(|text| Objective::new(text.clone(), item.kind == Kind::Mission))
                 .collect();
             added += 1;
         }
@@ -97,7 +99,7 @@ mod tests {
         assert_eq!(entry.trader, "Prapor");
         assert!(entry.maps.iter().any(|map| map == "Customs"));
         entry.trader.clear();
-        entry.objectives[0].complete = true;
+        entry.objectives[0].set_completed(true);
         assert_eq!(install(&mut state).unwrap(), 1);
         assert_eq!(install(&mut state).unwrap(), 0);
         assert!(
@@ -130,5 +132,38 @@ mod tests {
                 .complete
         );
         assert!(restored.validate().is_ok());
+    }
+    #[test]
+    fn counted_objectives_migrate_once_preserve_partial_progress_and_remain_profile_local() {
+        let mut state = State::default();
+        install(&mut state).unwrap();
+        let index = state.profiles[0]
+            .entries
+            .iter()
+            .position(|e| e.title == "Shortage")
+            .unwrap();
+        let target = state.profiles[0].entries[index].objectives[0]
+            .quantity
+            .unwrap();
+        state.profiles[0].entries[index].objectives[0].set_count(1);
+        assert_eq!(install(&mut state).unwrap(), 0);
+        assert_eq!(state.profiles[0].entries[index].objectives[0].collected, 1);
+        assert_eq!(state.profiles[1].entries[index].objectives[0].collected, 0);
+        let saved = serde_json::to_string(&state).unwrap();
+        let restored: State = serde_json::from_str(&saved).unwrap();
+        assert_eq!(
+            restored.profiles[0].entries[index].objectives[0].collected,
+            1
+        );
+        let old = &mut state.profiles[0].entries[index].objectives[0];
+        old.quantity = None;
+        old.collected = 0;
+        old.complete = true;
+        assert_eq!(install(&mut state).unwrap(), 1);
+        assert_eq!(
+            state.profiles[0].entries[index].objectives[0].collected,
+            target
+        );
+        assert!(state.validate().is_ok());
     }
 }

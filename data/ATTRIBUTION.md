@@ -38,3 +38,6 @@ Refresh (development only): node scripts/discover-maps.cjs; node scripts/downloa
 
 ## Mission unlock requirement snapshot
 Loyalty-tier and quests-completed thresholds were read from individual quest infoboxes on 2026-12-26. data/mission-unlocks.json records source revision IDs and extracted requirement values. The wiki template labels these as Loyalty level and LL quests completed. 298 of the 536 catalog missions expose an explicit numeric tier; unavailable values are retained as unknown. These additional source-derived metadata follow the same upstream wiki attribution as the catalog. Refresh with node scripts/import-unlocks.cjs before regenerating a release.
+
+## EFT Ammo reference snapshot
+Numeric ammunition values and source comparison scores are saved in data/reference/stats.json, extracted from EFT Ammo on 2026-12-26. Original charts are rendered by this application. The headset graphic's numeric range/rating values were transcribed as a single source dataset, with a fingerprint and retrieval date; the site's separate prose walking/running test is not mixed with them. See reference/ATTRIBUTION.md for source credits, interpretation, and upstream rights notices. No original site software, prose, or chart image is bundled.

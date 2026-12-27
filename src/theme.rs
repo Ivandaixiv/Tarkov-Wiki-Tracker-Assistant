@@ -21,28 +21,28 @@ pub fn visuals(dark: bool) -> egui::Visuals {
         egui::Visuals::light()
     };
     let (normal, hover, active, border, foreground) = if dark {
-        visuals.panel_fill = egui::Color32::from_rgb(23, 25, 29);
-        visuals.window_fill = egui::Color32::from_rgb(33, 36, 42);
-        visuals.extreme_bg_color = egui::Color32::from_rgb(17, 19, 23);
-        visuals.faint_bg_color = egui::Color32::from_rgb(39, 42, 48);
+        visuals.panel_fill = egui::Color32::from_rgb(24, 25, 21);
+        visuals.window_fill = egui::Color32::from_rgb(35, 36, 30);
+        visuals.extreme_bg_color = egui::Color32::from_rgb(16, 18, 15);
+        visuals.faint_bg_color = egui::Color32::from_rgb(42, 43, 35);
         (
-            egui::Color32::from_rgb(49, 53, 60),
-            egui::Color32::from_rgb(62, 67, 75),
-            egui::Color32::from_rgb(74, 80, 89),
-            egui::Color32::from_rgb(94, 101, 112),
-            egui::Color32::from_rgb(241, 244, 247),
+            egui::Color32::from_rgb(57, 59, 47),
+            egui::Color32::from_rgb(76, 78, 59),
+            egui::Color32::from_rgb(92, 88, 61),
+            egui::Color32::from_rgb(125, 119, 91),
+            egui::Color32::from_rgb(226, 220, 199),
         )
     } else {
-        visuals.panel_fill = egui::Color32::from_rgb(240, 242, 245);
-        visuals.window_fill = egui::Color32::from_rgb(251, 252, 253);
+        visuals.panel_fill = egui::Color32::from_rgb(235, 232, 220);
+        visuals.window_fill = egui::Color32::from_rgb(248, 245, 233);
         visuals.extreme_bg_color = egui::Color32::WHITE;
-        visuals.faint_bg_color = egui::Color32::from_rgb(233, 236, 240);
+        visuals.faint_bg_color = egui::Color32::from_rgb(225, 222, 207);
         (
-            egui::Color32::from_rgb(231, 234, 238),
-            egui::Color32::from_rgb(218, 223, 229),
-            egui::Color32::from_rgb(204, 212, 221),
-            egui::Color32::from_rgb(148, 157, 170),
-            egui::Color32::from_rgb(28, 35, 45),
+            egui::Color32::from_rgb(221, 218, 199),
+            egui::Color32::from_rgb(208, 205, 181),
+            egui::Color32::from_rgb(191, 188, 155),
+            egui::Color32::from_rgb(142, 137, 109),
+            egui::Color32::from_rgb(35, 38, 28),
         )
     };
     for (widget, fill) in [
@@ -56,6 +56,11 @@ pub fn visuals(dark: bool) -> egui::Visuals {
         widget.bg_stroke = egui::Stroke::new(1.0_f32, border);
         widget.fg_stroke.color = foreground;
     }
+    visuals.hyperlink_color = if dark {
+        egui::Color32::from_rgb(193, 177, 126)
+    } else {
+        egui::Color32::from_rgb(102, 83, 35)
+    };
     visuals.selection.bg_fill = active;
     visuals.window_shadow = card_shadow(dark);
     visuals

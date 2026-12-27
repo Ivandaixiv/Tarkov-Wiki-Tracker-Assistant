@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod catalog;
 mod checklist_ui;
+mod crafts;
 mod map_viewer;
 mod model;
 mod quick_bar;
@@ -19,6 +20,7 @@ enum Page {
     Missions,
     Hideout,
     Reference,
+    Crafts,
     Guide,
     Settings,
 }
@@ -27,6 +29,7 @@ struct Tracker {
     maps: map_viewer::MapViewer,
     reference: reference::ReferenceView,
     updater: updater::Updater,
+    crafts: crafts::Crafts,
     state: State,
     path: PathBuf,
     _lock: std::fs::File,
@@ -77,6 +80,7 @@ impl Tracker {
             maps: Default::default(),
             reference: Default::default(),
             updater: Default::default(),
+            crafts: crafts::Crafts::new(path.with_file_name("craft-prices.json")),
             state,
             path,
             _lock: lock,
@@ -127,54 +131,58 @@ impl Tracker {
             .prepare(ctx, self.page == Page::Missions, !self.maps.is_visible());
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
             ui.heading("TARKOV / FIELD LOG");
-            ui.horizontal_wrapped(|ui| {
-                ui.add_enabled_ui(!self.blocked, |ui| {
-                    ui.menu_button(
-                        format!(
-                            "Profile: {}",
-                            self.state.profiles[self.state.selected_profile].name
-                        ),
-                        |ui| {
-                            for index in 0..self.state.profiles.len() {
-                                if ui
-                                    .selectable_label(
-                                        self.state.selected_profile == index,
-                                        &self.state.profiles[index].name,
-                                    )
-                                    .clicked()
-                                {
-                                    if self.state.selected_profile != index {
-                                        self.state.selected_profile = index;
-                                        self.dirty = true;
-                                    }
-                                    ui.close_menu();
-                                }
-                            }
-                        },
-                    );
-                });
-                for (page, label) in [
-                    (Page::Missions, "Missions"),
-                    (Page::Hideout, "Hideout"),
-                    (Page::Reference, "Ammo & headsets"),
-                    (Page::Guide, "Guide"),
-                ] {
-                    if ui
-                        .add(egui::Button::new(label).selected(self.page == page))
-                        .clicked()
-                    {
-                        self.navigate(ctx, page);
-                    }
-                }
-                if ui
-                    .add(egui::Button::new("Search").selected(self.search.visible))
-                    .clicked()
-                {
-                    self.search.open();
-                }
-            });
             if !self.maps.is_visible() {
                 self.search.show(ui);
+            }
+        });
+    }
+    fn navigation(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
+        ui.horizontal_wrapped(|ui| {
+            ui.add_enabled_ui(!self.blocked, |ui| {
+                ui.menu_button(
+                    format!(
+                        "Profile: {}",
+                        self.state.profiles[self.state.selected_profile].name
+                    ),
+                    |ui| {
+                        for index in 0..self.state.profiles.len() {
+                            if ui
+                                .selectable_label(
+                                    self.state.selected_profile == index,
+                                    &self.state.profiles[index].name,
+                                )
+                                .clicked()
+                            {
+                                if self.state.selected_profile != index {
+                                    self.state.selected_profile = index;
+                                    self.dirty = true;
+                                }
+                                ui.close_menu();
+                            }
+                        }
+                    },
+                );
+            });
+            for (page, label) in [
+                (Page::Missions, "Missions"),
+                (Page::Hideout, "Hideout"),
+                (Page::Reference, "Ammo & headsets"),
+                (Page::Guide, "Guide"),
+                (Page::Crafts, "Crafts"),
+            ] {
+                if ui
+                    .add(egui::Button::new(label).selected(self.page == page))
+                    .clicked()
+                {
+                    self.navigate(&ctx, page);
+                }
+            }
+            if ui
+                .add(egui::Button::new("Search").selected(self.search.visible))
+                .clicked()
+            {
+                self.search.open();
             }
         });
     }
@@ -285,7 +293,7 @@ impl Tracker {
                         self.dirty |= ui
                             .checkbox(
                                 &mut self.state.settings.toolbar_hidden,
-                                "Hide map/settings bar",
+                                "Hide navigation bar",
                             )
                             .changed();
                     }
@@ -352,6 +360,10 @@ impl Tracker {
     fn content(&mut self, ui: &mut egui::Ui) {
         match self.page {
             Page::Settings => self.settings(ui),
+            Page::Crafts => self.crafts.show(
+                ui,
+                self.state.profiles[self.state.selected_profile].name == "PvE",
+            ),
             Page::Guide => self.guide(ui),
             Page::Reference => self.reference.show(ui, &self.search.query),
             Page::Missions | Page::Hideout => {
@@ -468,6 +480,7 @@ impl eframe::App for Tracker {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.apply_style(ctx);
         self.updater.tick(ctx);
+        self.crafts.tick(ctx);
         self.header(ctx);
         if self.blocked || self.saves.error.is_some() {
             egui::TopBottomPanel::bottom("save_problem").show(ctx, |ui| {
@@ -488,10 +501,11 @@ impl eframe::App for Tracker {
             });
         }
         egui::CentralPanel::default().show(ctx, |ui| self.content(ui));
-        let actions = quick_bar::show(
+        let actions = quick_bar::show_with_navigation(
             ctx,
             self.state.settings.toolbar_hidden,
             self.maps.is_visible(),
+            |ui| self.navigation(ui),
         );
         self.maps.set_access_rect(actions.map_rect);
         if actions.map {

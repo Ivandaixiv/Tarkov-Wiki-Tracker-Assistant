@@ -9,7 +9,16 @@ pub struct Actions {
     pub toggle_hidden: bool,
     pub map_rect: Option<egui::Rect>,
 }
+#[cfg(test)]
 pub fn show(ctx: &egui::Context, hidden: bool, map_open: bool) -> Actions {
+    show_with_navigation(ctx, hidden, map_open, |_| {})
+}
+pub fn show_with_navigation(
+    ctx: &egui::Context,
+    hidden: bool,
+    map_open: bool,
+    mut navigation: impl FnMut(&mut egui::Ui),
+) -> Actions {
     egui::Area::new(egui::Id::new("quick_tools_bar"))
         .anchor(egui::Align2::RIGHT_BOTTOM, egui::vec2(-12.0, -12.0))
         .order(egui::Order::Foreground)
@@ -19,13 +28,15 @@ pub fn show(ctx: &egui::Context, hidden: bool, map_open: bool) -> Actions {
             if hidden {
                 actions.toggle_hidden = ui
                     .small_button("Show tools")
-                    .on_hover_text("Show Home, map, and Settings controls")
+                    .on_hover_text("Show navigation and tools")
                     .clicked();
                 return actions;
             }
             egui::Frame::popup(ui.style())
                 .shadow(crate::theme::card_shadow(ui.visuals().dark_mode))
                 .show(ui, |ui| {
+                    ui.set_max_width((ctx.screen_rect().width() - 48.0).clamp(220.0, 520.0));
+                    navigation(ui);
                     ui.horizontal(|ui| {
                         let home = icon(ui, Icon::Home, false);
                         actions.home = home.clone().on_hover_text("Home / traders").clicked();
@@ -47,7 +58,11 @@ pub fn show(ctx: &egui::Context, hidden: bool, map_open: bool) -> Actions {
                             .clicked();
                     });
                     actions.toggle_hidden = ui
-                        .add_sized([ui.min_rect().width(), 24.0], egui::Button::new("Hide bar"))
+                        .add_sized(
+                            [ui.min_rect().width(), 24.0],
+                            egui::Button::new("\u{25BE}").frame(false),
+                        )
+                        .on_hover_text("Hide navigation bar")
                         .clicked();
                 });
             actions
@@ -173,7 +188,7 @@ mod tests {
             .shapes
             .iter()
             .find_map(|shape| match &shape.shape {
-                egui::epaint::Shape::Text(text) if text.galley.text() == "Hide bar" => {
+                egui::epaint::Shape::Text(text) if text.galley.text() == "\u{25BE}" => {
                     Some(text.pos + egui::vec2(4.0, 4.0))
                 }
                 _ => None,

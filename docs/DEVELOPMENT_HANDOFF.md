@@ -1,3 +1,20 @@
+# Latest continuation: v0.1.8
+
+This section supersedes older navigation and networking statements below.
+## Craft intelligence and navigation (v0.1.8)
+
+All navigation (Profile, Missions, Hideout, Ammo & headsets, Guide, Crafts, Search, Home, Map and Settings) now lives in the hideable bottom-right tools bar. The unframed downward triangle hides it; Show tools restores it. Toolbar visibility is still saved. The top header only holds branding and the on-demand search field. Both light and dark palettes use olive, charcoal and brass highlights; mission surfaces remain neutral and status red/green semantics are preserved.
+
+Crafts automatically performs one asynchronous refresh batch per launch, fetching recipes, items/prices and stations for both regular (PvP) and PvE from https://json.tarkov.dev. Manual Update best crafts is disabled while a request is pending. No periodic polling, redraw retry or profile-switch refetch. Each station displays its highest estimated margin per hour and per batch, station level, output quantity and task-unlock ID if supplied. This ranks all available catalog levels, not only player-unlocked recipes.
+
+Estimates use latest low flea prices: output quantity times price minus consumed input quantities times prices; hourly margin divides by base duration. Reusable tools are not consumed. Flea listing fees, fuel, skill bonuses, trader discounts, edition/quest availability and initial tool purchases are excluded. Missing-price, zero-duration and special quest-item recipes are omitted; negative best results are labeled. These are gross-margin estimates, not guaranteed net profit.
+
+The reduced validated craft-prices.json cache is beside profiles.json, separate from player progress and exported backups. Failed refreshes retain the old snapshot, with a visible error and snapshot timestamp. Each helper request has a 25-second timeout (up to six sequential requests per batch). scripts/fetch-crafts.ps1 is embedded at compile time; Windows PowerShell runs hidden on one temporary worker. No new dependencies. GraphQL is retired; use the JSON API.
+
+Verification: Rust calculation/error-retention tests and scripts/test-crafts.ps1 fixture coverage verify quantities, reusable tools and missing prices. Live helper smoke test returned 146 recipes per mode at implementation time; this count will change. Native visual inspection, resource benchmarking and in-game price verification remain manual.
+
+---
+
 ﻿# Tarkov Field Log — development handoff
 
 Current source checkpoint: **v0.1.7**, 2026-12-27. This is a repository handoff, not proof that a release was published. Start by checking Git status and the actual source/version. Later user instructions override this document. Older progress entries describe superseded designs.

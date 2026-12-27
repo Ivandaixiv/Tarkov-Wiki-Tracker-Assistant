@@ -98,3 +98,9 @@ Tier headers are clickable. Collapsing a tier hides its list rows while leaving 
 
 ## Development handoff
 Give the next development chat [DEVELOPMENT_HANDOFF.md](docs/DEVELOPMENT_HANDOFF.md). It describes current behavior, architecture, persistence, source assets, verification, releases, and known gaps. Only in-app outside clicks dismiss maps; loss of application focus does not.
+
+## Craft intelligence and navigation (v0.1.8)
+
+Bottom-right navigation now includes Crafts, Profile and Search, plus the existing tools. An unframed down arrow hides the bar. Olive/charcoal/brass colors apply in both themes, retaining neutral mission surfaces and red/green statuses.
+
+Crafts shows best gross margin per hour and batch per station. One asynchronous PvP/PvE refresh batch runs per launch; later updates are manual. Cached estimates survive offline launches. Fees, fuel, skill modifiers and player unlock eligibility are excluded; verify in game. See [development handoff](./docs/DEVELOPMENT_HANDOFF.md) for pricing, networking and cache details.

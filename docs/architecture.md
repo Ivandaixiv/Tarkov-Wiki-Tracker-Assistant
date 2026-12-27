@@ -93,3 +93,9 @@ Mission rows and focused surfaces use neutral grays; colored status text/borders
 
 ## Map dismissal correction (v0.1.7, current rule)
 Alt-Tab, clicking another application, and application focus loss keep the map open. Geometry-based and foreign-UI-layer dismissal paths both require the app to be focused. A real click elsewhere inside the app still minimizes it. Its own dropdowns and the map control are exceptions; explicit Home/Settings/close actions retain their intended behavior. Earlier blur-to-minimize notes are historical and superseded.
+
+## Craft intelligence and navigation (v0.1.8)
+
+Bottom-right navigation now includes Crafts, Profile and Search, plus the existing tools. An unframed down arrow hides the bar. Olive/charcoal/brass colors apply in both themes, retaining neutral mission surfaces and red/green statuses.
+
+Crafts shows best gross margin per hour and batch per station. One asynchronous PvP/PvE refresh batch runs per launch; later updates are manual. Cached estimates survive offline launches. Fees, fuel, skill modifiers and player unlock eligibility are excluded; verify in game. See [development handoff](./DEVELOPMENT_HANDOFF.md) for pricing, networking and cache details.

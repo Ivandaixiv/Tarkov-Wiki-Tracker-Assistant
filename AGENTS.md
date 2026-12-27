@@ -33,3 +33,5 @@ GitHub update checks are the scoped exception to offline runtime behavior. Run o
 Keep search hidden until requested; only mission browsing auto-routes unclaimed typing. Store tools-bar visibility in Settings. Coalesce progress saves, force them before close/restart, and never repeatedly retry failed writes on redraw.
 
 Use the saved startup-profile preference (PvP default) on launch without altering either profile's progress. Tier collapse is transient per contact/profile; Home returns to the grouped Traders/Others menu. Keep mission surfaces neutral with restrained status accents and static depth.
+
+Craft profitability is a scoped networking exception: one background refresh batch per launch for both modes, manual refresh only thereafter, no automatic retry/polling. Preserve cached results on failure; never write player profiles from the craft helper. Estimates exclude fees/fuel/skill adjustments and unavailable-price recipes. Run scripts/test-crafts.ps1 after pricing changes.

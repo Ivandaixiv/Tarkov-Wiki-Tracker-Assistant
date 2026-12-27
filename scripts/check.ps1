@@ -12,6 +12,7 @@ try {
     & cargo test --locked
     if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
     & (Join-Path $PSScriptRoot 'test-update.ps1')
+    & (Join-Path $PSScriptRoot 'test-crafts.ps1')
     & cargo check --locked --release
     if ($LASTEXITCODE -ne 0) { throw 'Release check failed.' }
 } finally { Pop-Location }

@@ -138,31 +138,6 @@ impl Tracker {
     fn navigation(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         ui.scope(|ui| {
-            ui.add_enabled_ui(!self.blocked, |ui| {
-                ui.menu_button(
-                    format!(
-                        "Profile: {}",
-                        self.state.profiles[self.state.selected_profile].name
-                    ),
-                    |ui| {
-                        for index in 0..self.state.profiles.len() {
-                            if ui
-                                .selectable_label(
-                                    self.state.selected_profile == index,
-                                    &self.state.profiles[index].name,
-                                )
-                                .clicked()
-                            {
-                                if self.state.selected_profile != index {
-                                    self.state.selected_profile = index;
-                                    self.dirty = true;
-                                }
-                                ui.close_menu();
-                            }
-                        }
-                    },
-                );
-            });
             if ui
                 .add(egui::Button::new("Missions").selected(self.page == Page::Missions))
                 .clicked()
@@ -181,12 +156,6 @@ impl Tracker {
                     }
                 }
             });
-            if ui
-                .add(egui::Button::new("Search").selected(self.search.visible))
-                .clicked()
-            {
-                self.search.open();
-            }
         });
     }
     fn transfer(&mut self, restore: bool) {
@@ -256,7 +225,9 @@ impl Tracker {
                                     }
                                 });
                         });
-                        ui.small("Applies next launch. Use Profile in the navbar to switch now.");
+                        ui.small(
+                            "Applies next launch. Use the mode selector on Home to switch now.",
+                        );
                     }
                     if matches("appearance light dark theme") {
                         ui.horizontal(|ui| {
@@ -405,6 +376,22 @@ impl Tracker {
                             });
                     }
                 });
+                if self.mission_view.search_requested {
+                    self.mission_view.search_requested = false;
+                    self.search.open();
+                    ui.ctx().request_repaint();
+                }
+                if let Some(name) = self.mission_view.requested_profile.take() {
+                    if let Some(index) = self.state.profiles.iter().position(|p| p.name == name) {
+                        if self.state.selected_profile != index {
+                            self.state.selected_profile = index;
+                            self.dirty = true;
+                            self.mission_view.home();
+                            self.search.reset(ui.ctx());
+                            ui.ctx().request_repaint();
+                        }
+                    }
+                }
                 if self.state.settings.mission_sort != self.mission_view.sort {
                     self.state.settings.mission_sort = self.mission_view.sort;
                     self.dirty = true;

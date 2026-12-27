@@ -374,6 +374,8 @@ impl MissionIndex {
 }
 #[derive(Default)]
 pub struct MissionView {
+    pub search_requested: bool,
+    pub requested_profile: Option<String>,
     pub sort: model::MissionSort,
     portraits: crate::traders::TraderPortraits,
     all: bool,
@@ -555,6 +557,19 @@ fn missions(
         {
             view.all = true;
             view.focused = None;
+        }
+        if !view.all && view.trader.is_none() {
+            ui.menu_button(format!("Mode: {}", profile.name), |ui| {
+                for name in ["PvP", "PvE"] {
+                    if ui.selectable_label(profile.name == name, name).clicked() {
+                        view.requested_profile = Some(name.into());
+                        ui.close_menu();
+                    }
+                }
+            });
+        }
+        if ui.button("Search").clicked() {
+            view.search_requested = true;
         }
         if !view.all && view.trader.is_some() {
             ui.separator();
@@ -877,24 +892,13 @@ fn split_missions(
                                     );
                                 }
                                 MissionRow::Tier(key, title) => {
-                                    if ui
-                                        .add_sized(
-                                            [ui.available_width(), row_height],
-                                            egui::Button::new(
-                                                egui::RichText::new(format!(
-                                                    "{} {}",
-                                                    if view.collapsed_tiers.contains(key) {
-                                                        "▸"
-                                                    } else {
-                                                        "▾"
-                                                    },
-                                                    title
-                                                ))
-                                                .strong(),
-                                            )
-                                            .frame(false),
-                                        )
-                                        .clicked()
+                                    if tier_header(
+                                        ui,
+                                        title,
+                                        view.collapsed_tiers.contains(key),
+                                        row_height,
+                                    )
+                                    .clicked()
                                     {
                                         if !view.collapsed_tiers.remove(key) {
                                             view.collapsed_tiers.insert(*key);
@@ -1029,6 +1033,54 @@ fn inline_missions(
         .show(ui, |ui| mission_details(ui, entry, dirty, maps));
     }
 }
+fn tier_header(ui: &mut egui::Ui, title: &str, collapsed: bool, height: f32) -> egui::Response {
+    let (rect, response) = ui.allocate_exact_size(
+        egui::vec2(ui.available_width(), height),
+        egui::Sense::click(),
+    );
+    let visuals = ui.style().interact(&response);
+    ui.painter()
+        .rect(rect, 2.0, visuals.bg_fill, visuals.bg_stroke);
+    let accent = ui.visuals().hyperlink_color;
+    ui.painter().line_segment(
+        [rect.left_top(), rect.left_bottom()],
+        egui::Stroke::new(3.0_f32, accent),
+    );
+    let center = egui::pos2(rect.left() + 17.0, rect.center().y);
+    let points = if collapsed {
+        vec![
+            center + egui::vec2(-3.0, -5.0),
+            center + egui::vec2(3.0, 0.0),
+            center + egui::vec2(-3.0, 5.0),
+        ]
+    } else {
+        vec![
+            center + egui::vec2(-5.0, -3.0),
+            center + egui::vec2(0.0, 3.0),
+            center + egui::vec2(5.0, -3.0),
+        ]
+    };
+    ui.painter().add(egui::Shape::line(
+        points,
+        egui::Stroke::new(2.0_f32, accent),
+    ));
+    ui.painter()
+        .with_clip_rect(rect.shrink2(egui::vec2(30.0, 0.0)))
+        .text(
+            egui::pos2(rect.left() + 34.0, rect.center().y),
+            egui::Align2::LEFT_CENTER,
+            title,
+            egui::TextStyle::Button.resolve(ui.style()),
+            visuals.text_color(),
+        );
+    response
+        .on_hover_cursor(egui::CursorIcon::PointingHand)
+        .on_hover_text(if collapsed {
+            "Expand tier missions"
+        } else {
+            "Collapse tier missions"
+        })
+}
 fn tier_label(entry: &Entry) -> String {
     entry
         .tier
@@ -1060,6 +1112,66 @@ fn mission_details(
 mod tests {
     use super::*;
 
+    #[test]
+    fn mission_controls_limit_mode_to_home_and_search_emits_a_request() {
+        let ctx = egui::Context::default();
+        let mut state = crate::model::State::default();
+        let mut view = MissionView::default();
+        let mut maps = crate::map_viewer::MapViewer::default();
+        let mut dirty = false;
+        let mut draw = |events, view: &mut MissionView| {
+            ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1080.0, 760.0),
+                    )),
+                    events,
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| {
+                        missions(ui, &mut state.profiles[0], "", &mut dirty, view, &mut maps)
+                    });
+                },
+            )
+        };
+        draw(vec![], &mut view);
+        let home = draw(vec![], &mut view);
+        assert!(home.shapes.iter().any(
+            |s| matches!(&s.shape,egui::Shape::Text(t) if t.galley.text().starts_with("Mode: "))
+        ));
+        view.all = true;
+        let all = draw(vec![], &mut view);
+        assert!(!all.shapes.iter().any(
+            |s| matches!(&s.shape,egui::Shape::Text(t) if t.galley.text().starts_with("Mode: "))
+        ));
+        let point = all
+            .shapes
+            .iter()
+            .find_map(|s| match &s.shape {
+                egui::Shape::Text(t) if t.galley.text() == "Search" => {
+                    Some(t.pos + egui::vec2(3.0, 3.0))
+                }
+                _ => None,
+            })
+            .unwrap();
+        for pressed in [true, false] {
+            draw(
+                vec![
+                    egui::Event::PointerMoved(point),
+                    egui::Event::PointerButton {
+                        pos: point,
+                        button: egui::PointerButton::Primary,
+                        pressed,
+                        modifiers: Default::default(),
+                    },
+                ],
+                &mut view,
+            );
+        }
+        assert!(view.search_requested);
+    }
     #[test]
     fn trader_cards_mission_lists_and_all_list_render_at_supported_sizes() {
         let mut state = crate::model::State::default();
@@ -1570,7 +1682,7 @@ mod tests {
             .shapes
             .iter()
             .find_map(|shape| match &shape.shape {
-                egui::epaint::Shape::Text(text) if text.galley.text() == "▾ Tier 1" => {
+                egui::epaint::Shape::Text(text) if text.galley.text() == "Tier 1" => {
                     Some(text.pos + egui::vec2(4.0, 4.0))
                 }
                 _ => None,

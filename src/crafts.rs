@@ -124,51 +124,121 @@ impl Crafts {
         }
     }
     pub fn show(&mut self, ui: &mut egui::Ui, pve: bool) {
-        ui.heading("HIDEOUT / CRAFT INTELLIGENCE");
-        if ui
-            .add_enabled(
-                self.pending.is_none(),
-                egui::Button::new("Update best crafts"),
-            )
-            .clicked()
-        {
-            self.refresh(ui.ctx());
-        }
-        ui.label(&self.status);
-        ui.hyperlink_to(
-            "Price and recipe source: Tarkov.dev",
-            "https://tarkov.dev/hideout-profit/",
-        );
-        ui.small("Estimated gross margin: flea output value − flea consumed-material cost. Excludes flea fees, fuel, skills, unlock availability and reusable tool purchase cost. All station levels included; verify availability in game. Missing-price / quest-item recipes are excluded.");
+        ui.horizontal_wrapped(|ui| {
+            ui.heading("Crafting guide");
+            ui.label(if pve { "PvE" } else { "PvP" });
+            if ui
+                .add_enabled(
+                    self.pending.is_none(),
+                    egui::Button::new("Update best crafts"),
+                )
+                .clicked()
+            {
+                self.refresh(ui.ctx());
+            }
+        });
+        ui.small(&self.status);
         if self.snapshot.fetched > 0 {
+            let age = SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map(|v| v.as_secs().saturating_sub(self.snapshot.fetched) / 60)
+                .unwrap_or(0);
             ui.small(format!(
-                "Snapshot: {} (Unix UTC seconds) · {}",
-                self.snapshot.fetched,
-                if pve { "PvE" } else { "PvP" }
+                "Snapshot updated {age} min ago. Estimates before fees and fuel."
             ));
         }
+        egui::CollapsingHeader::new("Pricing assumptions & source").show(ui,|ui| {
+            ui.label("Gross margin = flea output value minus consumed-material cost. Excludes flea fees, fuel, skills, unlock availability and initial reusable-tool purchases. All station levels are considered. Missing-price and quest-item recipes are excluded. Check availability and costs in game.");
+            ui.hyperlink_to("Tarkov.dev recipes and prices","https://tarkov.dev/hideout-profit/");
+        });
         let mode = if pve { "pve" } else { "regular" };
         let Some(rows) = self.snapshot.modes.get(mode) else {
-            ui.label("No cached crafts yet. Connect to the internet and use Update best crafts.");
+            ui.label("No cached crafts. Connect to the internet and select Update best crafts.");
             return;
         };
         let mut stations: BTreeMap<&str, Vec<&Craft>> = BTreeMap::new();
         for row in rows {
             stations.entry(&row.station).or_default().push(row);
         }
-        egui::ScrollArea::vertical().auto_shrink([false,false]).show(ui,|ui|{for (station,rows) in stations {
-            egui::Frame::group(ui.style()).fill(crate::theme::mission_surface(ui.visuals().dark_mode)).show(ui,|ui|{
-                ui.strong(station.to_uppercase());
-                for (label,hourly) in [("Best per hour",true),("Best per batch",false)] {
-                    let best=rows.iter().max_by(|a,b|{let score=|c:&&&Craft|if hourly{c.hourly()}else{c.batch()};score(a).total_cmp(&score(b))}).unwrap();
-                    ui.label(format!("{label}: {} ×{} · Station Lv.{}",best.product,best.count,best.level));
-                    ui.label(format!("{:.0} ₽ / hour   |   {:.0} ₽ / batch   |   {:.0} min   |   Inputs {:.0} ₽",best.hourly(),best.batch(),best.duration/60.0,best.cost));
-                    if !best.unlock.is_empty(){ui.small(format!("Requires task unlock: {}",best.unlock));}
-                    if best.batch()<0.0 {ui.small("No profitable priced recipe for this ranking.");}
+        egui::ScrollArea::vertical()
+            .auto_shrink([false, false])
+            .show(ui, |ui| {
+                for (event, title) in [(false, "Standard stations"), (true, "Event stations")] {
+                    let count = stations
+                        .keys()
+                        .filter(|name| event_station(name) == event)
+                        .count();
+                    ui.add_space(12.0);
+                    ui.heading(format!("{title} / {count}"));
+                    if count == 0 {
+                        ui.small(if event {
+                            "No event crafts in this price snapshot."
+                        } else {
+                            "No standard crafts in this price snapshot."
+                        });
+                    }
+                    for (station, rows) in stations
+                        .iter()
+                        .filter(|(name, _)| event_station(name) == event)
+                    {
+                        ui.push_id(station, |ui| station_card(ui, station, rows));
+                        ui.add_space(10.0);
+                    }
                 }
-            });ui.add_space(8.0);
-        }});
+            });
     }
+}
+fn event_station(name: &str) -> bool {
+    let name = name.to_ascii_lowercase().replace('-', " ");
+    name.contains("christmas") || name.contains("holiday") || name.contains("event")
+}
+fn station_card(ui: &mut egui::Ui, station: &str, rows: &[&Craft]) {
+    egui::Frame::group(ui.style())
+        .fill(crate::theme::mission_surface(ui.visuals().dark_mode))
+        .show(ui, |ui| {
+            ui.set_min_width(ui.available_width());
+            ui.strong(station.to_uppercase());
+            ui.add_space(6.0);
+            for (label, hourly) in [("BEST / HOUR", true), ("BEST / BATCH", false)] {
+                let best = rows.iter().copied().max_by(|a, b| {
+                    let score = |c: &Craft| if hourly { c.hourly() } else { c.batch() };
+                    score(a).total_cmp(&score(b))
+                });
+                let Some(best) = best else {
+                    continue;
+                };
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(
+                        egui::RichText::new(label)
+                            .small()
+                            .color(ui.visuals().hyperlink_color),
+                    );
+                    ui.strong(format!("{} x{}", best.product, best.count));
+                    ui.small(format!("Level {}", best.level));
+                });
+                ui.horizontal_wrapped(|ui| {
+                    ui.strong(format!("{:.0} RUB/h", best.hourly()));
+                    ui.label(format!("{:.0} RUB/batch", best.batch()));
+                    ui.small(format!("{:.0} min", best.duration / 60.0));
+                });
+                ui.collapsing(format!("Recipe details / {label}"), |ui| {
+                    ui.label(format!(
+                        "Inputs: {:.0} RUB / Output value: {:.0} RUB",
+                        best.cost, best.revenue
+                    ));
+                    if !best.unlock.is_empty() {
+                        ui.label(format!("Task unlock ID: {}", best.unlock));
+                    }
+                    ui.small("Base craft time; verify station level and task unlock in game.");
+                });
+                if best.batch() < 0.0 {
+                    ui.small("No profitable priced recipe for this ranking.");
+                }
+                if hourly {
+                    ui.separator();
+                }
+            }
+        });
 }
 fn fetch() -> Result<Snapshot, String> {
     let root = std::env::var_os("SystemRoot")
@@ -228,6 +298,13 @@ mod tests {
         assert!(view.pending.is_none());
         assert_eq!(view.snapshot.fetched, 123);
         assert!(view.status.contains("offline"));
+    }
+    #[test]
+    fn standard_and_event_stations_are_separated() {
+        assert!(!event_station("lavatory"));
+        assert!(!event_station("workbench"));
+        assert!(event_station("christmas-tree"));
+        assert!(event_station("Christmas tree"));
     }
     #[test]
     fn margins_and_validation() {

@@ -80,3 +80,9 @@ Crafts shows best gross margin per hour and batch per station. One asynchronous 
 ## Simplified navigation (v0.1.9)
 
 The bottom-right toolbar is one text-only row: Home, Profile, Missions, Guide, Search, Map, Settings, followed by a drawn downward hide arrow. Guide is a dropdown containing Hideout, Ammo & headsets and Crafts; there is no standalone Field Guide page/message. A drawn upward arrow restores the hidden toolbar. Arrows use painter geometry instead of font glyphs, with no square button frame. At narrow widths or large text the row scrolls horizontally instead of wrapping; the hide arrow remains outside that scroll area. Existing profile separation, saved toolbar visibility and map-focus behavior are unchanged.
+
+## Craft guide and mission controls (v0.1.10)
+
+Crafts separates Standard stations from Event stations (Christmas/holiday/event names), with full-width station panels, labeled per-hour and per-batch rankings, prominent margins and collapsed price/unlock details. Snapshot age is human-readable; pricing assumptions/source remain available in a collapsed panel. Classification is local display logic, not a claim that an event is currently active; sections only show priced recipes supplied by the snapshot. Refresh and estimate semantics are unchanged.
+
+Profile and Search are removed from global navigation. The Traders/Home mission controls offer a PvP/PvE mode menu beside Traders and All missions; this menu is absent in all-missions and individual-contact views. Search is available across mission views beside those same controls. Existing hidden search, Ctrl+F, unfocused typing-to-search and tab reset behavior are preserved. Startup uses the saved startup preference (PvP default); switching mode does not change that preference or either profile progress. Tier rows retain virtualization and transient collapse state, with full-width framed olive/brass headers, drawn chevrons, pointer cursor and expand/collapse tooltips.

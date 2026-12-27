@@ -14,6 +14,8 @@ pub const SCHEMA_VERSION: u32 = 1;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Settings {
+    #[serde(default)]
+    pub toolbar_hidden: bool,
     #[serde(default = "default_wheel_sensitivity")]
     pub wheel_sensitivity: f32,
     #[serde(default)]
@@ -24,6 +26,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            toolbar_hidden: false,
             wheel_sensitivity: 1.0,
             mission_sort: MissionSort::Unlock,
             dark_mode: true,
@@ -58,7 +61,8 @@ pub enum Kind {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Status {
-    Planned,
+    #[serde(rename = "Planned", alias = "Unmarked")]
+    Unmarked,
     Active,
     Complete,
 }
@@ -218,7 +222,7 @@ impl Profile {
             kind,
             title: title.into(),
             location: String::new(),
-            status: Status::Planned,
+            status: Status::Unmarked,
             notes: String::new(),
             requirements: Vec::new(),
         });
@@ -239,7 +243,7 @@ mod tests {
             .add_entry(Kind::Construction, "Workbench level 1")
             .unwrap();
         state.profiles[0].entries[0].status = Status::Complete;
-        assert_eq!(state.profiles[1].entries[0].status, Status::Planned);
+        assert_eq!(state.profiles[1].entries[0].status, Status::Unmarked);
         assert_eq!(state.profiles[1].entries[0].id, 1);
         assert!(state.validate().is_ok());
     }
@@ -352,7 +356,7 @@ mod presentation_tests {
         assert!(indices
             .iter()
             .all(|i| profile.entries[*i].status == Status::Complete));
-        profile.entries[indices[0]].status = Status::Planned;
+        profile.entries[indices[0]].status = Status::Unmarked;
         assert_eq!(profile.entries[indices[0]].objectives[0].text, recipe);
     }
 }
@@ -622,5 +626,59 @@ mod route_tests {
         assert!(invalid.validate().is_err());
         invalid.points[0] = [2.0, 0.0];
         assert!(invalid.validate().is_err());
+    }
+}
+
+impl Entry {
+    pub fn toggle_status(&mut self, flag: Status) {
+        self.status = if self.status == flag {
+            Status::Unmarked
+        } else {
+            flag
+        };
+    }
+}
+#[cfg(test)]
+mod workspace_tests {
+    use super::*;
+    #[test]
+    fn status_flags_are_exclusive_toggle_off_and_keep_legacy_backups_readable() {
+        assert_eq!(
+            serde_json::from_str::<Status>("\"Planned\"").unwrap(),
+            Status::Unmarked
+        );
+        let mut profile = State::default().profiles.remove(0);
+        profile.add_entry(Kind::Mission, "Task").unwrap();
+        let entry = &mut profile.entries[0];
+        entry.toggle_status(Status::Active);
+        assert_eq!(entry.status, Status::Active);
+        entry.toggle_status(Status::Complete);
+        assert_eq!(entry.status, Status::Complete);
+        entry.toggle_status(Status::Complete);
+        assert_eq!(entry.status, Status::Unmarked);
+        assert_eq!(serde_json::to_string(&entry.status).unwrap(), "\"Planned\"");
+    }
+    #[test]
+    fn toolbar_visibility_is_saved_and_old_settings_default_to_visible() {
+        let mut state = State::default();
+        state.settings.toolbar_hidden = true;
+        let json = serde_json::to_value(&state).unwrap();
+        assert!(
+            serde_json::from_value::<State>(json.clone())
+                .unwrap()
+                .settings
+                .toolbar_hidden
+        );
+        let mut old = json;
+        old["settings"]
+            .as_object_mut()
+            .unwrap()
+            .remove("toolbar_hidden");
+        assert!(
+            !serde_json::from_value::<State>(old)
+                .unwrap()
+                .settings
+                .toolbar_hidden
+        );
     }
 }

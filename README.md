@@ -5,13 +5,13 @@ A native Windows Escape from Tarkov checklist with saved PvE/PvP progress, appea
 ## Using the app
 Run target/release/tarkov-tracker.exe after building, or unzip a verified portable package and run the executable. All 11 map images are embedded in the executable, so no asset folder, development tools, or online connection is needed to view them.
 
-- Missions opens trader cards with locally bundled portraits and completion counts. Select a trader to see mission cards ordered by wiki loyalty tier and required quests completed. Choose Alphabetical to change the order; this preference is saved. Missions without known tiers follow the specified tiers.
-- All missions / list retains a searchable alphabetical list. Mission cards are paginated at 18 per page; the list shows 50 per page.
-- Maps in the navbar and the folded-map bubble at the bottom right open the map workspace. Open built-in map inside a mission includes its directions. Use the wheel over the map to zoom around the pointer and drag to pan. Wheel sensitivity is adjustable in the map window and Settings, and is saved. Fit map and the zoom slider remain available. Applicable locations are suggested from mission objective text. Missions without a fixed location let you choose a map. Exact objective pins are not inferred.
-- Clicking a mission card opens a focused objectives panel, with other missions in a compact side list. Short fade/slide transitions run only while switching or closing the focused view; expanded content is never placed inside the card grid.
+- Missions opens trader cards with local portraits. Select a trader to see a tiered mission list on the left and focused objectives on the right. Active missions are pinned at the top; finished missions move to Completed. Alphabetical sorting removes tier headings while keeping pin/completed sections.
+- All missions retains a searchable alphabetical list, with pinned and completed sections and at most 50 expanded-list entries per section page. Trader navigation is virtualized, so all mission names remain available in its left scroller.
+- Open maps and saved-route planning from the bottom-right tools bar or a mission Map action. There is no Maps navbar tab. Wheel zoom, panning, route editing, and session-only sizing remain available.
+- Select a mission row to focus its objectives; other mission names remain in the left column. Toggle Active to pin/unpin and Complete to move into/out of Completed. With neither selected the mission has no status label. Mission definitions are read-only and there is no mission New entry form.
 - Hideout construction shows fixed-size station cards with internal scrolling. Checkbox icons have dedicated space and labels wrap inside the viewport. Fully finished stations move to Completed with Max level and undo controls.
-- Settings saves Light/Dark mode and text sizes from 12 to 26 points, and contains the update controls. Settings are included in backups.
-- Complete cards are green; Active mission cards and unfinished construction stations are red. Planned missions remain neutral. Text status labels remain visible.
+- The bottom-right gear opens Settings, including appearance, update checks, saved status/location, backup paths, export, restore, and save-error recovery. Hide bar is centered between map and gear controls; Show tools restores it. Visibility is saved and included in backups.
+- Completed items are green and Active/pinned missions are red. Unmarked missions are neutral; no Planned option is displayed.
 
 The dated wiki snapshot contains 536 missions and 69 Hideout levels (27 modules). It excludes separate story chapters and dynamically assigned daily/weekly tasks. Optional, event, edition-specific, and alternative requirements remain visible; check their applicability in game. Completion is manual and does not enforce in-game unlock conditions.
 
@@ -19,7 +19,7 @@ The dated wiki snapshot contains 536 missions and 69 Hideout levels (27 modules)
 Map PNGs are resized proportionally to at most 2048 pixels on either axis. A map is decoded on a worker only when opened or changed; only one image/texture is kept, and closing the viewer releases it. A decoded RGBA map is at most 16 MiB, with additional transient decoder and GPU allocations during viewing. No map polling or preloading is used. Existing PNG-decoding code from eframe's dependency graph is reused. Numeric memory/CPU measurements during gameplay remain pending; these are implementation bounds, not measured total process usage.
 
 ## Local saves and moving PCs
-The actual per-user save path is shown in the application, normally under %LOCALAPPDATA%/TarkovTracker/data/profiles.json. Moving the executable does not move progress. Export a JSON backup to a new absolute filename, copy it to the new PC, then restore it there and confirm replacement of all profiles. Data is plain JSON. Local saves retain the previous file as profiles.json.bak; unreadable data blocks editing instead of silently resetting progress. A stale profiles.json.tmp must be inspected while the application is closed before retrying a save. Only one app instance can open a profile folder.
+The actual per-user save path is shown in the application, normally under %LOCALAPPDATA%/TarkovTracker/TarkovTracker/data/profiles.json. Moving the executable does not move progress. Export a JSON backup to a new absolute filename, copy it to the new PC, then restore it there and confirm replacement of all profiles. Data is plain JSON. Local saves retain the previous file as profiles.json.bak; unreadable data blocks editing instead of silently resetting progress. A stale profiles.json.tmp must be inspected while the application is closed before retrying a save. Only one app instance can open a profile folder.
 
 ## Development on Windows
 Install Rust stable MSVC and Visual Studio Build Tools with Desktop development with C++ and a Windows SDK. Dependencies and Cargo.lock are already declared. From the project root:
@@ -52,7 +52,7 @@ Existing completed checkboxes migrate to N/N, incomplete ones to 0/N. Partial co
 ## Navigation, search, and chart labels
 Trader cards open directly when clicked anywhere on the card; no separate View mission cards action is needed. Buttons and navbar controls have contrasting fills, visible borders, and distinct hover/selected states in light and dark mode.
 
-The navbar now has one shared search field. Typing while browsing moves keyboard focus into search and preserves the first character. Active notes, new-entry fields, backup paths, and other text editors retain their typing. Ctrl+F explicitly focuses search. Search text stays while navigating inside the same tab and clears when switching navbar tabs or opening Maps. Headsets, guide sections, and settings also use the shared query.
+Search is hidden by default. Use Ctrl+F, the top-right Search button, or start typing while browsing missions without editing another input. Other tabs do not automatically capture typing. Close search clears the filter; changing navbar tabs clears and hides it. Map editing keeps its own keyboard focus.
 
 Ammo opens a compact, searchable caliber-card menu. Select a caliber card to open its table/chart, use Caliber menu to return, or choose the separate All calibers button. Shorthand searches such as 545 also match 5.45. Every plotted round has a plain-text name. Nearby names are spaced apart and connected to their points with subtle lines; the all-caliber plot uses a larger scrollable canvas. Chart label layout is cached and rebuilt only when its inputs, size, or theme change.
 
@@ -69,10 +69,10 @@ The current app stays open if checking, downloading, verification, or helper sta
 For publishing, match Cargo.toml's app version and the release tag (vMAJOR.MINOR.PATCH). Build ZIPs with the package script so release.json includes the app version and executable digest. Attach one Windows ZIP named tarkov-field-log-windows*.zip to the stable release; when multiple Windows ZIPs exist, the canonical tarkov-field-log-windows.zip is required. Source-code archives are not installable update assets. Private repositories and prereleases are not supported.
 
 ~~~powershell
-powershell -NoProfile -File scripts/package.ps1 -ArchiveName tarkov-field-log-windows-v0.1.4.zip
+powershell -NoProfile -File scripts/package.ps1 -ArchiveName tarkov-field-log-windows-v0.1.5.zip
 ~~~
 
-Publish that ZIP as v0.1.4. Older binaries without an updater need a manual installation once; later properly packaged releases can be installed after confirmation. The app refuses downgrades. Manual full-app restart/upgrade verification on a separate Windows installation remains pending.
+Publish that ZIP as v0.1.5. Older binaries without an updater need a manual installation once; later properly packaged releases can be installed after confirmation. The app refuses downgrades. Manual full-app restart/upgrade verification on a separate Windows installation remains pending.
 
 ## Trader portraits
 Eleven wiki-sourced trader portraits are embedded locally as PNGs capped at 160 pixels per axis (about 315 KB encoded in total). Textures are cached on first use; there are no runtime portrait downloads. Decoded portrait pixels are bounded to about 1.1 MiB plus GPU copies for the entire set. See [portrait sources and refresh instructions](data/traders/ATTRIBUTION.md).
@@ -83,3 +83,8 @@ The folded-map bubble is available in every app tab. It is an in-app control, no
 Choose New route or Edit route. Click the image to add numbered waypoints, drag a waypoint to move it, or right-click one to remove it. Drag empty space to pan and use the wheel to zoom. Enter a name and choose Save route to keep the plan. Saved routes are separated by profile and map, included in backups, and can be loaded, edited, replaced, or deleted. Undo and Clear draft affect the current draft. Unsaved edits survive minimizing but are discarded when the app exits; Save route is required for persistence. Limits are 256 waypoints per route and 64 saved routes per profile.
 
 Personal notes and extra-requirement editors are removed from mission/construction details. Existing legacy values remain in saved projects. Location metadata is read-only; completion controls, objectives, counts, and wiki links remain available. Checkbox rows are measured as full-width controls with padded icons and wrapped text, and partial icons are omitted at scroller boundaries. Content and search fields use the available window width. Global type-to-search pauses while the map is open so it does not steal route-planner input.
+
+## UI and performance cleanup (v0.1.5)
+Navigation, mission focus, Settings, styling, and persistence now have separate responsibilities. Immutable mission text and tier/alphabetical order are cached; live status grouping does not rebuild these caches. Trader rows are virtualized, off-screen construction details are skipped, and ammo base ordering/caliber search results are reused. Appearance styles are reapplied only after preference changes.
+
+Rapid edits are coalesced into a save after 250 ms of inactivity. Closing the app or preparing an approved update forces pending progress to disk first. Failed writes stop retrying on every frame, open Settings for recovery, and keep the app open until progress is saved. Toolbar changes cannot overwrite profile data blocked for recovery. No new dependencies were added. These are verified implementation improvements; gameplay CPU/memory benchmarking and native visual review remain pending.

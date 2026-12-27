@@ -53,3 +53,10 @@ The in-app bottom-right folded-map bubble opens/restores a resizable near-full-w
 Route overlays use an outlined amber line with numbered waypoints. Pan and Edit route are separate tools. Saved routes have names and map/profile scope. Save route explicitly persists changes; unsaved drafts are session-only. Route controls wrap with window width and the canvas consumes the remaining space.
 
 Mission/construction details show status where applicable, location, source, and objectives. Remove personal-note and extra-requirement forms. Checkbox icon/text share a measured row with internal padding; do not paint half an icon at a scroll boundary. Focused detail frames fill their allotted width.
+
+## Minimal workspace chrome and grouped mission navigation
+Remove Maps and Settings from the top navbar. Put Search at the top right, hidden until explicitly opened or mission-area typing begins. Put map and gear controls in a compact bottom-right bar with Hide bar in its center; retain a small Show tools control and persist the hidden preference.
+
+Selecting a trader shows lightweight mission rows on the left and one objective focus panel on the right. Active/pinned missions precede default missions, completed items have their own expandable section, and tier headings are used only in tier sorting. Alphabetical sorting keeps status grouping while removing tier headings. There is no Planned action and no mission creation/editor form. Active and Complete are toggles; turning either off returns to the default state.
+
+Save/backup controls belong in Settings, with only genuine failures surfacing outside it. List virtualization, bounded row heights and truncated names prevent overlapping mission rows; the focus area keeps full titles and objectives readable.

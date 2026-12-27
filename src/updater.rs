@@ -154,6 +154,9 @@ fn run_prepare(check_only: bool) -> Result<Outcome, String> {
     }
 }
 impl Updater {
+    pub fn waiting_to_restart(&self) -> bool {
+        self.ready.is_some() || self.installing.is_some()
+    }
     fn take_startup_check(&mut self) -> bool {
         !std::mem::replace(&mut self.startup_checked, true)
     }

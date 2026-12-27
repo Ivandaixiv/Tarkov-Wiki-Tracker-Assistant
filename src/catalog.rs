@@ -31,12 +31,15 @@ pub fn install(state: &mut State) -> Result<usize, String> {
         serde_json::from_str(include_str!("../data/catalog.json")).map_err(|e| e.to_string())?;
     let mut added = 0;
     for profile in &mut state.profiles {
+        let mut by_key = std::collections::HashMap::new();
+        for (index, entry) in profile.entries.iter().enumerate() {
+            if let Some(key) = &entry.catalog_key {
+                by_key.entry(key.clone()).or_insert(index);
+            }
+        }
         for item in &catalog.entries {
-            if let Some(entry) = profile
-                .entries
-                .iter_mut()
-                .find(|entry| entry.catalog_key.as_ref() == Some(&item.key))
-            {
+            if let Some(&index) = by_key.get(&item.key) {
+                let entry = &mut profile.entries[index];
                 for objective in &mut entry.objectives {
                     if objective.prepare(entry.kind == Kind::Mission) {
                         added += 1;
@@ -73,6 +76,7 @@ pub fn install(state: &mut State) -> Result<usize, String> {
                 .iter()
                 .map(|text| Objective::new(text.clone(), item.kind == Kind::Mission))
                 .collect();
+            by_key.insert(item.key.clone(), profile.entries.len() - 1);
             added += 1;
         }
     }

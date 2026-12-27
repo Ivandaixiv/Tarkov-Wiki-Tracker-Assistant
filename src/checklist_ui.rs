@@ -84,16 +84,23 @@ fn wrapped_checkbox(
 fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
     if entry.kind == Kind::Mission {
         ui.horizontal_wrapped(|ui| {
-            ui.label("Status");
-            for status in [Status::Planned, Status::Active, Status::Complete] {
-                *dirty |= ui
-                    .selectable_value(
-                        &mut entry.status,
-                        status,
-                        egui::RichText::new(format!("{status:?}"))
-                            .color(crate::theme::status_text(status, ui.visuals().dark_mode)),
-                    )
-                    .changed();
+            for (flag, label) in [
+                (Status::Active, "Active · pin"),
+                (Status::Complete, "Complete"),
+            ] {
+                if ui
+                    .add(egui::Button::new(label).selected(entry.status == flag))
+                    .on_hover_text(if flag == Status::Active {
+                        "Pin/unpin this mission at the top"
+                    } else {
+                        "Move to/from completed missions"
+                    })
+                    .clicked()
+                {
+                    entry.toggle_status(flag);
+                    *dirty = true;
+                    ui.ctx().request_repaint();
+                }
             }
         });
     }
@@ -106,7 +113,7 @@ fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
     let pending = if entry.kind == Kind::Construction || entry.status == Status::Active {
         Status::Active
     } else {
-        Status::Planned
+        Status::Unmarked
     };
     for (index, objective) in entry.objectives.iter_mut().enumerate() {
         ui.push_id(("objective", index), |ui| {
@@ -229,6 +236,9 @@ fn construction_grid(
             egui::vec2(width, STATION_CARD_HEIGHT),
         );
         bounds.push(rect);
+        if !ui.is_rect_visible(rect) {
+            continue;
+        }
         let card_status = if indices
             .iter()
             .all(|i| profile.entries[*i].status == Status::Complete)
@@ -295,7 +305,7 @@ fn construction_grid(
                                             entry.status = if complete {
                                                 Status::Complete
                                             } else {
-                                                Status::Planned
+                                                Status::Unmarked
                                             };
                                             *dirty = true;
                                         }
@@ -317,20 +327,165 @@ fn construction_grid(
 }
 
 #[derive(Default)]
+struct MissionIndex {
+    len: usize,
+    texts: Vec<String>,
+    traders: std::collections::BTreeMap<String, Vec<usize>>,
+    all: Vec<usize>,
+}
+impl MissionIndex {
+    fn build(profile: &Profile) -> Self {
+        let mut result = Self {
+            len: profile.entries.len(),
+            texts: vec![String::new(); profile.entries.len()],
+            ..Default::default()
+        };
+        for (index, entry) in profile
+            .entries
+            .iter()
+            .enumerate()
+            .filter(|(_, e)| e.kind == Kind::Mission)
+        {
+            let trader = if entry.trader.is_empty() {
+                "Custom missions"
+            } else {
+                &entry.trader
+            };
+            let mut text = format!("{} {} {}", entry.title, trader, entry.location).to_lowercase();
+            for objective in &entry.objectives {
+                text.push(' ');
+                text.push_str(&objective.text.to_lowercase());
+            }
+            result.texts[index] = text;
+            result.all.push(index);
+            result.traders.entry(trader.into()).or_default().push(index);
+        }
+        result
+    }
+}
+#[derive(Default)]
 pub struct MissionView {
     pub sort: model::MissionSort,
     portraits: crate::traders::TraderPortraits,
-    focused: Option<u64>,
-    closing: bool,
-    profile_name: String,
     all: bool,
     trader: Option<String>,
+    focused: Option<u64>,
+    profile_name: String,
     page: usize,
+    active_page: usize,
+    completed_page: usize,
+    show_completed: bool,
     query: String,
+    index: Option<std::sync::Arc<MissionIndex>>,
+    matches: std::sync::Arc<Vec<bool>>,
+    ordered: std::sync::Arc<Vec<usize>>,
+    order_key: Option<(bool, Option<String>, model::MissionSort)>,
 }
-
+impl MissionView {
+    pub fn invalidate(&mut self) {
+        self.index = None;
+        self.order_key = None;
+        self.focused = None;
+        self.page = 0;
+        self.active_page = 0;
+        self.completed_page = 0;
+    }
+    fn prepare(&mut self, profile: &Profile, query: &str) {
+        if self.profile_name != profile.name
+            || self
+                .index
+                .as_ref()
+                .map_or(true, |index| index.len != profile.entries.len())
+        {
+            self.invalidate();
+            self.profile_name = profile.name.clone();
+            self.index = Some(std::sync::Arc::new(MissionIndex::build(profile)));
+            self.matches = Default::default();
+        }
+        let index = self.index.as_ref().unwrap();
+        if self
+            .trader
+            .as_ref()
+            .is_some_and(|name| !index.traders.contains_key(name))
+        {
+            self.trader = None;
+            self.focused = None;
+            self.order_key = None;
+        }
+        if self.query != query || self.matches.len() != index.len {
+            self.query = query.into();
+            self.matches = std::sync::Arc::new(
+                index
+                    .texts
+                    .iter()
+                    .enumerate()
+                    .map(|(i, text)| {
+                        profile.entries[i].kind == Kind::Mission
+                            && (query.is_empty() || text.contains(query))
+                    })
+                    .collect(),
+            );
+            self.order_key = None;
+            self.page = 0;
+            self.active_page = 0;
+            self.completed_page = 0;
+        }
+    }
+    fn order(&mut self, profile: &Profile) -> std::sync::Arc<Vec<usize>> {
+        let key = (self.all, self.trader.clone(), self.sort);
+        if self.order_key.as_ref() != Some(&key) {
+            let index = self.index.as_ref().unwrap();
+            let base = if self.all {
+                &index.all
+            } else {
+                index
+                    .traders
+                    .get(self.trader.as_deref().unwrap_or(""))
+                    .unwrap_or(&index.all)
+            };
+            let mut indices: Vec<usize> =
+                base.iter().copied().filter(|i| self.matches[*i]).collect();
+            model::sort_missions(
+                profile,
+                &mut indices,
+                if self.all {
+                    model::MissionSort::Alphabetical
+                } else {
+                    self.sort
+                },
+            );
+            self.ordered = std::sync::Arc::new(indices);
+            self.order_key = Some(key);
+        }
+        self.ordered.clone()
+    }
+}
+struct Sections {
+    active: Vec<usize>,
+    pending: Vec<usize>,
+    completed: Vec<usize>,
+}
+fn sections(profile: &Profile, indices: &[usize]) -> Sections {
+    let mut result = Sections {
+        active: Vec::new(),
+        pending: Vec::new(),
+        completed: Vec::new(),
+    };
+    for &index in indices {
+        match profile.entries[index].status {
+            Status::Active => result.active.push(index),
+            Status::Complete => result.completed.push(index),
+            Status::Unmarked => result.pending.push(index),
+        }
+    }
+    result
+}
 fn pager(ui: &mut egui::Ui, page: &mut usize, total: usize, size: usize) -> std::ops::Range<usize> {
-    let pages = total.div_ceil(size).max(1);
+    if total <= size {
+        *page = 0;
+        return 0..total;
+    }
+    let pages = total.div_ceil(size);
     *page = (*page).min(pages - 1);
     ui.horizontal(|ui| {
         if ui
@@ -339,12 +494,7 @@ fn pager(ui: &mut egui::Ui, page: &mut usize, total: usize, size: usize) -> std:
         {
             *page -= 1;
         }
-        ui.label(format!(
-            "Page {} / {} - {} missions",
-            *page + 1,
-            pages,
-            total
-        ));
+        ui.label(format!("{} / {}", *page + 1, pages));
         if ui
             .add_enabled(*page + 1 < pages, egui::Button::new("Next"))
             .clicked()
@@ -354,7 +504,6 @@ fn pager(ui: &mut egui::Ui, page: &mut usize, total: usize, size: usize) -> std:
     });
     (*page * size)..((*page + 1) * size).min(total)
 }
-
 fn missions(
     ui: &mut egui::Ui,
     profile: &mut Profile,
@@ -363,61 +512,95 @@ fn missions(
     view: &mut MissionView,
     maps: &mut crate::map_viewer::MapViewer,
 ) {
-    if view.profile_name != profile.name {
-        view.profile_name = profile.name.clone();
-        view.focused = None;
-        view.page = 0;
-    }
-    if view.query != query {
-        view.query = query.into();
-        view.page = 0;
-    }
+    view.prepare(profile, query);
     ui.horizontal_wrapped(|ui| {
-        if ui.selectable_label(!view.all, "Traders / cards").clicked() {
-            view.all = false;
-            view.focused = None;
-            view.trader = None;
-            view.page = 0;
-        }
         if ui
-            .selectable_label(view.all, "All missions / list")
+            .add(egui::Button::new("Traders").selected(!view.all && view.trader.is_none()))
             .clicked()
         {
-            view.focused = None;
-            view.all = true;
-            view.page = 0;
-        }
-        if view.trader.is_some() && !view.all && ui.button("Back to traders").clicked() {
+            view.all = false;
             view.trader = None;
-            view.page = 0;
+            view.focused = None;
+        }
+        if ui
+            .add(egui::Button::new("All missions").selected(view.all))
+            .clicked()
+        {
+            view.all = true;
+            view.focused = None;
+        }
+        if !view.all && view.trader.is_some() {
+            ui.separator();
+            ui.strong(view.trader.as_deref().unwrap_or(""));
+            ui.label("Sort");
+            ui.selectable_value(
+                &mut view.sort,
+                model::MissionSort::Unlock,
+                "Tier / unlock order",
+            );
+            ui.selectable_value(
+                &mut view.sort,
+                model::MissionSort::Alphabetical,
+                "Alphabetical",
+            );
         }
     });
-    let mut groups = std::collections::BTreeMap::<String, Vec<usize>>::new();
-    for (index, entry) in profile
-        .entries
-        .iter()
-        .enumerate()
-        .filter(|(_, e)| e.kind == Kind::Mission)
-    {
-        if !query.is_empty()
-            && !entry.title.to_lowercase().contains(query)
-            && !entry.trader.to_lowercase().contains(query)
-            && !entry
-                .objectives
-                .iter()
-                .any(|o| o.text.to_lowercase().contains(query))
-        {
-            continue;
-        }
-        groups
-            .entry(if entry.trader.is_empty() {
-                "Custom missions".into()
-            } else {
-                entry.trader.clone()
-            })
-            .or_default()
-            .push(index);
+    if !view.all && view.trader.is_none() {
+        trader_cards(ui, profile, view);
+        return;
     }
+    let ordered = view.order(profile);
+    let groups = sections(profile, &ordered);
+    if view.all {
+        egui::ScrollArea::vertical()
+            .id_salt("all_missions")
+            .auto_shrink([false, false])
+            .show(ui, |ui| {
+                if !groups.active.is_empty() {
+                    ui.strong(format!("Active · pinned ({})", groups.active.len()));
+                    let range = pager(ui, &mut view.active_page, groups.active.len(), 50);
+                    inline_missions(ui, profile, &groups.active[range], dirty, maps);
+                }
+                ui.strong(format!("Missions ({})", groups.pending.len()));
+                let range = pager(ui, &mut view.page, groups.pending.len(), 50);
+                inline_missions(ui, profile, &groups.pending[range], dirty, maps);
+                if ui
+                    .button(format!(
+                        "{} Completed ({})",
+                        if view.show_completed { "▾" } else { "▸" },
+                        groups.completed.len()
+                    ))
+                    .clicked()
+                {
+                    view.show_completed = !view.show_completed;
+                    ui.ctx().request_repaint();
+                }
+                if view.show_completed {
+                    let range = pager(ui, &mut view.completed_page, groups.completed.len(), 50);
+                    inline_missions(ui, profile, &groups.completed[range], dirty, maps);
+                }
+            });
+        return;
+    }
+    if !ordered
+        .iter()
+        .any(|i| Some(profile.entries[*i].id) == view.focused)
+    {
+        view.focused = groups
+            .active
+            .first()
+            .or(groups.pending.first())
+            .or(groups.completed.first())
+            .map(|i| profile.entries[*i].id);
+        if groups.active.is_empty() && groups.pending.is_empty() {
+            view.show_completed = true;
+        }
+    }
+    split_missions(ui, profile, &groups, dirty, view, maps);
+}
+fn trader_cards(ui: &mut egui::Ui, profile: &Profile, view: &mut MissionView) {
+    let index = view.index.as_ref().unwrap().clone();
+    let matches = view.matches.clone();
     let columns = if ui.available_width() >= 900.0 {
         3
     } else if ui.available_width() >= 580.0 {
@@ -426,329 +609,302 @@ fn missions(
         1
     };
     let width = (ui.available_width() - 16.0 * (columns - 1) as f32) / columns as f32;
-    if !view.all && view.trader.is_none() {
-        egui::Grid::new("trader_cards")
-            .num_columns(columns)
-            .spacing([16.0, 16.0])
-            .show(ui, |ui| {
-                for (count, (trader, indices)) in groups.iter().enumerate() {
-                    ui.allocate_ui_with_layout(
-                        egui::vec2(width, 0.0),
-                        egui::Layout::top_down(egui::Align::Min),
-                        |ui| {
-                            ui.set_width(width);
-                            let complete = indices
-                                .iter()
-                                .filter(|i| profile.entries[**i].status == Status::Complete)
-                                .count();
-                            let label =
-                                format!("{}\n{} / {} complete", trader, complete, indices.len());
-                            let status = if profile
-                                .entries
-                                .iter()
-                                .filter(|entry| {
-                                    entry.kind == Kind::Mission
-                                        && (entry.trader == *trader
-                                            || (entry.trader.is_empty()
-                                                && trader == "Custom missions"))
-                                })
-                                .all(|entry| entry.status == Status::Complete)
-                            {
-                                Status::Complete
-                            } else {
-                                Status::Active
-                            };
-                            let button = if let Some(image) = view.portraits.image(ui.ctx(), trader)
-                            {
-                                egui::Button::image_and_text(image, label)
-                            } else {
-                                egui::Button::new(label)
-                            };
-                            if ui
-                                .add_sized(
-                                    egui::vec2(width, 110.0),
-                                    button
-                                        .fill(crate::theme::status_fill(
-                                            status,
-                                            ui.visuals().dark_mode,
-                                        ))
-                                        .stroke(crate::theme::status_stroke(
-                                            status,
-                                            ui.visuals().dark_mode,
-                                        ))
-                                        .wrap(),
-                                )
-                                .on_hover_text(format!(
-                                    "Open this trader's missions. Portrait: {}",
-                                    crate::traders::TraderPortraits::source(trader)
-                                        .unwrap_or("custom trader")
-                                ))
-                                .clicked()
-                            {
-                                view.trader = Some(trader.clone());
-                                view.focused = None;
-                                view.page = 0;
-                            }
-                        },
-                    );
-                    if (count + 1) % columns == 0 {
-                        ui.end_row();
-                    }
-                }
-            });
-        return;
-    }
-    let mut indices: Vec<usize> = if view.all {
-        groups.values().flatten().copied().collect()
-    } else {
-        groups
-            .get(view.trader.as_deref().unwrap_or(""))
-            .cloned()
-            .unwrap_or_default()
-    };
-    if !view.all {
-        ui.horizontal_wrapped(|ui| {
-            ui.label("Sort missions");
-            if ui
-                .selectable_value(
-                    &mut view.sort,
-                    model::MissionSort::Unlock,
-                    "Tier / unlock requirement",
-                )
-                .changed()
-            {
-                view.page = 0;
-            }
-            if ui
-                .selectable_value(
-                    &mut view.sort,
-                    model::MissionSort::Alphabetical,
-                    "Alphabetical",
-                )
-                .changed()
-            {
-                view.page = 0;
-            }
-        });
-        ui.small("Tier = trader loyalty level. Unlock count = completed quests at that tier. Unspecified tiers follow known tiers; no requirement is inferred.");
-    }
-    model::sort_missions(
-        profile,
-        &mut indices,
-        if view.all {
-            model::MissionSort::Alphabetical
-        } else {
-            view.sort
-        },
-    );
-    if !view.all {
-        ui.heading(view.trader.as_deref().unwrap_or("Missions"));
-    }
-    let range = pager(
-        ui,
-        &mut view.page,
-        indices.len(),
-        if view.all { 50 } else { 18 },
-    );
-    if view.all {
-        for &index in &indices[range] {
-            let entry = &mut profile.entries[index];
-            egui::CollapsingHeader::new(
-                egui::RichText::new(format!(
-                    "{} / {} - {:?}",
-                    entry.trader, entry.title, entry.status
-                ))
-                .color(crate::theme::status_text(
-                    entry.status,
-                    ui.visuals().dark_mode,
-                )),
-            )
-            .id_salt(entry.id)
-            .show(ui, |ui| {
-                mission_details(ui, entry, dirty, maps);
-            });
-        }
-    } else {
-        if let Some(id) = view.focused {
-            if indices.iter().any(|i| profile.entries[*i].id == id) {
-                focus_panel(ui, profile, &indices[range], dirty, view, maps);
-                return;
-            }
-            view.focused = None;
-        }
-        ui.ctx()
-            .animate_bool_with_time(egui::Id::new("mission_focus_fade"), false, 0.0);
-        egui::Grid::new("mission_cards")
-            .num_columns(columns)
-            .spacing([16.0, 16.0])
-            .show(ui, |ui| {
-                for (count, &index) in indices[range].iter().enumerate() {
-                    let entry = &profile.entries[index];
-                    let label = format!(
-                        "{}\n{}\n{:?} - {} / {} objectives\nOpen mission",
-                        entry.title,
-                        tier_label(entry),
-                        entry.status,
-                        entry.objectives.iter().filter(|o| o.complete).count(),
-                        entry.objectives.len()
-                    );
-                    let response = ui
-                        .push_id(entry.id, |ui| {
-                            ui.add_sized(
-                                egui::vec2(width, 160.0),
-                                egui::Button::new(label)
-                                    .fill(crate::theme::status_fill(
-                                        entry.status,
-                                        ui.visuals().dark_mode,
-                                    ))
+    egui::ScrollArea::vertical()
+        .auto_shrink([false, false])
+        .id_salt("trader_menu_scroll")
+        .show(ui, |ui| {
+            egui::Grid::new("trader_cards")
+                .num_columns(columns)
+                .spacing([16.0, 16.0])
+                .show(ui, |ui| {
+                    let mut count = 0;
+                    for (trader, indices) in &index.traders {
+                        let total = indices.iter().filter(|i| matches[**i]).count();
+                        if total == 0 {
+                            continue;
+                        }
+                        let completed = indices
+                            .iter()
+                            .filter(|i| {
+                                matches[**i] && profile.entries[**i].status == Status::Complete
+                            })
+                            .count();
+                        let status = if indices
+                            .iter()
+                            .all(|i| profile.entries[*i].status == Status::Complete)
+                        {
+                            Status::Complete
+                        } else if indices
+                            .iter()
+                            .any(|i| profile.entries[*i].status == Status::Active)
+                        {
+                            Status::Active
+                        } else {
+                            Status::Unmarked
+                        };
+                        let label = format!("{}\n{} / {} complete", trader, completed, total);
+                        let button = if let Some(image) = view.portraits.image(ui.ctx(), trader) {
+                            egui::Button::image_and_text(image, label)
+                        } else {
+                            egui::Button::new(label)
+                        };
+                        if ui
+                            .add_sized(
+                                [width, 110.0],
+                                button
+                                    .fill(crate::theme::status_fill(status, ui.visuals().dark_mode))
                                     .stroke(crate::theme::status_stroke(
-                                        entry.status,
+                                        status,
                                         ui.visuals().dark_mode,
                                     ))
                                     .wrap(),
                             )
-                        })
-                        .inner;
-                    if response.clicked() {
-                        view.focused = Some(entry.id);
-                        view.closing = false;
+                            .on_hover_text(format!(
+                                "Open missions · {}",
+                                crate::traders::TraderPortraits::source(trader)
+                                    .unwrap_or("Custom trader")
+                            ))
+                            .clicked()
+                        {
+                            view.trader = Some(trader.clone());
+                            ui.ctx().request_repaint();
+                            view.focused = None;
+                        }
+                        count += 1;
+                        if count % columns == 0 {
+                            ui.end_row();
+                        }
                     }
-                    if (count + 1) % columns == 0 {
-                        ui.end_row();
-                    }
-                }
-            });
+                });
+        });
+}
+#[derive(Debug)]
+enum MissionRow {
+    Header(String),
+    Mission(usize),
+    Completed(usize),
+}
+fn append_tiers(rows: &mut Vec<MissionRow>, profile: &Profile, indices: &[usize], tiers: bool) {
+    let mut previous = None;
+    for &index in indices {
+        let tier = profile.entries[index].tier;
+        if tiers && previous != Some(tier) {
+            rows.push(MissionRow::Header(
+                tier.map(|t| format!("Tier {t}"))
+                    .unwrap_or_else(|| "Tier unspecified".into()),
+            ));
+            previous = Some(tier);
+        }
+        rows.push(MissionRow::Mission(index));
     }
 }
-
-fn tier_label(entry: &Entry) -> String {
-    match entry.tier {
-        Some(tier) => format!(
-            "Tier {} / {}",
-            tier,
-            entry
-                .unlock_order
-                .map(|n| format!("{n} LL quests completed"))
-                .unwrap_or_else(|| "no LL quest count listed".into())
-        ),
-        None => "Tier unspecified".into(),
+fn navigation_rows(
+    profile: &Profile,
+    groups: &Sections,
+    sort: model::MissionSort,
+    show_completed: bool,
+) -> Vec<MissionRow> {
+    let mut rows = Vec::new();
+    let tiers = sort == model::MissionSort::Unlock;
+    if !groups.active.is_empty() {
+        rows.push(MissionRow::Header(format!(
+            "Active · pinned ({})",
+            groups.active.len()
+        )));
+        append_tiers(&mut rows, profile, &groups.active, tiers);
     }
+    if !groups.pending.is_empty() {
+        if !tiers {
+            rows.push(MissionRow::Header("Missions".into()));
+        }
+        append_tiers(&mut rows, profile, &groups.pending, tiers);
+    }
+    rows.push(MissionRow::Completed(groups.completed.len()));
+    if show_completed {
+        append_tiers(&mut rows, profile, &groups.completed, tiers);
+    }
+    rows
 }
-
-fn focus_panel(
+fn split_missions(
     ui: &mut egui::Ui,
     profile: &mut Profile,
-    indices: &[usize],
+    groups: &Sections,
     dirty: &mut bool,
     view: &mut MissionView,
     maps: &mut crate::map_viewer::MapViewer,
 ) {
-    let progress =
-        ui.ctx()
-            .animate_bool_with_time(egui::Id::new("mission_focus_fade"), !view.closing, 0.16);
-    if view.closing && progress <= 0.001 {
-        view.focused = None;
-        view.closing = false;
-        ui.ctx().request_repaint();
-        return;
-    }
-    if ui.button("Back to mission cards").clicked() {
-        view.closing = true;
-    }
-    let id = view.focused.unwrap_or(0);
-    let Some(index) = profile.entries.iter().position(|entry| entry.id == id) else {
-        view.focused = None;
-        return;
-    };
+    let rows = navigation_rows(profile, groups, view.sort, view.show_completed);
     let width = ui.available_width();
-    let sidebar = (width * 0.3).clamp(180.0, 280.0);
-    let height = (ui.ctx().screen_rect().height() * 0.6).max(260.0);
+    let sidebar = (width * 0.36).clamp(220.0, 420.0);
+    let height = ui
+        .available_height()
+        .min(ui.ctx().screen_rect().height())
+        .max(180.0);
     ui.horizontal_top(|ui| {
         ui.allocate_ui_with_layout(
             egui::vec2(sidebar, height),
             egui::Layout::top_down(egui::Align::Min),
             |ui| {
                 ui.set_width(sidebar);
-                ui.strong("Other missions");
+                ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
+                let row_height = (ui.text_style_height(&egui::TextStyle::Body)
+                    + ui.spacing().button_padding.y * 2.0)
+                    .max(ui.spacing().interact_size.y);
                 egui::ScrollArea::vertical()
-                    .id_salt("focus_mission_list")
+                    .id_salt(("trader_mission_list", &view.trader))
+                    .auto_shrink([false, false])
                     .max_height(height)
-                    .show(ui, |ui| {
-                        for &other in indices {
-                            let entry = &profile.entries[other];
-                            if ui
-                                .add_sized(
-                                    egui::vec2(sidebar - 12.0, 50.0),
-                                    egui::Button::new(format!(
-                                        "{}\n{:?}",
-                                        entry.title, entry.status
-                                    ))
-                                    .fill(crate::theme::status_fill(
-                                        entry.status,
-                                        ui.visuals().dark_mode,
-                                    ))
-                                    .stroke(crate::theme::status_stroke(
-                                        entry.status,
-                                        ui.visuals().dark_mode,
-                                    ))
-                                    .selected(entry.id == id)
-                                    .wrap(),
-                                )
-                                .clicked()
-                                && view.focused != Some(entry.id)
-                            {
-                                view.focused = Some(entry.id);
-                                view.closing = false;
-                                ui.ctx().animate_bool_with_time(
-                                    egui::Id::new("mission_focus_fade"),
-                                    false,
-                                    0.0,
-                                );
-                                ui.ctx().request_repaint();
+                    .show_rows(ui, row_height, rows.len(), |ui, range| {
+                        for row in &rows[range] {
+                            match row {
+                                MissionRow::Header(title) => {
+                                    ui.add_sized(
+                                        [ui.available_width(), row_height],
+                                        egui::Label::new(egui::RichText::new(title).strong())
+                                            .truncate(),
+                                    );
+                                }
+                                MissionRow::Completed(count) => {
+                                    if ui
+                                        .add_sized(
+                                            [ui.available_width(), row_height],
+                                            egui::Button::new(format!(
+                                                "{} Completed ({count})",
+                                                if view.show_completed { "▾" } else { "▸" }
+                                            )),
+                                        )
+                                        .clicked()
+                                    {
+                                        view.show_completed = !view.show_completed;
+                                    }
+                                }
+                                MissionRow::Mission(index) => {
+                                    let entry = &profile.entries[*index];
+                                    let text = match entry.status {
+                                        Status::Active => format!("● {}", entry.title),
+                                        Status::Complete => format!("✓ {}", entry.title),
+                                        Status::Unmarked => entry.title.clone(),
+                                    };
+                                    let response = ui
+                                        .push_id(entry.id, |ui| {
+                                            ui.add_sized(
+                                                [ui.available_width(), row_height],
+                                                egui::SelectableLabel::new(
+                                                    view.focused == Some(entry.id),
+                                                    egui::RichText::new(text).color(
+                                                        crate::theme::status_text(
+                                                            entry.status,
+                                                            ui.visuals().dark_mode,
+                                                        ),
+                                                    ),
+                                                ),
+                                            )
+                                        })
+                                        .inner;
+                                    if response
+                                        .on_hover_text(format!(
+                                            "{}\n{}",
+                                            entry.title,
+                                            tier_label(entry)
+                                        ))
+                                        .clicked()
+                                    {
+                                        view.focused = Some(entry.id);
+                                    }
+                                }
                             }
                         }
                     });
             },
         );
         ui.allocate_ui_with_layout(
-            egui::vec2((width - sidebar - 16.0).max(150.0), height),
+            egui::vec2(
+                (width - sidebar - ui.spacing().item_spacing.x).max(120.0),
+                height,
+            ),
             egui::Layout::top_down(egui::Align::Min),
             |ui| {
-                ui.set_opacity(progress);
-                ui.add_space(10.0 * (1.0 - progress));
-                egui::Frame::group(ui.style())
-                    .fill(crate::theme::status_fill(
-                        profile.entries[index].status,
-                        ui.visuals().dark_mode,
-                    ))
-                    .stroke(crate::theme::status_stroke(
-                        profile.entries[index].status,
-                        ui.visuals().dark_mode,
-                    ))
-                    .show(ui, |ui| {
-                        ui.set_width((width - sidebar - 40.0).max(120.0));
-                        let entry = &mut profile.entries[index];
-                        ui.heading(&entry.title);
-                        ui.label(tier_label(entry));
-                        egui::ScrollArea::vertical()
-                            .id_salt(("focused_mission", entry.id))
-                            .max_height(height)
-                            .show(ui, |ui| {
-                                mission_details(ui, entry, dirty, maps);
-                            });
-                    });
+                ui.set_width(ui.available_width());
+                if let Some(index) = profile
+                    .entries
+                    .iter()
+                    .position(|e| Some(e.id) == view.focused)
+                {
+                    let before = profile.entries[index].status;
+                    let entry = &mut profile.entries[index];
+                    egui::Frame::group(ui.style())
+                        .fill(crate::theme::status_fill(
+                            entry.status,
+                            ui.visuals().dark_mode,
+                        ))
+                        .stroke(crate::theme::status_stroke(
+                            entry.status,
+                            ui.visuals().dark_mode,
+                        ))
+                        .show(ui, |ui| {
+                            ui.set_width((ui.available_width() - 12.0).max(80.0));
+                            ui.heading(&entry.title);
+                            ui.small(tier_label(entry));
+                            egui::ScrollArea::vertical()
+                                .id_salt(("mission_objectives", entry.id))
+                                .auto_shrink([false, false])
+                                .max_height((height - 90.0).max(100.0))
+                                .show(ui, |ui| mission_details(ui, entry, dirty, maps));
+                        });
+                    if before != entry.status && entry.status == Status::Complete {
+                        view.show_completed = true;
+                    }
+                } else {
+                    ui.label("No missions match your search.");
+                }
             },
         );
     });
 }
-
+fn inline_missions(
+    ui: &mut egui::Ui,
+    profile: &mut Profile,
+    indices: &[usize],
+    dirty: &mut bool,
+    maps: &mut crate::map_viewer::MapViewer,
+) {
+    for &index in indices {
+        let entry = &mut profile.entries[index];
+        let label = if entry.trader.is_empty() {
+            entry.title.clone()
+        } else {
+            format!("{} / {}", entry.trader, entry.title)
+        };
+        egui::CollapsingHeader::new(egui::RichText::new(label).color(crate::theme::status_text(
+            entry.status,
+            ui.visuals().dark_mode,
+        )))
+        .id_salt(entry.id)
+        .show(ui, |ui| mission_details(ui, entry, dirty, maps));
+    }
+}
+fn tier_label(entry: &Entry) -> String {
+    entry
+        .tier
+        .map(|tier| {
+            entry
+                .unlock_order
+                .map(|n| format!("Tier {tier} · requires {n} completed quests at this tier"))
+                .unwrap_or_else(|| format!("Tier {tier}"))
+        })
+        .unwrap_or_else(|| "Tier unspecified".into())
+}
 fn mission_details(
     ui: &mut egui::Ui,
     entry: &mut Entry,
     dirty: &mut bool,
     maps: &mut crate::map_viewer::MapViewer,
 ) {
-    if ui.button("Open built-in map").clicked() {
+    if ui
+        .button("Map")
+        .on_hover_text("Open this mission's map")
+        .clicked()
+    {
         maps.open(entry);
     }
     details(ui, entry, dirty);
@@ -759,7 +915,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn trader_cards_mission_cards_and_all_list_render_at_supported_sizes() {
+    fn trader_cards_mission_lists_and_all_list_render_at_supported_sizes() {
         let mut state = crate::model::State::default();
         crate::catalog::install(&mut state).unwrap();
         let ctx = egui::Context::default();
@@ -941,7 +1097,7 @@ mod tests {
             .find(|(name, _)| name == "Workbench")
             .unwrap()
             .1[0];
-        profile.entries[index].status = Status::Planned;
+        profile.entries[index].status = Status::Unmarked;
         assert!(construction_sections(profile, "")
             .0
             .iter()
@@ -1008,5 +1164,157 @@ mod tests {
             },
         );
         assert!(!output.shapes.iter().any(|shape|matches!(&shape.shape,egui::epaint::Shape::Rect(rect) if (rect.rect.width()-16.0).abs()<0.1&&(rect.rect.height()-16.0).abs()<0.1)),"Partial checkbox icons must be omitted rather than cut in half");
+    }
+    #[test]
+    fn tier_navigation_pins_active_and_separates_completed_without_rebuilding_text_or_order() {
+        let mut profile = crate::model::State::default().profiles.remove(0);
+        for title in ["Zeta", "Alpha", "Beta"] {
+            profile.add_entry(Kind::Mission, title).unwrap();
+        }
+        profile.entries[0].tier = Some(2);
+        profile.entries[1].tier = Some(1);
+        profile.entries[2].tier = Some(1);
+        let mut view = MissionView {
+            trader: Some("Custom missions".into()),
+            ..Default::default()
+        };
+        view.prepare(&profile, "");
+        let index = view.index.as_ref().unwrap().clone();
+        let ordered = view.order(&profile);
+        assert_eq!(&*ordered, &[1, 2, 0]);
+        profile.entries[0].toggle_status(Status::Active);
+        profile.entries[2].toggle_status(Status::Complete);
+        view.prepare(&profile, "");
+        let reused = view.order(&profile);
+        assert!(std::sync::Arc::ptr_eq(&index, view.index.as_ref().unwrap()));
+        assert!(std::sync::Arc::ptr_eq(&ordered, &reused));
+        let groups = sections(&profile, &reused);
+        assert_eq!(groups.active, vec![0]);
+        assert_eq!(groups.completed, vec![2]);
+        let rows = navigation_rows(&profile, &groups, model::MissionSort::Unlock, false);
+        assert!(matches!(&rows[0],MissionRow::Header(text) if text.contains("pinned")));
+        assert!(rows
+            .iter()
+            .any(|row| matches!(row,MissionRow::Header(text) if text=="Tier 1")));
+        assert!(!rows.iter().any(|row| matches!(row, MissionRow::Mission(2))));
+        let alphabetical =
+            navigation_rows(&profile, &groups, model::MissionSort::Alphabetical, true);
+        assert!(!alphabetical
+            .iter()
+            .any(|row| matches!(row,MissionRow::Header(text) if text.starts_with("Tier "))));
+        assert!(alphabetical
+            .iter()
+            .any(|row| matches!(row, MissionRow::Mission(2))));
+        view.invalidate();
+        view.prepare(&profile, "");
+        assert!(!std::sync::Arc::ptr_eq(
+            &index,
+            view.index.as_ref().unwrap()
+        ));
+    }
+    #[test]
+    fn fully_completed_trader_opens_completed_section_and_keeps_focus() {
+        let mut profile = crate::model::State::default().profiles.remove(0);
+        for name in ["First", "Second"] {
+            profile.add_entry(Kind::Mission, name).unwrap();
+        }
+        for entry in &mut profile.entries {
+            entry.status = Status::Complete;
+        }
+        let mut view = MissionView {
+            trader: Some("Custom missions".into()),
+            ..Default::default()
+        };
+        let mut maps = crate::map_viewer::MapViewer::default();
+        let mut dirty = false;
+        let ctx = egui::Context::default();
+        let _ = ctx.run(egui::RawInput::default(), |ctx| {
+            egui::CentralPanel::default().show(ctx, |ui| {
+                missions(ui, &mut profile, "", &mut dirty, &mut view, &mut maps)
+            });
+        });
+        assert!(view.show_completed);
+        assert!(view.focused.is_some());
+        assert!(!dirty);
+    }
+    #[test]
+    fn selecting_a_mission_keeps_neighbors_in_list_and_updates_focused_objectives() {
+        let mut profile = crate::model::State::default().profiles.remove(0);
+        for (title, objective) in [
+            ("Initial mission", "Initial objective"),
+            ("Other mission", "Other objective"),
+        ] {
+            profile.add_entry(Kind::Mission, title).unwrap();
+            let entry = profile.entries.last_mut().unwrap();
+            entry.tier = Some(1);
+            entry
+                .objectives
+                .push(crate::model::Objective::new(objective.into(), true));
+        }
+        let mut view = MissionView {
+            trader: Some("Custom missions".into()),
+            ..Default::default()
+        };
+        let mut maps = crate::map_viewer::MapViewer::default();
+        let mut dirty = false;
+        let ctx = egui::Context::default();
+        let mut draw = |events: Vec<egui::Event>, view: &mut MissionView| {
+            ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1080.0, 760.0),
+                    )),
+                    events,
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| {
+                        missions(ui, &mut profile, "", &mut dirty, view, &mut maps)
+                    });
+                },
+            )
+        };
+        draw(vec![], &mut view);
+        let output = draw(vec![], &mut view);
+        let point = output
+            .shapes
+            .iter()
+            .find_map(|shape| match &shape.shape {
+                egui::epaint::Shape::Text(text) if text.galley.text() == "Other mission" => {
+                    Some(text.pos + egui::vec2(4.0, 4.0))
+                }
+                _ => None,
+            })
+            .unwrap();
+        draw(
+            vec![
+                egui::Event::PointerMoved(point),
+                egui::Event::PointerButton {
+                    pos: point,
+                    button: egui::PointerButton::Primary,
+                    pressed: true,
+                    modifiers: Default::default(),
+                },
+            ],
+            &mut view,
+        );
+        let output = draw(
+            vec![egui::Event::PointerButton {
+                pos: point,
+                button: egui::PointerButton::Primary,
+                pressed: false,
+                modifiers: Default::default(),
+            }],
+            &mut view,
+        );
+        assert_eq!(view.focused, Some(2));
+        let visible = |value: &str| {
+            output.shapes.iter().any(|shape|matches!(&shape.shape,egui::epaint::Shape::Text(text) if text.galley.text()==value))
+        };
+        assert!(visible("Initial mission"));
+        assert!(visible("Other mission"));
+        assert!(visible("Other objective"));
+        assert!(!dirty);
     }
 }

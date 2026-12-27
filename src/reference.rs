@@ -41,8 +41,20 @@ static SNAPSHOT: OnceLock<Result<Snapshot, String>> = OnceLock::new();
 fn snapshot() -> Result<&'static Snapshot, &'static str> {
     SNAPSHOT
         .get_or_init(|| {
-            serde_json::from_str(include_str!("../data/reference/stats.json"))
-                .map_err(|error| error.to_string())
+            let mut data: Snapshot =
+                serde_json::from_str(include_str!("../data/reference/stats.json"))
+                    .map_err(|error| error.to_string())?;
+            data.ammo.sort_by(|a, b| {
+                a.caliber
+                    .cmp(&b.caliber)
+                    .then_with(|| {
+                        b.penetration
+                            .unwrap_or(-1.0)
+                            .total_cmp(&a.penetration.unwrap_or(-1.0))
+                    })
+                    .then_with(|| a.name.cmp(&b.name))
+            });
+            Ok(data)
         })
         .as_ref()
         .map_err(String::as_str)
@@ -58,6 +70,9 @@ enum Mode {
 pub struct ReferenceView {
     mode: Mode,
     last_query: String,
+    indexed: bool,
+    matching: Vec<usize>,
+    caliber_counts: std::collections::BTreeMap<String, usize>,
     browsing: bool,
     chart: chart::AmmoChart,
     caliber: String,
@@ -66,10 +81,6 @@ pub struct ReferenceView {
 
 impl ReferenceView {
     pub fn show(&mut self, ui: &mut egui::Ui, search: &str) {
-        if self.last_query != search {
-            self.page = 0;
-            self.last_query = search.into();
-        }
         let data = match snapshot() {
             Ok(data) => data,
             Err(error) => {
@@ -77,6 +88,20 @@ impl ReferenceView {
                 return;
             }
         };
+        if !self.indexed || self.last_query != search {
+            self.indexed = true;
+            self.last_query = search.into();
+            self.page = 0;
+            self.matching.clear();
+            self.caliber_counts.clear();
+            let query = search.to_lowercase();
+            for (index, ammo) in data.ammo.iter().enumerate() {
+                if ammo_matches(ammo, &query) {
+                    self.matching.push(index);
+                    *self.caliber_counts.entry(ammo.caliber.clone()).or_default() += 1;
+                }
+            }
+        }
         ui.heading("Ammo & headsets");
         ui.small(format!(
             "Offline snapshot {} · EFT Ammo site {} · {} ammunition types",
@@ -125,28 +150,16 @@ impl ReferenceView {
             }
         });
         if !self.browsing {
-            self.caliber_menu(ui, data, search);
+            self.caliber_menu(ui);
             return;
         }
         ui.small("Empty cells mean the source did not publish a value. Recoil and accuracy retain the source values. Armor scores are the source's 0–6 comparison ratings, not penetration probabilities or guaranteed shots to kill. Damage for multi-pellet rounds shows the pellet formula.");
-        let query = search.to_lowercase();
-        let mut rows: Vec<&Ammo> = data
-            .ammo
+        let rows: Vec<&Ammo> = self
+            .matching
             .iter()
-            .filter(|a| {
-                (self.caliber.is_empty() || a.caliber == self.caliber) && ammo_matches(a, &query)
-            })
+            .map(|i| &data.ammo[*i])
+            .filter(|ammo| self.caliber.is_empty() || ammo.caliber == self.caliber)
             .collect();
-        rows.sort_by(|a, b| {
-            a.caliber
-                .cmp(&b.caliber)
-                .then_with(|| {
-                    b.penetration
-                        .unwrap_or(-1.0)
-                        .total_cmp(&a.penetration.unwrap_or(-1.0))
-                })
-                .then_with(|| a.name.cmp(&b.name))
-        });
         if self.mode == Mode::AmmoGraph {
             self.chart.show(ui, &rows);
             return;
@@ -227,17 +240,10 @@ impl ReferenceView {
     }
 }
 impl ReferenceView {
-    fn caliber_menu(&mut self, ui: &mut egui::Ui, data: &Snapshot, search: &str) {
-        let query = search.to_lowercase();
-        let mut groups = std::collections::BTreeMap::<&str, usize>::new();
-        for ammo in &data.ammo {
-            if ammo_matches(ammo, &query) {
-                *groups.entry(&ammo.caliber).or_default() += 1;
-            }
-        }
+    fn caliber_menu(&mut self, ui: &mut egui::Ui) {
         ui.label(format!(
             "Choose a caliber · {} matching groups",
-            groups.len()
+            self.caliber_counts.len()
         ));
         let columns = (((ui.available_width() + 8.0) / 168.0).floor() as usize).clamp(1, 6);
         let width = (ui.available_width() - 8.0 * (columns - 1) as f32) / columns as f32;
@@ -248,7 +254,7 @@ impl ReferenceView {
                     .num_columns(columns)
                     .spacing([8.0, 8.0])
                     .show(ui, |ui| {
-                        for (index, (caliber, count)) in groups.iter().enumerate() {
+                        for (index, (caliber, count)) in self.caliber_counts.iter().enumerate() {
                             if ui
                                 .add_sized(
                                     [width, 66.0],
@@ -256,7 +262,7 @@ impl ReferenceView {
                                 )
                                 .clicked()
                             {
-                                self.caliber = (*caliber).into();
+                                self.caliber = caliber.clone();
                                 self.browsing = true;
                                 self.page = 0;
                             }
@@ -317,6 +323,7 @@ fn score(ui: &mut egui::Ui, rating: Option<u8>) {
 }
 
 fn headsets(ui: &mut egui::Ui, data: &Snapshot, search: &str) {
+    let query = search.to_lowercase();
     ui.hyperlink_to(
         "Source: EFT Ammo headset graphic / SheefGG reference",
         &data.headset_source,
@@ -342,7 +349,7 @@ fn headsets(ui: &mut egui::Ui, data: &Snapshot, search: &str) {
                     for headset in data
                         .headsets
                         .iter()
-                        .filter(|h| h.name.to_lowercase().contains(&search.to_lowercase()))
+                        .filter(|h| h.name.to_lowercase().contains(&query))
                     {
                         ui.add_sized([220.0, 25.0], egui::Label::new(&headset.name).wrap());
                         ui.label(format!("≈ {:.0}", headset.range_m));

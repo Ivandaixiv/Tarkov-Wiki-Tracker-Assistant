@@ -1,29 +1,27 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-
 mod catalog;
 mod checklist_ui;
 mod map_viewer;
 mod model;
+mod quick_bar;
 mod reference;
+mod save_queue;
 mod search;
 mod storage;
 mod theme;
 mod traders;
 mod updater;
-
 use eframe::egui;
-use model::{Kind, State, Status};
-use std::{fs::OpenOptions, path::PathBuf};
-
+use model::{Kind, State};
+use std::{fs::OpenOptions, path::PathBuf, time::Instant};
 #[derive(Clone, Copy, PartialEq)]
 enum Page {
     Missions,
     Hideout,
+    Reference,
     Guide,
     Settings,
-    Reference,
 }
-
 struct Tracker {
     mission_view: checklist_ui::MissionView,
     maps: map_viewer::MapViewer,
@@ -33,15 +31,16 @@ struct Tracker {
     path: PathBuf,
     _lock: std::fs::File,
     page: Page,
-    title: String,
-    search: String,
+    custom_title: String,
+    search: search::Search,
     transfer_path: String,
     confirm_restore: bool,
     blocked: bool,
     dirty: bool,
     message: String,
+    saves: save_queue::SaveQueue,
+    applied_style: Option<(bool, u32)>,
 }
-
 impl Tracker {
     fn new() -> Result<Self, String> {
         let path = storage::data_path()?;
@@ -57,22 +56,15 @@ impl Tracker {
         fs2::FileExt::try_lock_exclusive(&lock)
             .map_err(|_| "Another tracker instance already has this profile open.".to_string())?;
         let (mut state, blocked, message) = if path.exists() {
-            match storage::load(&path) {
-                Ok(state) => (state, false, String::new()),
-                Err(error) => (State::default(), true, format!("Save needs recovery: {error}. Restore a valid backup below. Original files are preserved.")),
-            }
+            match storage::load(&path){Ok(state)=>(state,false,String::new()),Err(error)=>(State::default(),true,format!("Save needs recovery: {error}. Restore a valid backup in Settings. Original files are preserved."))}
         } else if path.with_extension("json.bak").exists() {
             (
                 State::default(),
                 true,
-                "Interrupted save detected. Restore profiles.json.bak below.".into(),
+                "Interrupted save detected. Restore profiles.json.bak in Settings.".into(),
             )
         } else {
-            (
-                State::default(),
-                false,
-                "Welcome. Your mission and Hideout checklists are ready.".into(),
-            )
+            (State::default(), false, "Ready.".into())
         };
         let added = if blocked {
             0
@@ -88,58 +80,37 @@ impl Tracker {
             path,
             _lock: lock,
             page: Page::Missions,
-            title: String::new(),
-            search: String::new(),
+            custom_title: String::new(),
+            search: Default::default(),
             transfer_path: String::new(),
             confirm_restore: false,
             blocked,
             dirty: added > 0,
             message,
+            saves: Default::default(),
+            applied_style: None,
         })
     }
-
-    fn transfer(&mut self, restore: bool) {
-        let path = PathBuf::from(self.transfer_path.trim());
-        if !path.is_absolute() {
-            self.message = r"Enter an absolute backup file path, such as C:\Users\you\Documents\tarkov-backup.json".into();
-            return;
+    fn navigate(&mut self, ctx: &egui::Context, page: Page) {
+        if self.page != page {
+            self.page = page;
+            self.search.reset(ctx);
+            ctx.request_repaint();
         }
-        if !restore && (path.exists() || path.with_extension("json.tmp").exists()) {
-            self.message = "Choose a new backup filename; existing files are preserved.".into();
-            return;
-        }
-        let result = if restore {
-            storage::load(&path).and_then(|mut state| {
-                catalog::install(&mut state)?;
-                storage::save(&self.path, &state)?;
-                self.state = state;
-                self.blocked = false;
-                self.dirty = false;
-                Ok(())
-            })
-        } else {
-            storage::save(&path, &self.state)
-        };
-        self.message = match result {
-            Ok(()) => if restore {
-                "Backup restored."
-            } else {
-                "Backup exported. Copy it to your new PC."
-            }
-            .into(),
-            Err(error) => format!("Backup action failed: {error}"),
-        };
-        self.confirm_restore = false;
     }
-}
-
-impl eframe::App for Tracker {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        ctx.set_visuals(theme::visuals(self.state.settings.dark_mode));
+    fn apply_style(&mut self, ctx: &egui::Context) {
+        let key = (
+            self.state.settings.dark_mode,
+            self.state.settings.text_size.to_bits(),
+        );
+        if self.applied_style == Some(key) {
+            return;
+        }
+        ctx.set_visuals(theme::visuals(key.0));
+        let size = self.state.settings.text_size;
         ctx.style_mut(|style| {
             style.spacing.button_padding = egui::vec2(12.0, 7.0);
             style.spacing.interact_size.y = 32.0;
-            let size = self.state.settings.text_size;
             for (kind, font) in &mut style.text_styles {
                 font.size = match kind {
                     egui::TextStyle::Heading => size * 1.4,
@@ -148,19 +119,21 @@ impl eframe::App for Tracker {
                 };
             }
         });
-        self.updater.tick(ctx);
-        let previous_page = self.page;
-        let mut opened_maps = false;
+        self.applied_style = Some(key);
+    }
+    fn header(&mut self, ctx: &egui::Context) {
+        self.search
+            .prepare(ctx, self.page == Page::Missions, !self.maps.is_visible());
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
-            ui.horizontal_wrapped(|ui| {
+            ui.horizontal(|ui| {
                 ui.heading("TARKOV / FIELD LOG");
-                ui.label(format!(
-                    "Local profiles • v{} • Manual tracking",
-                    env!("CARGO_PKG_VERSION")
-                ));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if ui.button("Search").clicked() {
+                        self.search.open();
+                    }
+                });
             });
             ui.horizontal_wrapped(|ui| {
-                ui.label("Profile");
                 ui.add_enabled_ui(!self.blocked, |ui| {
                     for index in 0..self.state.profiles.len() {
                         if ui
@@ -176,152 +149,336 @@ impl eframe::App for Tracker {
                     }
                 });
                 ui.separator();
-                if ui
-                    .add(egui::Button::new("Missions").selected(self.page == Page::Missions))
-                    .clicked()
-                {
-                    self.page = Page::Missions;
-                }
-                if ui
-                    .add(
-                        egui::Button::new("Hideout construction")
-                            .selected(self.page == Page::Hideout),
-                    )
-                    .clicked()
-                {
-                    self.page = Page::Hideout;
-                }
-                if ui.button("Maps").clicked() {
-                    self.maps.open_library();
-                    opened_maps = true;
-                }
-                if ui
-                    .add(
-                        egui::Button::new("Ammo & headsets").selected(self.page == Page::Reference),
-                    )
-                    .clicked()
-                {
-                    self.page = Page::Reference;
-                }
-                if ui
-                    .add(egui::Button::new("Field guide").selected(self.page == Page::Guide))
-                    .clicked()
-                {
-                    self.page = Page::Guide;
-                }
-                if ui
-                    .add(egui::Button::new("Settings").selected(self.page == Page::Settings))
-                    .clicked()
-                {
-                    self.page = Page::Settings;
+                for (page, label) in [
+                    (Page::Missions, "Missions"),
+                    (Page::Hideout, "Hideout"),
+                    (Page::Reference, "Ammo & headsets"),
+                    (Page::Guide, "Guide"),
+                ] {
+                    if ui
+                        .add(egui::Button::new(label).selected(self.page == page))
+                        .clicked()
+                    {
+                        self.navigate(ctx, page);
+                    }
                 }
             });
-            if previous_page != self.page || opened_maps {
-                search::reset(ctx, &mut self.search);
-            }
-            search::field(ui, &mut self.search, !self.maps.is_visible());
-        });
-
-        egui::TopBottomPanel::bottom("storage").show(ctx, |ui| {
-            ui.label(&self.message);
-            ui.small(format!("Save location: {}", self.path.display()));
-            ui.horizontal_wrapped(|ui| {
-                ui.label("Backup file path");
-                ui.text_edit_singleline(&mut self.transfer_path);
-                if ui
-                    .add_enabled(!self.blocked, egui::Button::new("Export backup"))
-                    .clicked()
-                {
-                    self.transfer(false);
-                }
-                if ui.button("Restore backup…").clicked() {
-                    self.confirm_restore = true;
-                }
-            });
-            if self.confirm_restore {
-                ui.horizontal_wrapped(|ui| {
-                    ui.label("Replace all profiles with this backup?");
-                    if ui.button("Confirm restore").clicked() {
-                        self.transfer(true);
-                    }
-                    if ui.button("Cancel").clicked() {
-                        self.confirm_restore = false;
-                    }
-                });
-            }
-            if self.dirty && ui.button("Retry saving").clicked() {
-                self.message = "Retrying save…".into();
+            if !self.maps.is_visible() {
+                self.search.show(ui);
             }
         });
-        egui::CentralPanel::default().show(ctx, |ui| {
-            if self.page == Page::Reference {self.reference.show(ui,&self.search);return;}
-            if self.page == Page::Settings {
+    }
+    fn transfer(&mut self, restore: bool) {
+        let path = PathBuf::from(self.transfer_path.trim());
+        if !path.is_absolute() {
+            self.message=r"Enter an absolute backup path, for example C:\Users\you\Documents\tarkov-backup.json".into();
+            return;
+        }
+        if !restore && (path.exists() || path.with_extension("json.tmp").exists()) {
+            self.message = "Choose a new backup filename; existing files are preserved.".into();
+            return;
+        }
+        let result = if restore {
+            storage::load(&path).and_then(|mut state| {
+                catalog::install(&mut state)?;
+                storage::save(&self.path, &state)?;
+                self.state = state;
+                self.blocked = false;
+                self.dirty = false;
+                self.saves.saved();
+                self.mission_view.invalidate();
+                self.applied_style = None;
+                Ok(())
+            })
+        } else {
+            storage::save(&path, &self.state)
+        };
+        self.message = match result {
+            Ok(()) => if restore {
+                "Backup restored."
+            } else {
+                "Backup exported."
+            }
+            .into(),
+            Err(error) => format!("Backup action failed: {error}"),
+        };
+        self.confirm_restore = false;
+    }
+    fn settings(&mut self, ui: &mut egui::Ui) {
+        let query = self.search.query.to_lowercase();
+        let matches = |terms: &str| query.is_empty() || terms.contains(&query);
+        egui::ScrollArea::vertical()
+            .auto_shrink([false, false])
+            .show(ui, |ui| {
                 ui.heading("Settings");
+                if matches("update startup version release") {
+                    ui.strong("Updates");
+                    ui.label(format!("Installed {}", env!("CARGO_PKG_VERSION")));
+                    self.updater.button(ui);
+                    ui.separator();
+                }
                 ui.add_enabled_ui(!self.blocked, |ui| {
-                    let query=self.search.to_lowercase();
-                    if "startup launch update version release".contains(&query) {ui.heading("Updates");ui.label(format!("Installed version {}",env!("CARGO_PKG_VERSION")));self.updater.button(ui);ui.separator();}
-                    if "appearance light dark theme".contains(&query) {ui.horizontal(|ui| {
-                        ui.label("Appearance");
-                        self.dirty |= ui.selectable_value(&mut self.state.settings.dark_mode, false, "Light").changed();
-                        self.dirty |= ui.selectable_value(&mut self.state.settings.dark_mode, true, "Dark").changed();
-                    });}
-                    if "text size font".contains(&query) {self.dirty |= ui.add(egui::Slider::new(&mut self.state.settings.text_size,12.0..=26.0).text("Text size")).changed();}
-                    if "map wheel zoom sensitivity".contains(&query) {self.dirty |= ui.add(egui::Slider::new(&mut self.state.settings.wheel_sensitivity,0.2..=3.0).text("Map wheel zoom sensitivity")).changed();}
-                    ui.label("Appearance, map wheel sensitivity, and mission sort are saved automatically and included in backups.");
-                });
-                return;
-            }
-            if self.page == Page::Guide {
-                egui::ScrollArea::vertical().show(ui, |ui| {
-                    ui.heading("Prepare. Track. Survive.");
-                    ui.hyperlink_to("Escape from Tarkov Wiki contributors - CC BY-NC-SA", "https://escapefromtarkov.fandom.com/wiki/Quests");
-                    ui.hyperlink_to("Catalog attribution and license", "https://www.fandom.com/licensing");
-                    ui.label("Snapshot retrieved 2026-12-26. Wiki coverage can differ from your game version; dynamic daily/weekly tasks are not prepopulated.");
-                    ui.label("Bundled wiki snapshot: 536 missions and 69 Hideout levels. Check objectives individually; mark the mission or upgrade Complete after finishing in game.");
-                    for (title, body) in [
-                        ("Before a raid", "Choose a small set of objectives on the same map. Check the in-game task text, prerequisites, keys, equipment restrictions, and extraction plan."),
-                        ("Item requirements", "Use the supplied objective counters and recipe checklists. Found in raid labels identify requirements that need that status. Progress is manual; the app does not read your stash."),
-                        ("Hideout planning", "Review the current station level and recipe prerequisites. Check current costs in game before spending items."),
-                        ("After a raid", "Update item counters and objective checklists. Mark Complete only after the task is handed in or the station upgrade is finished. Item counters do not automatically complete tasks."),
-                        ("New PC or wipe", "Export all profiles to a JSON backup, copy it to the new PC, and restore it there. Keep PvE and PvP progress separate. Profile data is not encrypted; keep backups somewhere you trust."),
-                    ] {
-                        if !self.search.is_empty() && !format!("{title} {body}").to_lowercase().contains(&self.search.to_lowercase()) {continue;}
-                        ui.add_space(14.0); ui.strong(title); ui.label(body);
+                    if matches("appearance light dark theme") {
+                        ui.horizontal(|ui| {
+                            ui.label("Appearance");
+                            self.dirty |= ui
+                                .selectable_value(
+                                    &mut self.state.settings.dark_mode,
+                                    false,
+                                    "Light",
+                                )
+                                .changed();
+                            self.dirty |= ui
+                                .selectable_value(&mut self.state.settings.dark_mode, true, "Dark")
+                                .changed();
+                        });
                     }
-                    ui.add_space(14.0);
-                    ui.small("Unofficial companion. No game process access, account login, or telemetry. One update check runs at launch; downloads and installation require confirmation.");
+                    if matches("text font size") {
+                        self.dirty |= ui
+                            .add(
+                                egui::Slider::new(&mut self.state.settings.text_size, 12.0..=26.0)
+                                    .text("Text size"),
+                            )
+                            .changed();
+                    }
+                    if matches("map wheel zoom sensitivity") {
+                        self.dirty |= ui
+                            .add(
+                                egui::Slider::new(
+                                    &mut self.state.settings.wheel_sensitivity,
+                                    0.2..=3.0,
+                                )
+                                .text("Map wheel sensitivity"),
+                            )
+                            .changed();
+                    }
+                    if matches("toolbar bar hide show controls") {
+                        self.dirty |= ui
+                            .checkbox(
+                                &mut self.state.settings.toolbar_hidden,
+                                "Hide map/settings bar",
+                            )
+                            .changed();
+                    }
                 });
-                return;
-            }
-            ui.add_enabled_ui(!self.blocked, |ui| {
-                let profile = &mut self.state.profiles[self.state.selected_profile];
-                let kind = if self.page == Page::Missions { Kind::Mission } else { Kind::Construction };
-                let completed = profile.entries.iter().filter(|e| e.kind == kind && e.status == Status::Complete).count();
-                let total = profile.entries.iter().filter(|e| e.kind == kind).count();
-                ui.heading(if kind == Kind::Mission { "Mission journal" } else { "Hideout construction" });
-                ui.label(format!("{completed} / {total} complete • {}", profile.name));
-                ui.horizontal(|ui| {
-                    ui.label("New entry");
-                    ui.text_edit_singleline(&mut self.title);
-                    if ui.button("Add").clicked() {
-                        match profile.add_entry(kind, &self.title) {
-                            Ok(()) => { self.title.clear(); self.dirty = true; }
-                            Err(error) => self.message = error,
+                if matches("backup restore export saved locally location filepath storage") {
+                    ui.separator();
+                    ui.strong("Local saves and backups");
+                    ui.label(&self.message);
+                    ui.label(format!("Save location: {}", self.path.display()));
+                    if self.saves.pending() && self.saves.error.is_none() {
+                        ui.label("Saving changes…");
+                    }
+                    if let Some(error) = &self.saves.error {
+                        ui.colored_label(ui.visuals().error_fg_color, error);
+                        if ui.button("Retry saving").clicked() {
+                            self.saves.retry();
                         }
                     }
-                });
-
-                self.mission_view.sort = self.state.settings.mission_sort;
-                ui.separator();
-                if total == 0 { ui.label("Add an in-game mission or station upgrade above. Enter its requirements and guide notes below."); }
-                egui::ScrollArea::both().auto_shrink([false,false]).show(ui, |ui| {
-                    checklist_ui::checklist(ui,profile,kind,&self.search,&mut self.dirty,&mut self.mission_view,&mut self.maps);
-                });
-                if self.state.settings.mission_sort != self.mission_view.sort {
-                    self.state.settings.mission_sort = self.mission_view.sort; self.dirty = true;
+                    ui.label("Backup file path");
+                    ui.add(
+                        egui::TextEdit::singleline(&mut self.transfer_path)
+                            .desired_width(ui.available_width()),
+                    );
+                    ui.horizontal(|ui| {
+                        if ui
+                            .add_enabled(!self.blocked, egui::Button::new("Export backup"))
+                            .clicked()
+                        {
+                            self.transfer(false);
+                        }
+                        if ui.button("Restore backup…").clicked() {
+                            self.confirm_restore = true;
+                        }
+                    });
+                    if self.confirm_restore {
+                        ui.horizontal_wrapped(|ui| {
+                            ui.label("Replace all profiles with this backup?");
+                            if ui.button("Confirm restore").clicked() {
+                                self.transfer(true);
+                            }
+                            if ui.button("Cancel").clicked() {
+                                self.confirm_restore = false;
+                            }
+                        });
+                    }
                 }
             });
+    }
+    fn guide(&self, ui: &mut egui::Ui) {
+        let query = self.search.query.to_lowercase();
+        egui::ScrollArea::vertical().auto_shrink([false,false]).show(ui,|ui|{
+            ui.heading("Field guide");
+            for (title,text) in [
+                ("Before a raid","Choose objectives on the same map. Check prerequisites, keys, equipment restrictions, and extraction options in game."),
+                ("Objective progress","Use counters and checklists. Active pins a mission at the top; Complete moves it into Completed. Toggle either off to return to the default state. Found in raid labels identify those item requirements."),
+                ("Hideout","Review each station recipe and check current in-game costs. Finished stations move into Completed; undo a level to reopen construction."),
+                ("Maps and routes","Open the map from the bottom-right tools. Use Edit route to add or drag waypoints, then Save route to persist your plan. Unsaved drafts and map window sizing are session-only."),
+                ("New PC","Export a backup in Settings, copy it to the new PC, and restore it there. Backups include profiles, routes, appearance, and toolbar visibility."),
+                ("Reference data","Bundled mission and reference snapshots may differ from your game version. Daily/weekly tasks and separate story chapters are outside current catalog coverage. Headset ranges are approximate and ambience is a source rating, not dB."),
+            ]{if query.is_empty()||format!("{title} {text}").to_lowercase().contains(&query){ui.add_space(10.0);ui.strong(title);ui.label(text);}}
+            ui.separator();ui.hyperlink_to("Escape from Tarkov Wiki contributors","https://escapefromtarkov.fandom.com/wiki/Quests");ui.hyperlink_to("EFT Ammo reference source","https://www.eft-ammo.com/");
         });
+    }
+    fn content(&mut self, ui: &mut egui::Ui) {
+        match self.page {
+            Page::Settings => self.settings(ui),
+            Page::Guide => self.guide(ui),
+            Page::Reference => self.reference.show(ui, &self.search.query),
+            Page::Missions | Page::Hideout => {
+                let kind = if self.page == Page::Missions {
+                    Kind::Mission
+                } else {
+                    Kind::Construction
+                };
+                self.mission_view.sort = self.state.settings.mission_sort;
+                ui.add_enabled_ui(!self.blocked, |ui| {
+                    let profile = &mut self.state.profiles[self.state.selected_profile];
+                    if kind == Kind::Mission {
+                        checklist_ui::checklist(
+                            ui,
+                            profile,
+                            kind,
+                            &self.search.query,
+                            &mut self.dirty,
+                            &mut self.mission_view,
+                            &mut self.maps,
+                        );
+                    } else {
+                        egui::ScrollArea::vertical()
+                            .auto_shrink([false, false])
+                            .show(ui, |ui| {
+                                checklist_ui::checklist(
+                                    ui,
+                                    profile,
+                                    kind,
+                                    &self.search.query,
+                                    &mut self.dirty,
+                                    &mut self.mission_view,
+                                    &mut self.maps,
+                                );
+                                egui::CollapsingHeader::new("Custom construction entry").show(
+                                    ui,
+                                    |ui| {
+                                        ui.horizontal(|ui| {
+                                            ui.text_edit_singleline(&mut self.custom_title);
+                                            if ui.button("Add").clicked() {
+                                                match profile.add_entry(kind, &self.custom_title) {
+                                                    Ok(()) => {
+                                                        self.custom_title.clear();
+                                                        self.dirty = true;
+                                                    }
+                                                    Err(error) => self.message = error,
+                                                }
+                                            }
+                                        });
+                                    },
+                                );
+                            });
+                    }
+                });
+                if self.state.settings.mission_sort != self.mission_view.sort {
+                    self.state.settings.mission_sort = self.mission_view.sort;
+                    self.dirty = true;
+                }
+            }
+        }
+    }
+    fn persist(&mut self, ctx: &egui::Context) {
+        if self.blocked {
+            self.dirty = false;
+            self.updater.install_if_ready(ctx, false);
+            return;
+        }
+        let now = Instant::now();
+        if std::mem::take(&mut self.dirty) {
+            self.saves.changed(now);
+            ctx.request_repaint();
+        }
+        let closing = ctx.input(|input| input.viewport().close_requested());
+        if self
+            .saves
+            .due(now, closing || self.updater.waiting_to_restart())
+        {
+            match storage::save(&self.path, &self.state) {
+                Ok(()) => {
+                    self.saves.saved();
+                    self.message = "Saved locally.".into();
+                    ctx.request_repaint();
+                }
+                Err(error) => {
+                    self.message = format!("Progress was not saved: {error}");
+                    self.saves.failed(self.message.clone());
+                    self.maps.minimize();
+                    self.search.reset(ctx);
+                    self.navigate(ctx, Page::Settings);
+                    ctx.request_repaint();
+                }
+            }
+        }
+        if self.saves.pending() {
+            if closing {
+                ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            }
+            if self.saves.error.is_none() {
+                ctx.request_repaint_after(self.saves.remaining(now));
+            }
+        }
+        if self.applied_style
+            != Some((
+                self.state.settings.dark_mode,
+                self.state.settings.text_size.to_bits(),
+            ))
+        {
+            ctx.request_repaint();
+        }
+        self.updater.install_if_ready(ctx, self.saves.pending());
+    }
+}
+impl eframe::App for Tracker {
+    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.apply_style(ctx);
+        self.updater.tick(ctx);
+        self.header(ctx);
+        if self.blocked || self.saves.error.is_some() {
+            egui::TopBottomPanel::bottom("save_problem").show(ctx, |ui| {
+                ui.horizontal_wrapped(|ui| {
+                    ui.colored_label(
+                        ui.visuals().error_fg_color,
+                        if self.blocked {
+                            "Local data needs recovery."
+                        } else {
+                            "Progress is not saved."
+                        },
+                    );
+                    if ui.button("Open Settings").clicked() {
+                        self.search.reset(ctx);
+                        self.navigate(ctx, Page::Settings);
+                    }
+                });
+            });
+        }
+        egui::CentralPanel::default().show(ctx, |ui| self.content(ui));
+        let actions = quick_bar::show(
+            ctx,
+            self.state.settings.toolbar_hidden,
+            self.maps.is_visible(),
+        );
+        self.maps.set_access_rect(actions.map_rect);
+        if actions.map {
+            self.maps.toggle();
+        }
+        if actions.settings {
+            self.maps.minimize();
+            self.navigate(ctx, Page::Settings);
+        }
+        if actions.toggle_hidden {
+            self.state.settings.toolbar_hidden = !self.state.settings.toolbar_hidden;
+            if !self.blocked {
+                self.dirty = true;
+            }
+            ctx.request_repaint();
+        }
         self.maps.show(
             ctx,
             &mut self.state.settings,
@@ -329,21 +486,7 @@ impl eframe::App for Tracker {
             &mut self.dirty,
             !self.blocked,
         );
-        if self.dirty {
-            match storage::save(&self.path, &self.state) {
-                Ok(()) => {
-                    self.dirty = false;
-                    self.message = "Saved locally.".into();
-                }
-                Err(error) => {
-                    self.message = format!("Progress is not saved: {error}. Correct the issue and retry before closing.");
-                    if ctx.input(|input| input.viewport().close_requested()) {
-                        ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
-                    }
-                }
-            }
-        }
-        self.updater.install_if_ready(ctx, self.dirty);
+        self.persist(ctx);
     }
 }
 

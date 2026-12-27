@@ -107,13 +107,6 @@ impl MapViewer {
     pub fn is_visible(&self) -> bool {
         self.visible
     }
-    pub fn open_library(&mut self) {
-        self.title = "Map library".into();
-        self.objectives.clear();
-        self.suggested.clear();
-        self.visible = true;
-        self.just_opened = true;
-    }
     pub fn open(&mut self, entry: &Entry) {
         self.title = entry.title.clone();
         self.objectives = entry.objectives.iter().map(|o| o.text.clone()).collect();
@@ -136,7 +129,7 @@ impl MapViewer {
             self.loaded = None;
         }
     }
-    fn minimize(&mut self) {
+    pub fn minimize(&mut self) {
         self.visible = false;
         self.release();
     }
@@ -281,7 +274,7 @@ impl MapViewer {
                 ctx.request_repaint();
             }
         }
-        self.bubble(ctx);
+
         if !self.visible {
             ctx.memory_mut(|memory| {
                 if self.popup_ids.iter().any(|id| memory.is_popup_open(*id)) {
@@ -559,58 +552,16 @@ impl MapViewer {
             );
         }
     }
-    fn bubble(&mut self, ctx: &egui::Context) {
-        let area = egui::Area::new(egui::Id::new("map_quick_access"))
-            .anchor(egui::Align2::RIGHT_BOTTOM, egui::vec2(-16.0, -16.0))
-            .order(egui::Order::Foreground)
-            .movable(false)
-            .show(ctx, |ui| {
-                let (rect, response) =
-                    ui.allocate_exact_size(egui::vec2(52.0, 52.0), egui::Sense::click());
-                let visuals = ui.style().interact(&response);
-                let painter = ui.painter();
-                painter.circle_filled(rect.center(), 25.0, visuals.bg_fill);
-                painter.circle_stroke(rect.center(), 25.0, visuals.bg_stroke);
-                let a = rect.min + egui::vec2(13.0, 16.0);
-                let stroke = egui::Stroke::new(1.7_f32, visuals.text_color());
-                let points = vec![
-                    a + egui::vec2(0.0, 2.0),
-                    a + egui::vec2(9.0, -2.0),
-                    a + egui::vec2(18.0, 2.0),
-                    a + egui::vec2(27.0, -2.0),
-                    a + egui::vec2(27.0, 20.0),
-                    a + egui::vec2(18.0, 24.0),
-                    a + egui::vec2(9.0, 20.0),
-                    a + egui::vec2(0.0, 24.0),
-                    a + egui::vec2(0.0, 2.0),
-                ];
-                painter.add(egui::Shape::line(points, stroke));
-                painter.line_segment(
-                    [a + egui::vec2(9.0, -2.0), a + egui::vec2(9.0, 20.0)],
-                    stroke,
-                );
-                painter.line_segment(
-                    [a + egui::vec2(18.0, 2.0), a + egui::vec2(18.0, 24.0)],
-                    stroke,
-                );
-                if response
-                    .on_hover_text(if self.visible {
-                        "Minimize map"
-                    } else {
-                        "Open map / route planner"
-                    })
-                    .clicked()
-                {
-                    if self.visible {
-                        self.minimize();
-                    } else {
-                        self.visible = true;
-                        self.just_opened = true;
-                    }
-                }
-                rect
-            });
-        self.bubble_rect = Some(area.inner);
+    pub fn toggle(&mut self) {
+        if self.visible {
+            self.minimize();
+        } else {
+            self.visible = true;
+            self.just_opened = true;
+        }
+    }
+    pub fn set_access_rect(&mut self, rect: Option<egui::Rect>) {
+        self.bubble_rect = rect;
     }
 }
 fn default_map_size(screen: egui::Rect) -> egui::Vec2 {
@@ -839,6 +790,11 @@ mod tests {
                     egui::CentralPanel::default().show(ctx, |ui| {
                         ui.label("Application content");
                     });
+                    let actions = crate::quick_bar::show(ctx, false, viewer.is_visible());
+                    viewer.set_access_rect(actions.map_rect);
+                    if actions.map {
+                        viewer.toggle();
+                    }
                     viewer.show(ctx, &mut settings, &mut profile, &mut dirty, true);
                 },
             )

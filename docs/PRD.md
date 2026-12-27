@@ -48,3 +48,10 @@ Embed and cache local trader portraits with small bounded dimensions. Complete a
 Provide a persistent in-app bottom-right map control on all tabs. The map defaults near full-window size, supports resizing within the app, minimizes on outside click/app blur, and retains its chosen size only for the current session. Preserve transient drafts through minimizing, with no permanent map texture or duplicate decoder work while hidden.
 
 Support named, editable route plans per map and profile, saved with portable JSON/backups. Coordinates must remain aligned through pan/zoom/resize, and invalid imported routes must be rejected before replacing data. Preserve old saves with defaults. Remove note/extra-requirement editors without deleting legacy project values. Prevent clipped checkbox icons and use available width for main content.
+
+## Mission workspace and performance requirements
+Mission definitions remain read-only. Trader selection opens a persistent left mission list and objective focus, with Active acting as pinning, completed missions separated, and a default state when neither is chosen. Tier ordering must create tier sections; alphabetical ordering must remove them. Retain the all-missions list and existing progress/backups.
+
+Hide search until Ctrl+F, the top-right control, or unclaimed mission-browsing typing. Move Settings/save/backup controls out of normal navigation/footer and into Settings reached from a bottom-right toolbar. The bar must be hideable/restorable with persisted preference.
+
+Avoid repeated immutable normalization/sorting, rendering off-screen controls, per-frame style replacement and per-input full-file writes. Coalesce edits and flush before close/restart. Failed saves must not become a busy I/O loop or permit progress loss. Do not add dependencies for this cleanup.

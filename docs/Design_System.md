@@ -48,7 +48,7 @@ Scrollable checkbox rows have a reserved icon cell, a wrapping label, and inner 
 Updates moved from the navbar to Settings. A metadata-only launch check may show an Update available prompt, with Update and restart / Later. Downloads begin only after approval. Checking errors do not interrupt launch, and approval shows progress/error feedback.
 
 ## Focused map and route controls
-The in-app bottom-right folded-map bubble opens/restores a resizable near-full-window workspace. Click outside, click another UI window, close the pane, or leave the app to minimize. Remember size for the current session only. Retain drafts and view transform while minimized, but free the map texture. Keep the map graphic proportional rather than stretching geography.
+The in-app bottom-right folded-map bubble opens/restores a resizable near-full-window workspace. Click elsewhere inside the focused app, click another in-app UI window, or close the pane to minimize. Alt-Tab and external applications leave it open. Remember size for the current session only. Retain drafts and view transform while minimized, but free the map texture. Keep the map graphic proportional rather than stretching geography.
 
 Route overlays use an outlined amber line with numbered waypoints. Pan and Edit route are separate tools. Saved routes have names and map/profile scope. Save route explicitly persists changes; unsaved drafts are session-only. Route controls wrap with window width and the canvas consumes the remaining space.
 
@@ -67,3 +67,6 @@ Use a slightly lifted gray surface per mission row and focus area. Avoid a blue 
 Profile is a navbar menu; Search belongs alongside navigation. Settings exposes a Startup profile choice, defaulting to PvP, with clear next-launch wording. Home in the bottom-right bar returns to the contact menu. That menu has separate Traders and Others headings. Keep hide centered under the three quick-action icons.
 
 Tier headers show expansion arrows and are clickable at the full row width. Collapse affects only that status section/tier and does not dismiss the objective focus. Alphabetical mode has no tier folding. Collapse is session-local, while startup profile and toolbar visibility are user preferences.
+
+## Map dismissal correction (v0.1.7, current rule)
+Alt-Tab, clicking another application, and application focus loss keep the map open. Geometry-based and foreign-UI-layer dismissal paths both require the app to be focused. A real click elsewhere inside the app still minimizes it. Its own dropdowns and the map control are exceptions; explicit Home/Settings/close actions retain their intended behavior. Earlier blur-to-minimize notes are historical and superseded.

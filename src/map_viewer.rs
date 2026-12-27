@@ -200,7 +200,9 @@ impl MapViewer {
         });
         let pointer_layer = pressed.and_then(|pos| ctx.layer_id_at(pos));
         let own_popup = pointer_layer.is_some_and(|layer| self.popup_ids.contains(&layer.id));
-        let other_window = !just_opened
+        let app_focused = ctx.input(|input| input.focused);
+        let other_window = app_focused
+            && !just_opened
             && pressed.is_some()
             && self.window_layer.is_some()
             && pointer_layer.is_some()
@@ -213,7 +215,7 @@ impl MapViewer {
         }
         if self.visible
             && should_minimize(
-                ctx.input(|i| i.focused),
+                app_focused,
                 pressed,
                 self.session_rect,
                 self.bubble_rect,
@@ -260,7 +262,7 @@ impl MapViewer {
                         for objective in &self.objectives{ui.label(objective);}
                         ui.hyperlink_to("Map creator and source",assets::MAPS[self.selected].source);
                     });
-                    ui.small(if self.tool==Tool::Draw{"Click to add; drag a waypoint to move; right-click to remove. Drag empty space to pan; wheel to zoom."}else{"Drag to pan; wheel to zoom. Click outside or leave the app to minimize."});
+                    ui.small(if self.tool==Tool::Draw{"Click to add; drag a waypoint to move; right-click to remove. Drag empty space to pan; wheel to zoom."}else{"Drag to pan; wheel to zoom. Click elsewhere inside the app to minimize."});
                     self.canvas(ui,profile,settings.wheel_sensitivity);
                 });
             if let Some(response) = window {
@@ -579,7 +581,7 @@ fn should_minimize(
     just_opened: bool,
 ) -> bool {
     if !focused {
-        return true;
+        return false;
     }
     !just_opened
         && !owned_popup
@@ -663,7 +665,7 @@ mod tests {
         assert!(viewer.texture.is_none() && viewer.loaded.is_none());
     }
     #[test]
-    fn focus_policy_minimizes_on_blur_or_outside_click_but_allows_bubble_and_owned_popup() {
+    fn in_app_outside_click_minimizes_but_app_blur_and_external_clicks_do_not() {
         let window = Some(egui::Rect::from_min_size(
             egui::pos2(10.0, 10.0),
             egui::vec2(600.0, 400.0),
@@ -672,7 +674,15 @@ mod tests {
             egui::pos2(700.0, 500.0),
             egui::vec2(52.0, 52.0),
         ));
-        assert!(should_minimize(false, None, window, bubble, false, false));
+        assert!(!should_minimize(false, None, window, bubble, false, false));
+        assert!(!should_minimize(
+            false,
+            Some(egui::pos2(650.0, 450.0)),
+            window,
+            bubble,
+            false,
+            false
+        ));
         assert!(should_minimize(
             true,
             Some(egui::pos2(650.0, 450.0)),
@@ -921,7 +931,62 @@ mod tests {
         );
         let remembered = viewer.session_rect;
         draw(&mut viewer, vec![], false);
-        assert!(!viewer.visible);
+        assert!(viewer.visible);
+        assert!(viewer.texture.is_some());
+        let outside = egui::pos2(1079.0, 380.0);
+        assert!(!viewer.session_rect.unwrap().contains(outside));
+        draw(
+            &mut viewer,
+            vec![
+                egui::Event::PointerMoved(outside),
+                egui::Event::PointerButton {
+                    pos: outside,
+                    button: egui::PointerButton::Primary,
+                    pressed: true,
+                    modifiers: Default::default(),
+                },
+            ],
+            false,
+        );
+        assert!(
+            viewer.visible,
+            "External application clicks must not dismiss the map"
+        );
+        draw(
+            &mut viewer,
+            vec![egui::Event::PointerButton {
+                pos: outside,
+                button: egui::PointerButton::Primary,
+                pressed: false,
+                modifiers: Default::default(),
+            }],
+            true,
+        );
+        assert!(
+            viewer.visible,
+            "Returning by Alt-Tab/focus alone must keep the map open"
+        );
+        draw(
+            &mut viewer,
+            vec![egui::Event::PointerButton {
+                pos: outside,
+                button: egui::PointerButton::Primary,
+                pressed: true,
+                modifiers: Default::default(),
+            }],
+            true,
+        );
+        draw(
+            &mut viewer,
+            vec![egui::Event::PointerButton {
+                pos: outside,
+                button: egui::PointerButton::Primary,
+                pressed: false,
+                modifiers: Default::default(),
+            }],
+            true,
+        );
+        assert!(!viewer.visible,"Map stayed open after in-app outside click: rect={:?}, focus={}, pointer={:?}, pressed={}",viewer.session_rect,ctx.input(|i|i.focused),ctx.input(|i|i.pointer.interact_pos()),ctx.input(|i|i.pointer.any_pressed()));
         assert!(viewer.texture.is_none());
         assert_eq!(viewer.session_rect, remembered);
         assert_eq!(viewer.drafts[&key].points.len(), 2);

@@ -69,16 +69,16 @@ The current app stays open if checking, downloading, verification, or helper sta
 For publishing, match Cargo.toml's app version and the release tag (vMAJOR.MINOR.PATCH). Build ZIPs with the package script so release.json includes the app version and executable digest. Attach one Windows ZIP named tarkov-field-log-windows*.zip to the stable release; when multiple Windows ZIPs exist, the canonical tarkov-field-log-windows.zip is required. Source-code archives are not installable update assets. Private repositories and prereleases are not supported.
 
 ~~~powershell
-powershell -NoProfile -File scripts/package.ps1 -ArchiveName tarkov-field-log-windows-v0.1.6.zip
+powershell -NoProfile -File scripts/package.ps1 -ArchiveName tarkov-field-log-windows-v0.1.7.zip
 ~~~
 
-Publish that ZIP as v0.1.6. Older binaries without an updater need a manual installation once; later properly packaged releases can be installed after confirmation. The app refuses downgrades. Manual full-app restart/upgrade verification on a separate Windows installation remains pending.
+Publish that ZIP as v0.1.7. Older binaries without an updater need a manual installation once; later properly packaged releases can be installed after confirmation. The app refuses downgrades. Manual full-app restart/upgrade verification on a separate Windows installation remains pending.
 
 ## Trader portraits
 Eleven wiki-sourced trader portraits are embedded locally as PNGs capped at 160 pixels per axis (about 315 KB encoded in total). Textures are cached on first use; there are no runtime portrait downloads. Decoded portrait pixels are bounded to about 1.1 MiB plus GPU copies for the entire set. See [portrait sources and refresh instructions](data/traders/ATTRIBUTION.md).
 
 ## Focused map workspace and route planning (v0.1.4)
-The folded-map bubble is available in every app tab. It is an in-app control, not a system-wide overlay. The map opens almost as large as the current application window, supports resizing, and minimizes when you click elsewhere or the app loses focus. The bubble restores it. The chosen size/position, selected map, zoom, pan, and drafts remain in memory for this session; a new app session starts at the default map size. Map textures are released when minimized, with at most one decode worker active.
+The folded-map bubble is available in every app tab. It is an in-app control, not a system-wide overlay. The map opens almost as large as the current application window, supports resizing, and minimizes when you click elsewhere inside the focused app. Alt-Tab and clicks in other applications leave it open. The bubble restores it. The chosen size/position, selected map, zoom, pan, and drafts remain in memory for this session; a new app session starts at the default map size. Map textures are released when minimized, with at most one decode worker active.
 
 Choose New route or Edit route. Click the image to add numbered waypoints, drag a waypoint to move it, or right-click one to remove it. Drag empty space to pan and use the wheel to zoom. Enter a name and choose Save route to keep the plan. Saved routes are separated by profile and map, included in backups, and can be loaded, edited, replaced, or deleted. Undo and Clear draft affect the current draft. Unsaved edits survive minimizing but are discarded when the app exits; Save route is required for persistence. Limits are 256 waypoints per route and 64 saved routes per profile.
 
@@ -95,3 +95,6 @@ Profile and Search are navbar controls. Profile opens a menu for switching the c
 Home in the bottom-right tools bar returns to the top of the trader menu and clears the current search. That menu is separated into Traders (the regular menu traders, including Ref) and Others (in-world contacts such as Lightkeeper and BTR Driver, plus custom contacts). Missions remain available in both groups.
 
 Tier headers are clickable. Collapsing a tier hides its list rows while leaving the focused objectives available. Pinned/open/completed tier groups collapse independently within the current contact/profile view. Alphabetical mode ignores tier collapse and shows all matching missions. Mission rows and the objective area now use neutral gray surfaces, with subtle borders, rounded corners, and small static shadows. Status colors remain accents; the whole mission area is no longer blue.
+
+## Development handoff
+Give the next development chat [DEVELOPMENT_HANDOFF.md](docs/DEVELOPMENT_HANDOFF.md). It describes current behavior, architecture, persistence, source assets, verification, releases, and known gaps. Only in-app outside clicks dismiss maps; loss of application focus does not.

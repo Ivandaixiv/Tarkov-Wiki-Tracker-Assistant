@@ -11,3 +11,6 @@ No current, verified game data was provided. Do not invent task requirements or 
 
 ## Portable Windows distribution
 Begin with a single executable ZIP. Users need no development runtime after packaging. Installer choice and code signing follow clean-PC validation. No toolchain or packages were installed during bootstrap.
+
+## Current-state clarification
+The manual-journal-first decision above records the initial bootstrap only. The app now bundles a wiki catalog and reference data. Use [the development handoff](DEVELOPMENT_HANDOFF.md), current source and current user instructions for present behavior. In v0.1.7 application blur no longer dismisses maps; only an outside click inside the focused app does.

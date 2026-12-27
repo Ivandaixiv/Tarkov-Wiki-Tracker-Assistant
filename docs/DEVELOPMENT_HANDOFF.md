@@ -1,3 +1,13 @@
+# Latest continuation: v0.1.9
+
+## Simplified navigation (v0.1.9)
+
+The bottom-right toolbar is one text-only row: Home, Profile, Missions, Guide, Search, Map, Settings, followed by a drawn downward hide arrow. Guide is a dropdown containing Hideout, Ammo & headsets and Crafts; there is no standalone Field Guide page/message. A drawn upward arrow restores the hidden toolbar. Arrows use painter geometry instead of font glyphs, with no square button frame. At narrow widths or large text the row scrolls horizontally instead of wrapping; the hide arrow remains outside that scroll area. Existing profile separation, saved toolbar visibility and map-focus behavior are unchanged.
+
+This supersedes older navigation descriptions below.
+
+---
+
 # Latest continuation: v0.1.8
 
 This section supersedes older navigation and networking statements below.

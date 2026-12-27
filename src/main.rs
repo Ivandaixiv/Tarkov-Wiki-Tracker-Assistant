@@ -21,7 +21,6 @@ enum Page {
     Hideout,
     Reference,
     Crafts,
-    Guide,
     Settings,
 }
 struct Tracker {
@@ -138,7 +137,7 @@ impl Tracker {
     }
     fn navigation(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
-        ui.horizontal_wrapped(|ui| {
+        ui.scope(|ui| {
             ui.add_enabled_ui(!self.blocked, |ui| {
                 ui.menu_button(
                     format!(
@@ -164,20 +163,24 @@ impl Tracker {
                     },
                 );
             });
-            for (page, label) in [
-                (Page::Missions, "Missions"),
-                (Page::Hideout, "Hideout"),
-                (Page::Reference, "Ammo & headsets"),
-                (Page::Guide, "Guide"),
-                (Page::Crafts, "Crafts"),
-            ] {
-                if ui
-                    .add(egui::Button::new(label).selected(self.page == page))
-                    .clicked()
-                {
-                    self.navigate(&ctx, page);
-                }
+            if ui
+                .add(egui::Button::new("Missions").selected(self.page == Page::Missions))
+                .clicked()
+            {
+                self.navigate(&ctx, Page::Missions);
             }
+            ui.menu_button("Guide", |ui| {
+                for (page, label) in [
+                    (Page::Hideout, "Hideout"),
+                    (Page::Reference, "Ammo & headsets"),
+                    (Page::Crafts, "Crafts"),
+                ] {
+                    if ui.selectable_label(self.page == page, label).clicked() {
+                        self.navigate(&ctx, page);
+                        ui.close_menu();
+                    }
+                }
+            });
             if ui
                 .add(egui::Button::new("Search").selected(self.search.visible))
                 .clicked()
@@ -342,21 +345,6 @@ impl Tracker {
                 }
             });
     }
-    fn guide(&self, ui: &mut egui::Ui) {
-        let query = self.search.query.to_lowercase();
-        egui::ScrollArea::vertical().auto_shrink([false,false]).show(ui,|ui|{
-            ui.heading("Field guide");
-            for (title,text) in [
-                ("Before a raid","Choose objectives on the same map. Check prerequisites, keys, equipment restrictions, and extraction options in game."),
-                ("Objective progress","Use counters and checklists. Active pins a mission at the top; Complete moves it into Completed. Toggle either off to return to the default state. Found in raid labels identify those item requirements."),
-                ("Hideout","Review each station recipe and check current in-game costs. Finished stations move into Completed; undo a level to reopen construction."),
-                ("Maps and routes","Open the map from the bottom-right tools. Use Edit route to add or drag waypoints, then Save route to persist your plan. Unsaved drafts and map window sizing are session-only."),
-                ("New PC","Export a backup in Settings, copy it to the new PC, and restore it there. Backups include profiles, routes, appearance, and toolbar visibility."),
-                ("Reference data","Bundled mission and reference snapshots may differ from your game version. Daily/weekly tasks and separate story chapters are outside current catalog coverage. Headset ranges are approximate and ambience is a source rating, not dB."),
-            ]{if query.is_empty()||format!("{title} {text}").to_lowercase().contains(&query){ui.add_space(10.0);ui.strong(title);ui.label(text);}}
-            ui.separator();ui.hyperlink_to("Escape from Tarkov Wiki contributors","https://escapefromtarkov.fandom.com/wiki/Quests");ui.hyperlink_to("EFT Ammo reference source","https://www.eft-ammo.com/");
-        });
-    }
     fn content(&mut self, ui: &mut egui::Ui) {
         match self.page {
             Page::Settings => self.settings(ui),
@@ -364,7 +352,6 @@ impl Tracker {
                 ui,
                 self.state.profiles[self.state.selected_profile].name == "PvE",
             ),
-            Page::Guide => self.guide(ui),
             Page::Reference => self.reference.show(ui, &self.search.query),
             Page::Missions | Page::Hideout => {
                 let kind = if self.page == Page::Missions {

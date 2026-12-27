@@ -104,3 +104,7 @@ Give the next development chat [DEVELOPMENT_HANDOFF.md](docs/DEVELOPMENT_HANDOFF
 Bottom-right navigation now includes Crafts, Profile and Search, plus the existing tools. An unframed down arrow hides the bar. Olive/charcoal/brass colors apply in both themes, retaining neutral mission surfaces and red/green statuses.
 
 Crafts shows best gross margin per hour and batch per station. One asynchronous PvP/PvE refresh batch runs per launch; later updates are manual. Cached estimates survive offline launches. Fees, fuel, skill modifiers and player unlock eligibility are excluded; verify in game. See [development handoff](./docs/DEVELOPMENT_HANDOFF.md) for pricing, networking and cache details.
+
+## Simplified navigation (v0.1.9)
+
+The bottom-right toolbar is one text-only row: Home, Profile, Missions, Guide, Search, Map, Settings, followed by a drawn downward hide arrow. Guide is a dropdown containing Hideout, Ammo & headsets and Crafts; there is no standalone Field Guide page/message. A drawn upward arrow restores the hidden toolbar. Arrows use painter geometry instead of font glyphs, with no square button frame. At narrow widths or large text the row scrolls horizontally instead of wrapping; the hide arrow remains outside that scroll area. Existing profile separation, saved toolbar visibility and map-focus behavior are unchanged.

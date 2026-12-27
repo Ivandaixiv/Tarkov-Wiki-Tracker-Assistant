@@ -145,3 +145,7 @@ Estimates use latest low flea prices: output quantity times price minus consumed
 The reduced validated craft-prices.json cache is beside profiles.json, separate from player progress and exported backups. Failed refreshes retain the old snapshot, with a visible error and snapshot timestamp. Each helper request has a 25-second timeout (up to six sequential requests per batch). scripts/fetch-crafts.ps1 is embedded at compile time; Windows PowerShell runs hidden on one temporary worker. No new dependencies. GraphQL is retired; use the JSON API.
 
 Verification: Rust calculation/error-retention tests and scripts/test-crafts.ps1 fixture coverage verify quantities, reusable tools and missing prices. Live helper smoke test returned 146 recipes per mode at implementation time; this count will change. Native visual inspection, resource benchmarking and in-game price verification remain manual.
+
+## Simplified navigation (v0.1.9)
+
+The bottom-right toolbar is one text-only row: Home, Profile, Missions, Guide, Search, Map, Settings, followed by a drawn downward hide arrow. Guide is a dropdown containing Hideout, Ammo & headsets and Crafts; there is no standalone Field Guide page/message. A drawn upward arrow restores the hidden toolbar. Arrows use painter geometry instead of font glyphs, with no square button frame. At narrow widths or large text the row scrolls horizontally instead of wrapping; the hide arrow remains outside that scroll area. Existing profile separation, saved toolbar visibility and map-focus behavior are unchanged.

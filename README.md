@@ -10,7 +10,7 @@ Run target/release/tarkov-tracker.exe after building, or unzip a verified portab
 - Open maps and saved-route planning from the bottom-right tools bar or a mission Map action. There is no Maps navbar tab. Wheel zoom, panning, route editing, and session-only sizing remain available.
 - Select a mission row to focus its objectives; other mission names remain in the left column. Toggle Active to pin/unpin and Complete to move into/out of Completed. With neither selected the mission has no status label. Mission definitions are read-only and there is no mission New entry form.
 - Hideout construction shows fixed-size station cards with internal scrolling. Checkbox icons have dedicated space and labels wrap inside the viewport. Fully finished stations move to Completed with Max level and undo controls.
-- The bottom-right gear opens Settings, including appearance, update checks, saved status/location, backup paths, export, restore, and save-error recovery. Hide bar is centered between map and gear controls; Show tools restores it. Visibility is saved and included in backups.
+- The bottom-right gear opens Settings, including appearance, update checks, saved status/location, backup paths, export, restore, and save-error recovery. Hide bar is centered between Home, map, and gear controls; Show tools restores it. Visibility is saved and included in backups.
 - Completed items are green and Active/pinned missions are red. Unmarked missions are neutral; no Planned option is displayed.
 
 The dated wiki snapshot contains 536 missions and 69 Hideout levels (27 modules). It excludes separate story chapters and dynamically assigned daily/weekly tasks. Optional, event, edition-specific, and alternative requirements remain visible; check their applicability in game. Completion is manual and does not enforce in-game unlock conditions.
@@ -69,10 +69,10 @@ The current app stays open if checking, downloading, verification, or helper sta
 For publishing, match Cargo.toml's app version and the release tag (vMAJOR.MINOR.PATCH). Build ZIPs with the package script so release.json includes the app version and executable digest. Attach one Windows ZIP named tarkov-field-log-windows*.zip to the stable release; when multiple Windows ZIPs exist, the canonical tarkov-field-log-windows.zip is required. Source-code archives are not installable update assets. Private repositories and prereleases are not supported.
 
 ~~~powershell
-powershell -NoProfile -File scripts/package.ps1 -ArchiveName tarkov-field-log-windows-v0.1.5.zip
+powershell -NoProfile -File scripts/package.ps1 -ArchiveName tarkov-field-log-windows-v0.1.6.zip
 ~~~
 
-Publish that ZIP as v0.1.5. Older binaries without an updater need a manual installation once; later properly packaged releases can be installed after confirmation. The app refuses downgrades. Manual full-app restart/upgrade verification on a separate Windows installation remains pending.
+Publish that ZIP as v0.1.6. Older binaries without an updater need a manual installation once; later properly packaged releases can be installed after confirmation. The app refuses downgrades. Manual full-app restart/upgrade verification on a separate Windows installation remains pending.
 
 ## Trader portraits
 Eleven wiki-sourced trader portraits are embedded locally as PNGs capped at 160 pixels per axis (about 315 KB encoded in total). Textures are cached on first use; there are no runtime portrait downloads. Decoded portrait pixels are bounded to about 1.1 MiB plus GPU copies for the entire set. See [portrait sources and refresh instructions](data/traders/ATTRIBUTION.md).
@@ -88,3 +88,10 @@ Personal notes and extra-requirement editors are removed from mission/constructi
 Navigation, mission focus, Settings, styling, and persistence now have separate responsibilities. Immutable mission text and tier/alphabetical order are cached; live status grouping does not rebuild these caches. Trader rows are virtualized, off-screen construction details are skipped, and ammo base ordering/caliber search results are reused. Appearance styles are reapplied only after preference changes.
 
 Rapid edits are coalesced into a save after 250 ms of inactivity. Closing the app or preparing an approved update forces pending progress to disk first. Failed writes stop retrying on every frame, open Settings for recovery, and keep the app open until progress is saved. Toolbar changes cannot overwrite profile data blocked for recovery. No new dependencies were added. These are verified implementation improvements; gameplay CPU/memory benchmarking and native visual review remain pending.
+
+## Profiles, grouped contacts, and visual hierarchy (v0.1.6)
+Profile and Search are navbar controls. Profile opens a menu for switching the current PvE/PvP session. The app starts in PvP by default; choose a different Startup profile in Settings to change what opens next launch. Both profiles retain their progress and routes. The startup choice is independent of a temporary navbar switch. Old saves receive the PvP default; unavailable profile choices fall back safely.
+
+Home in the bottom-right tools bar returns to the top of the trader menu and clears the current search. That menu is separated into Traders (the regular menu traders, including Ref) and Others (in-world contacts such as Lightkeeper and BTR Driver, plus custom contacts). Missions remain available in both groups.
+
+Tier headers are clickable. Collapsing a tier hides its list rows while leaving the focused objectives available. Pinned/open/completed tier groups collapse independently within the current contact/profile view. Alphabetical mode ignores tier collapse and shows all matching missions. Mission rows and the objective area now use neutral gray surfaces, with subtle borders, rounded corners, and small static shadows. Status colors remain accents; the whole mission area is no longer blue.

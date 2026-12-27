@@ -60,3 +60,10 @@ Remove Maps and Settings from the top navbar. Put Search at the top right, hidde
 Selecting a trader shows lightweight mission rows on the left and one objective focus panel on the right. Active/pinned missions precede default missions, completed items have their own expandable section, and tier headings are used only in tier sorting. Alphabetical sorting keeps status grouping while removing tier headings. There is no Planned action and no mission creation/editor form. Active and Complete are toggles; turning either off returns to the default state.
 
 Save/backup controls belong in Settings, with only genuine failures surfacing outside it. List virtualization, bounded row heights and truncated names prevent overlapping mission rows; the focus area keeps full titles and objectives readable.
+
+## Neutral depth and profile navigation
+Use a slightly lifted gray surface per mission row and focus area. Avoid a blue wash over the whole mission section. Distinguish background, panel, hover and selected layers with small luminance steps, thin borders and quiet static shadows. Retain green/red as status accents and do not introduce distracting motion.
+
+Profile is a navbar menu; Search belongs alongside navigation. Settings exposes a Startup profile choice, defaulting to PvP, with clear next-launch wording. Home in the bottom-right bar returns to the contact menu. That menu has separate Traders and Others headings. Keep hide centered under the three quick-action icons.
+
+Tier headers show expansion arrows and are clickable at the full row width. Collapse affects only that status section/tier and does not dismiss the objective focus. Alphabetical mode has no tier folding. Collapse is session-local, while startup profile and toolbar visibility are user preferences.

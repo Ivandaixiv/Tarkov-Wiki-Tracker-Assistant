@@ -66,6 +66,7 @@ impl Tracker {
         } else {
             (State::default(), false, "Ready.".into())
         };
+        state.apply_startup_profile();
         let added = if blocked {
             0
         } else {
@@ -125,30 +126,33 @@ impl Tracker {
         self.search
             .prepare(ctx, self.page == Page::Missions, !self.maps.is_visible());
         egui::TopBottomPanel::top("header").show(ctx, |ui| {
-            ui.horizontal(|ui| {
-                ui.heading("TARKOV / FIELD LOG");
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    if ui.button("Search").clicked() {
-                        self.search.open();
-                    }
-                });
-            });
+            ui.heading("TARKOV / FIELD LOG");
             ui.horizontal_wrapped(|ui| {
                 ui.add_enabled_ui(!self.blocked, |ui| {
-                    for index in 0..self.state.profiles.len() {
-                        if ui
-                            .selectable_label(
-                                self.state.selected_profile == index,
-                                &self.state.profiles[index].name,
-                            )
-                            .clicked()
-                        {
-                            self.state.selected_profile = index;
-                            self.dirty = true;
-                        }
-                    }
+                    ui.menu_button(
+                        format!(
+                            "Profile: {}",
+                            self.state.profiles[self.state.selected_profile].name
+                        ),
+                        |ui| {
+                            for index in 0..self.state.profiles.len() {
+                                if ui
+                                    .selectable_label(
+                                        self.state.selected_profile == index,
+                                        &self.state.profiles[index].name,
+                                    )
+                                    .clicked()
+                                {
+                                    if self.state.selected_profile != index {
+                                        self.state.selected_profile = index;
+                                        self.dirty = true;
+                                    }
+                                    ui.close_menu();
+                                }
+                            }
+                        },
+                    );
                 });
-                ui.separator();
                 for (page, label) in [
                     (Page::Missions, "Missions"),
                     (Page::Hideout, "Hideout"),
@@ -161,6 +165,12 @@ impl Tracker {
                     {
                         self.navigate(ctx, page);
                     }
+                }
+                if ui
+                    .add(egui::Button::new("Search").selected(self.search.visible))
+                    .clicked()
+                {
+                    self.search.open();
                 }
             });
             if !self.maps.is_visible() {
@@ -218,6 +228,25 @@ impl Tracker {
                     ui.separator();
                 }
                 ui.add_enabled_ui(!self.blocked, |ui| {
+                    if matches("profile pvp pve default startup configuration") {
+                        ui.horizontal(|ui| {
+                            ui.label("Startup profile");
+                            egui::ComboBox::from_id_salt("startup_profile")
+                                .selected_text(&self.state.settings.startup_profile)
+                                .show_ui(ui, |ui| {
+                                    for profile in &self.state.profiles {
+                                        self.dirty |= ui
+                                            .selectable_value(
+                                                &mut self.state.settings.startup_profile,
+                                                profile.name.clone(),
+                                                &profile.name,
+                                            )
+                                            .changed();
+                                    }
+                                });
+                        });
+                        ui.small("Applies next launch. Use Profile in the navbar to switch now.");
+                    }
                     if matches("appearance light dark theme") {
                         ui.horizontal(|ui| {
                             ui.label("Appearance");
@@ -467,6 +496,13 @@ impl eframe::App for Tracker {
         self.maps.set_access_rect(actions.map_rect);
         if actions.map {
             self.maps.toggle();
+        }
+        if actions.home {
+            self.maps.minimize();
+            self.mission_view.home();
+            self.search.reset(ctx);
+            self.navigate(ctx, Page::Missions);
+            ctx.request_repaint();
         }
         if actions.settings {
             self.maps.minimize();

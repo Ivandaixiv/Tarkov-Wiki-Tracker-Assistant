@@ -31,3 +31,5 @@ After completing each feature, include copyable Git commands in the report. Prov
 GitHub update checks are the scoped exception to offline runtime behavior. Run one metadata-only check per launch, with confirmation before download/install, and keep manual checking in Settings. Do not schedule recurring checks. Match Cargo.toml version, stable release tag, and the package script's release.json manifest. Verify downloads and preserve rollback; never change profile files in updater helpers. Run scripts/test-update.ps1 (also included in the check script) after updater changes. Do not publish a release without authorization.
 
 Keep search hidden until requested; only mission browsing auto-routes unclaimed typing. Store tools-bar visibility in Settings. Coalesce progress saves, force them before close/restart, and never repeatedly retry failed writes on redraw.
+
+Use the saved startup-profile preference (PvP default) on launch without altering either profile's progress. Tier collapse is transient per contact/profile; Home returns to the grouped Traders/Others menu. Keep mission surfaces neutral with restrained status accents and static depth.

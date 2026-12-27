@@ -31,8 +31,11 @@ impl Search {
             focused.is_some_and(|id| egui::text_edit::TextEditState::load(ctx, id).is_some());
         let shortcut =
             ctx.input_mut(|input| input.consume_key(egui::Modifiers::COMMAND, egui::Key::F));
-        let typing=allow_typing&&!editing&&ctx.input(|input|!input.pointer.any_pressed()&&input.events.iter().any(|event|matches!(event,egui::Event::Text(text)|egui::Event::Paste(text) if text.chars().any(|c|!c.is_control()&&!c.is_whitespace()))));
+        let typing=allow_typing&&!editing&&!ctx.memory(|memory|memory.any_popup_open())&&ctx.input(|input|!input.pointer.any_pressed()&&input.events.iter().any(|event|matches!(event,egui::Event::Text(text)|egui::Event::Paste(text) if text.chars().any(|c|!c.is_control()&&!c.is_whitespace()))));
         if shortcut || typing {
+            if shortcut {
+                ctx.memory_mut(|memory| memory.close_popup());
+            }
             self.open();
         }
         if self.visible

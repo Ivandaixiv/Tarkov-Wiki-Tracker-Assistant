@@ -89,7 +89,16 @@ fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
                 (Status::Complete, "Complete"),
             ] {
                 if ui
-                    .add(egui::Button::new(label).selected(entry.status == flag))
+                    .add(
+                        egui::Button::new(egui::RichText::new(label).color(
+                            if entry.status == flag {
+                                crate::theme::status_text(flag, ui.visuals().dark_mode)
+                            } else {
+                                ui.visuals().text_color()
+                            },
+                        ))
+                        .selected(entry.status == flag),
+                    )
                     .on_hover_text(if flag == Status::Active {
                         "Pin/unpin this mission at the top"
                     } else {
@@ -375,6 +384,9 @@ pub struct MissionView {
     active_page: usize,
     completed_page: usize,
     show_completed: bool,
+    collapsed_tiers: std::collections::BTreeSet<TierKey>,
+    collapse_scope: Option<(String, Option<String>)>,
+    reset_menu_scroll: bool,
     query: String,
     index: Option<std::sync::Arc<MissionIndex>>,
     matches: std::sync::Arc<Vec<bool>>,
@@ -382,6 +394,16 @@ pub struct MissionView {
     order_key: Option<(bool, Option<String>, model::MissionSort)>,
 }
 impl MissionView {
+    pub fn home(&mut self) {
+        self.all = false;
+        self.trader = None;
+        self.focused = None;
+        self.page = 0;
+        self.active_page = 0;
+        self.completed_page = 0;
+        self.show_completed = false;
+        self.reset_menu_scroll = true;
+    }
     pub fn invalidate(&mut self) {
         self.index = None;
         self.order_key = None;
@@ -411,6 +433,11 @@ impl MissionView {
             self.trader = None;
             self.focused = None;
             self.order_key = None;
+        }
+        let scope = (profile.name.clone(), self.trader.clone());
+        if self.collapse_scope.as_ref() != Some(&scope) {
+            self.collapsed_tiers.clear();
+            self.collapse_scope = Some(scope);
         }
         if self.query != query || self.matches.len() != index.len {
             self.query = query.into();
@@ -598,6 +625,20 @@ fn missions(
     }
     split_missions(ui, profile, &groups, dirty, view, maps);
 }
+fn is_regular_trader(name: &str) -> bool {
+    matches!(
+        name,
+        "Prapor"
+            | "Therapist"
+            | "Fence"
+            | "Skier"
+            | "Peacekeeper"
+            | "Mechanic"
+            | "Ragman"
+            | "Jaeger"
+            | "Ref"
+    )
+}
 fn trader_cards(ui: &mut egui::Ui, profile: &Profile, view: &mut MissionView) {
     let index = view.index.as_ref().unwrap().clone();
     let matches = view.matches.clone();
@@ -609,21 +650,32 @@ fn trader_cards(ui: &mut egui::Ui, profile: &Profile, view: &mut MissionView) {
         1
     };
     let width = (ui.available_width() - 16.0 * (columns - 1) as f32) / columns as f32;
-    egui::ScrollArea::vertical()
+    let mut scroll = egui::ScrollArea::vertical()
         .auto_shrink([false, false])
-        .id_salt("trader_menu_scroll")
-        .show(ui, |ui| {
-            egui::Grid::new("trader_cards")
+        .id_salt("trader_menu_scroll");
+    if std::mem::take(&mut view.reset_menu_scroll) {
+        scroll = scroll.vertical_scroll_offset(0.0);
+    }
+    scroll.show(ui, |ui| {
+        for (regular, heading) in [(true, "Traders"), (false, "Others")] {
+            let groups: Vec<_> = index
+                .traders
+                .iter()
+                .filter(|(name, indices)| {
+                    is_regular_trader(name) == regular && indices.iter().any(|i| matches[*i])
+                })
+                .collect();
+            if groups.is_empty() {
+                continue;
+            }
+            ui.heading(heading);
+            egui::Grid::new(("contact_cards", regular))
                 .num_columns(columns)
                 .spacing([16.0, 16.0])
                 .show(ui, |ui| {
-                    let mut count = 0;
-                    for (trader, indices) in &index.traders {
+                    for (count, (trader, indices)) in groups.iter().enumerate() {
                         let total = indices.iter().filter(|i| matches[**i]).count();
-                        if total == 0 {
-                            continue;
-                        }
-                        let completed = indices
+                        let done = indices
                             .iter()
                             .filter(|i| {
                                 matches[**i] && profile.entries[**i].status == Status::Complete
@@ -642,60 +694,92 @@ fn trader_cards(ui: &mut egui::Ui, profile: &Profile, view: &mut MissionView) {
                         } else {
                             Status::Unmarked
                         };
-                        let label = format!("{}\n{} / {} complete", trader, completed, total);
+                        let label = format!("{}\n{} / {} complete", trader, done, total);
                         let button = if let Some(image) = view.portraits.image(ui.ctx(), trader) {
                             egui::Button::image_and_text(image, label)
                         } else {
                             egui::Button::new(label)
                         };
-                        if ui
-                            .add_sized(
-                                [width, 110.0],
-                                button
-                                    .fill(crate::theme::status_fill(status, ui.visuals().dark_mode))
-                                    .stroke(crate::theme::status_stroke(
-                                        status,
-                                        ui.visuals().dark_mode,
-                                    ))
-                                    .wrap(),
-                            )
+                        let response = egui::Frame::none()
+                            .shadow(crate::theme::card_shadow(ui.visuals().dark_mode))
+                            .show(ui, |ui| {
+                                ui.add_sized(
+                                    [width, 110.0],
+                                    button
+                                        .fill(crate::theme::status_fill(
+                                            status,
+                                            ui.visuals().dark_mode,
+                                        ))
+                                        .stroke(crate::theme::status_stroke(
+                                            status,
+                                            ui.visuals().dark_mode,
+                                        ))
+                                        .wrap(),
+                                )
+                            })
+                            .inner;
+                        if response
                             .on_hover_text(format!(
                                 "Open missions · {}",
                                 crate::traders::TraderPortraits::source(trader)
-                                    .unwrap_or("Custom trader")
+                                    .unwrap_or("Custom contact")
                             ))
                             .clicked()
                         {
-                            view.trader = Some(trader.clone());
-                            ui.ctx().request_repaint();
+                            view.trader = Some((*trader).clone());
                             view.focused = None;
+                            ui.ctx().request_repaint();
                         }
-                        count += 1;
-                        if count % columns == 0 {
+                        if (count + 1) % columns == 0 {
                             ui.end_row();
                         }
                     }
                 });
-        });
+            ui.add_space(12.0);
+        }
+    });
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+enum TierSection {
+    Pinned,
+    Open,
+    Completed,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+struct TierKey {
+    section: TierSection,
+    tier: Option<u32>,
 }
 #[derive(Debug)]
 enum MissionRow {
     Header(String),
+    Tier(TierKey, String),
     Mission(usize),
     Completed(usize),
 }
-fn append_tiers(rows: &mut Vec<MissionRow>, profile: &Profile, indices: &[usize], tiers: bool) {
+fn append_tiers(
+    rows: &mut Vec<MissionRow>,
+    profile: &Profile,
+    indices: &[usize],
+    section: TierSection,
+    collapsed: &std::collections::BTreeSet<TierKey>,
+    tiers: bool,
+) {
     let mut previous = None;
     for &index in indices {
         let tier = profile.entries[index].tier;
+        let key = TierKey { section, tier };
         if tiers && previous != Some(tier) {
-            rows.push(MissionRow::Header(
-                tier.map(|t| format!("Tier {t}"))
+            rows.push(MissionRow::Tier(
+                key,
+                tier.map(|tier| format!("Tier {tier}"))
                     .unwrap_or_else(|| "Tier unspecified".into()),
             ));
             previous = Some(tier);
         }
-        rows.push(MissionRow::Mission(index));
+        if !tiers || !collapsed.contains(&key) {
+            rows.push(MissionRow::Mission(index));
+        }
     }
 }
 fn navigation_rows(
@@ -703,6 +787,7 @@ fn navigation_rows(
     groups: &Sections,
     sort: model::MissionSort,
     show_completed: bool,
+    collapsed: &std::collections::BTreeSet<TierKey>,
 ) -> Vec<MissionRow> {
     let mut rows = Vec::new();
     let tiers = sort == model::MissionSort::Unlock;
@@ -711,17 +796,38 @@ fn navigation_rows(
             "Active · pinned ({})",
             groups.active.len()
         )));
-        append_tiers(&mut rows, profile, &groups.active, tiers);
+        append_tiers(
+            &mut rows,
+            profile,
+            &groups.active,
+            TierSection::Pinned,
+            collapsed,
+            tiers,
+        );
     }
     if !groups.pending.is_empty() {
         if !tiers {
             rows.push(MissionRow::Header("Missions".into()));
         }
-        append_tiers(&mut rows, profile, &groups.pending, tiers);
+        append_tiers(
+            &mut rows,
+            profile,
+            &groups.pending,
+            TierSection::Open,
+            collapsed,
+            tiers,
+        );
     }
     rows.push(MissionRow::Completed(groups.completed.len()));
     if show_completed {
-        append_tiers(&mut rows, profile, &groups.completed, tiers);
+        append_tiers(
+            &mut rows,
+            profile,
+            &groups.completed,
+            TierSection::Completed,
+            collapsed,
+            tiers,
+        );
     }
     rows
 }
@@ -733,7 +839,13 @@ fn split_missions(
     view: &mut MissionView,
     maps: &mut crate::map_viewer::MapViewer,
 ) {
-    let rows = navigation_rows(profile, groups, view.sort, view.show_completed);
+    let rows = navigation_rows(
+        profile,
+        groups,
+        view.sort,
+        view.show_completed,
+        &view.collapsed_tiers,
+    );
     let width = ui.available_width();
     let sidebar = (width * 0.36).clamp(220.0, 420.0);
     let height = ui
@@ -764,6 +876,32 @@ fn split_missions(
                                             .truncate(),
                                     );
                                 }
+                                MissionRow::Tier(key, title) => {
+                                    if ui
+                                        .add_sized(
+                                            [ui.available_width(), row_height],
+                                            egui::Button::new(
+                                                egui::RichText::new(format!(
+                                                    "{} {}",
+                                                    if view.collapsed_tiers.contains(key) {
+                                                        "▸"
+                                                    } else {
+                                                        "▾"
+                                                    },
+                                                    title
+                                                ))
+                                                .strong(),
+                                            )
+                                            .frame(false),
+                                        )
+                                        .clicked()
+                                    {
+                                        if !view.collapsed_tiers.remove(key) {
+                                            view.collapsed_tiers.insert(*key);
+                                        }
+                                        ui.ctx().request_repaint();
+                                    }
+                                }
                                 MissionRow::Completed(count) => {
                                     if ui
                                         .add_sized(
@@ -785,6 +923,15 @@ fn split_missions(
                                         Status::Complete => format!("✓ {}", entry.title),
                                         Status::Unmarked => entry.title.clone(),
                                     };
+                                    let row_rect = egui::Rect::from_min_size(
+                                        ui.available_rect_before_wrap().min,
+                                        egui::vec2(ui.available_width(), row_height),
+                                    );
+                                    ui.painter().rect_filled(
+                                        row_rect,
+                                        4.0,
+                                        crate::theme::mission_surface(ui.visuals().dark_mode),
+                                    );
                                     let response = ui
                                         .push_id(entry.id, |ui| {
                                             ui.add_sized(
@@ -833,10 +980,9 @@ fn split_missions(
                     let before = profile.entries[index].status;
                     let entry = &mut profile.entries[index];
                     egui::Frame::group(ui.style())
-                        .fill(crate::theme::status_fill(
-                            entry.status,
-                            ui.visuals().dark_mode,
-                        ))
+                        .rounding(8.0)
+                        .shadow(crate::theme::card_shadow(ui.visuals().dark_mode))
+                        .fill(crate::theme::mission_surface(ui.visuals().dark_mode))
                         .stroke(crate::theme::status_stroke(
                             entry.status,
                             ui.visuals().dark_mode,
@@ -1191,17 +1337,28 @@ mod tests {
         let groups = sections(&profile, &reused);
         assert_eq!(groups.active, vec![0]);
         assert_eq!(groups.completed, vec![2]);
-        let rows = navigation_rows(&profile, &groups, model::MissionSort::Unlock, false);
+        let rows = navigation_rows(
+            &profile,
+            &groups,
+            model::MissionSort::Unlock,
+            false,
+            &Default::default(),
+        );
         assert!(matches!(&rows[0],MissionRow::Header(text) if text.contains("pinned")));
         assert!(rows
             .iter()
-            .any(|row| matches!(row,MissionRow::Header(text) if text=="Tier 1")));
+            .any(|row| matches!(row,MissionRow::Tier(_,text) if text=="Tier 1")));
         assert!(!rows.iter().any(|row| matches!(row, MissionRow::Mission(2))));
-        let alphabetical =
-            navigation_rows(&profile, &groups, model::MissionSort::Alphabetical, true);
+        let alphabetical = navigation_rows(
+            &profile,
+            &groups,
+            model::MissionSort::Alphabetical,
+            true,
+            &Default::default(),
+        );
         assert!(!alphabetical
             .iter()
-            .any(|row| matches!(row,MissionRow::Header(text) if text.starts_with("Tier "))));
+            .any(|row| matches!(row,MissionRow::Tier(_,text) if text.starts_with("Tier "))));
         assert!(alphabetical
             .iter()
             .any(|row| matches!(row, MissionRow::Mission(2))));
@@ -1315,6 +1472,136 @@ mod tests {
         assert!(visible("Initial mission"));
         assert!(visible("Other mission"));
         assert!(visible("Other objective"));
+        assert!(!dirty);
+    }
+    #[test]
+    fn tier_collapse_hides_only_that_group_and_alphabetical_still_shows_every_mission() {
+        let mut profile = crate::model::State::default().profiles.remove(0);
+        for (name, tier) in [("One", 1), ("Two", 2)] {
+            profile.add_entry(Kind::Mission, name).unwrap();
+            profile.entries.last_mut().unwrap().tier = Some(tier);
+        }
+        let groups = sections(&profile, &[0, 1]);
+        let mut collapsed = std::collections::BTreeSet::new();
+        collapsed.insert(TierKey {
+            section: TierSection::Open,
+            tier: Some(1),
+        });
+        let rows = navigation_rows(
+            &profile,
+            &groups,
+            model::MissionSort::Unlock,
+            false,
+            &collapsed,
+        );
+        assert!(rows
+            .iter()
+            .any(|row| matches!(row,MissionRow::Tier(key,_) if key.tier==Some(1))));
+        assert!(!rows.iter().any(|row| matches!(row, MissionRow::Mission(0))));
+        assert!(rows.iter().any(|row| matches!(row, MissionRow::Mission(1))));
+        let alphabetical = navigation_rows(
+            &profile,
+            &groups,
+            model::MissionSort::Alphabetical,
+            false,
+            &collapsed,
+        );
+        assert_eq!(
+            alphabetical
+                .iter()
+                .filter(|row| matches!(row, MissionRow::Mission(_)))
+                .count(),
+            2
+        );
+        assert!(is_regular_trader("Prapor"));
+        assert!(is_regular_trader("Ref"));
+        assert!(!is_regular_trader("BTR Driver"));
+        assert!(!is_regular_trader("Lightkeeper"));
+    }
+    #[test]
+    fn home_resets_to_contact_menu_without_discarding_the_metadata_cache() {
+        let profile = crate::model::State::default().profiles.remove(0);
+        let mut view = MissionView::default();
+        view.prepare(&profile, "");
+        let index = view.index.as_ref().unwrap().clone();
+        view.all = true;
+        view.trader = Some("Ragman".into());
+        view.focused = Some(2);
+        view.home();
+        assert!(
+            !view.all && view.trader.is_none() && view.focused.is_none() && view.reset_menu_scroll
+        );
+        assert!(std::sync::Arc::ptr_eq(&index, view.index.as_ref().unwrap()));
+    }
+    #[test]
+    fn clicking_a_tier_header_collapses_its_mission_rows() {
+        let mut profile = crate::model::State::default().profiles.remove(0);
+        for (name, tier) in [("Tier one mission", 1), ("Tier two mission", 2)] {
+            profile.add_entry(Kind::Mission, name).unwrap();
+            profile.entries.last_mut().unwrap().tier = Some(tier);
+        }
+        let ctx = egui::Context::default();
+        let mut view = MissionView {
+            trader: Some("Custom missions".into()),
+            ..Default::default()
+        };
+        let mut maps = crate::map_viewer::MapViewer::default();
+        let mut dirty = false;
+        let mut draw = |events: Vec<egui::Event>, view: &mut MissionView| {
+            ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1080.0, 760.0),
+                    )),
+                    events,
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| {
+                        missions(ui, &mut profile, "", &mut dirty, view, &mut maps)
+                    });
+                },
+            )
+        };
+        draw(vec![], &mut view);
+        let output = draw(vec![], &mut view);
+        let point = output
+            .shapes
+            .iter()
+            .find_map(|shape| match &shape.shape {
+                egui::epaint::Shape::Text(text) if text.galley.text() == "▾ Tier 1" => {
+                    Some(text.pos + egui::vec2(4.0, 4.0))
+                }
+                _ => None,
+            })
+            .expect("tier header");
+        draw(
+            vec![
+                egui::Event::PointerMoved(point),
+                egui::Event::PointerButton {
+                    pos: point,
+                    button: egui::PointerButton::Primary,
+                    pressed: true,
+                    modifiers: Default::default(),
+                },
+            ],
+            &mut view,
+        );
+        draw(
+            vec![egui::Event::PointerButton {
+                pos: point,
+                button: egui::PointerButton::Primary,
+                pressed: false,
+                modifiers: Default::default(),
+            }],
+            &mut view,
+        );
+        assert!(view.collapsed_tiers.contains(&TierKey {
+            section: TierSection::Open,
+            tier: Some(1)
+        }));
+        assert!(view.focused.is_some());
         assert!(!dirty);
     }
 }

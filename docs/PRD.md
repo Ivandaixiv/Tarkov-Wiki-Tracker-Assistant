@@ -55,3 +55,8 @@ Mission definitions remain read-only. Trader selection opens a persistent left m
 Hide search until Ctrl+F, the top-right control, or unclaimed mission-browsing typing. Move Settings/save/backup controls out of normal navigation/footer and into Settings reached from a bottom-right toolbar. The bar must be hideable/restorable with persisted preference.
 
 Avoid repeated immutable normalization/sorting, rendering off-screen controls, per-frame style replacement and per-input full-file writes. Coalesce edits and flush before close/restart. Failed saves must not become a busy I/O loop or permit progress loss. Do not add dependencies for this cleanup.
+
+## Profile and contact navigation increment
+Make tier groups collapsible without breaking pinned/completed grouping or virtualized navigation. Keep alphabetical mode independent from tier folding. Use neutral mission surfaces with restrained depth and retain readable status meaning.
+
+PvP is the startup default, configurable in Settings; the navbar Profile menu switches the active session separately. Preserve independent PvE/PvP data. Home must return to the grouped contact menu with search cleared. Separate regular Traders from other NPC contacts rather than dropping their missions.

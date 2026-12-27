@@ -6,6 +6,9 @@ pub enum MissionSort {
     Unlock,
     Alphabetical,
 }
+fn default_startup_profile() -> String {
+    "PvP".into()
+}
 fn default_wheel_sensitivity() -> f32 {
     1.0
 }
@@ -14,6 +17,8 @@ pub const SCHEMA_VERSION: u32 = 1;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Settings {
+    #[serde(default = "default_startup_profile")]
+    pub startup_profile: String,
     #[serde(default)]
     pub toolbar_hidden: bool,
     #[serde(default = "default_wheel_sensitivity")]
@@ -26,6 +31,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
+            startup_profile: default_startup_profile(),
             toolbar_hidden: false,
             wheel_sensitivity: 1.0,
             mission_sort: MissionSort::Unlock,
@@ -117,7 +123,7 @@ impl Default for State {
         Self {
             settings: Settings::default(),
             schema_version: SCHEMA_VERSION,
-            selected_profile: 0,
+            selected_profile: 1,
             profiles: ["PvE", "PvP"]
                 .into_iter()
                 .map(|name| Profile {
@@ -132,7 +138,26 @@ impl Default for State {
 }
 
 impl State {
+    pub fn apply_startup_profile(&mut self) {
+        self.selected_profile = self
+            .profiles
+            .iter()
+            .position(|profile| {
+                profile
+                    .name
+                    .eq_ignore_ascii_case(&self.settings.startup_profile)
+            })
+            .or_else(|| {
+                self.profiles
+                    .iter()
+                    .position(|profile| profile.name.eq_ignore_ascii_case("PvP"))
+            })
+            .unwrap_or(0);
+    }
     pub fn validate(&self) -> Result<(), String> {
+        if self.settings.startup_profile.trim().is_empty() {
+            return Err("Startup profile cannot be empty.".into());
+        }
         if !self.settings.text_size.is_finite() || !(12.0..=26.0).contains(&self.settings.text_size)
         {
             return Err("Text size must be between 12 and 26.".into());
@@ -680,5 +705,35 @@ mod workspace_tests {
                 .settings
                 .toolbar_hidden
         );
+    }
+}
+
+#[cfg(test)]
+mod profile_default_tests {
+    use super::*;
+    #[test]
+    fn pvp_is_the_default_and_saved_startup_choice_overrides_last_selection() {
+        let mut state = State::default();
+        assert_eq!(state.profiles[state.selected_profile].name, "PvP");
+        state.selected_profile = 0;
+        state.apply_startup_profile();
+        assert_eq!(state.selected_profile, 1);
+        state.settings.startup_profile = "PvE".into();
+        state.selected_profile = 1;
+        let mut restored: State =
+            serde_json::from_str(&serde_json::to_string(&state).unwrap()).unwrap();
+        restored.apply_startup_profile();
+        assert_eq!(restored.selected_profile, 0);
+        let mut old = serde_json::to_value(&state).unwrap();
+        old["settings"]
+            .as_object_mut()
+            .unwrap()
+            .remove("startup_profile");
+        let mut legacy: State = serde_json::from_value(old).unwrap();
+        legacy.apply_startup_profile();
+        assert_eq!(legacy.selected_profile, 1);
+        legacy.profiles.truncate(1);
+        legacy.apply_startup_profile();
+        assert_eq!(legacy.selected_profile, 0);
     }
 }

@@ -1,5 +1,19 @@
 use eframe::egui;
-
+pub fn mission_surface(dark: bool) -> egui::Color32 {
+    if dark {
+        egui::Color32::from_rgb(45, 48, 54)
+    } else {
+        egui::Color32::from_rgb(247, 248, 250)
+    }
+}
+pub fn card_shadow(dark: bool) -> egui::epaint::Shadow {
+    egui::epaint::Shadow {
+        offset: egui::vec2(0.0, 2.0),
+        blur: 6.0,
+        spread: 0.0,
+        color: egui::Color32::from_black_alpha(if dark { 58 } else { 24 }),
+    }
+}
 pub fn visuals(dark: bool) -> egui::Visuals {
     let mut visuals = if dark {
         egui::Visuals::dark()
@@ -7,20 +21,28 @@ pub fn visuals(dark: bool) -> egui::Visuals {
         egui::Visuals::light()
     };
     let (normal, hover, active, border, foreground) = if dark {
+        visuals.panel_fill = egui::Color32::from_rgb(23, 25, 29);
+        visuals.window_fill = egui::Color32::from_rgb(33, 36, 42);
+        visuals.extreme_bg_color = egui::Color32::from_rgb(17, 19, 23);
+        visuals.faint_bg_color = egui::Color32::from_rgb(39, 42, 48);
         (
-            egui::Color32::from_rgb(43, 64, 87),
-            egui::Color32::from_rgb(61, 89, 119),
-            egui::Color32::from_rgb(35, 97, 151),
-            egui::Color32::from_rgb(106, 138, 170),
-            egui::Color32::from_rgb(241, 246, 252),
+            egui::Color32::from_rgb(49, 53, 60),
+            egui::Color32::from_rgb(62, 67, 75),
+            egui::Color32::from_rgb(74, 80, 89),
+            egui::Color32::from_rgb(94, 101, 112),
+            egui::Color32::from_rgb(241, 244, 247),
         )
     } else {
+        visuals.panel_fill = egui::Color32::from_rgb(240, 242, 245);
+        visuals.window_fill = egui::Color32::from_rgb(251, 252, 253);
+        visuals.extreme_bg_color = egui::Color32::WHITE;
+        visuals.faint_bg_color = egui::Color32::from_rgb(233, 236, 240);
         (
-            egui::Color32::from_rgb(210, 226, 243),
-            egui::Color32::from_rgb(180, 207, 234),
-            egui::Color32::from_rgb(145, 185, 224),
-            egui::Color32::from_rgb(66, 103, 143),
-            egui::Color32::from_rgb(18, 38, 62),
+            egui::Color32::from_rgb(231, 234, 238),
+            egui::Color32::from_rgb(218, 223, 229),
+            egui::Color32::from_rgb(204, 212, 221),
+            egui::Color32::from_rgb(148, 157, 170),
+            egui::Color32::from_rgb(28, 35, 45),
         )
     };
     for (widget, fill) in [
@@ -35,9 +57,9 @@ pub fn visuals(dark: bool) -> egui::Visuals {
         widget.fg_stroke.color = foreground;
     }
     visuals.selection.bg_fill = active;
+    visuals.window_shadow = card_shadow(dark);
     visuals
 }
-
 pub fn status_fill(status: crate::model::Status, dark: bool) -> egui::Color32 {
     use crate::model::Status;
     match (status, dark) {
@@ -45,8 +67,7 @@ pub fn status_fill(status: crate::model::Status, dark: bool) -> egui::Color32 {
         (Status::Complete, false) => egui::Color32::from_rgb(221, 243, 230),
         (Status::Active, true) => egui::Color32::from_rgb(72, 32, 37),
         (Status::Active, false) => egui::Color32::from_rgb(253, 229, 231),
-        (Status::Unmarked, true) => egui::Color32::from_rgb(43, 64, 87),
-        (Status::Unmarked, false) => egui::Color32::from_rgb(210, 226, 243),
+        (Status::Unmarked, _) => mission_surface(dark),
     }
 }
 pub fn status_text(status: crate::model::Status, dark: bool) -> egui::Color32 {
@@ -56,14 +77,22 @@ pub fn status_text(status: crate::model::Status, dark: bool) -> egui::Color32 {
         (Status::Complete, false) => egui::Color32::from_rgb(26, 105, 58),
         (Status::Active, true) => egui::Color32::from_rgb(246, 144, 152),
         (Status::Active, false) => egui::Color32::from_rgb(153, 30, 46),
-        (Status::Unmarked, true) => egui::Color32::from_rgb(224, 233, 246),
-        (Status::Unmarked, false) => egui::Color32::from_rgb(28, 47, 73),
+        (Status::Unmarked, true) => egui::Color32::from_rgb(224, 229, 237),
+        (Status::Unmarked, false) => egui::Color32::from_rgb(35, 42, 53),
     }
 }
 pub fn status_stroke(status: crate::model::Status, dark: bool) -> egui::Stroke {
-    egui::Stroke::new(1.4_f32, status_text(status, dark))
+    let color = if status == crate::model::Status::Unmarked {
+        if dark {
+            egui::Color32::from_rgb(83, 89, 99)
+        } else {
+            egui::Color32::from_rgb(183, 190, 200)
+        }
+    } else {
+        status_text(status, dark).gamma_multiply(0.8)
+    };
+    egui::Stroke::new(1.0_f32, color)
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -75,6 +104,8 @@ mod tests {
             assert!(green.g() > green.r());
             assert!(red.r() > red.g());
             assert_ne!(green, red);
+            let gray = mission_surface(dark);
+            assert!((i32::from(gray.r()) - i32::from(gray.b())).abs() < 12);
         }
     }
 }

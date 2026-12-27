@@ -23,7 +23,7 @@ Do not install dependencies, publish, push, or deploy without authorization. Dep
 Commit Cargo.lock after the first authorized dependency resolution, then use locked builds for releases. Update relevant docs when behavior changes. Do not bloat these instructions.
 
 ## Map assets
-Keep maps offline, lazy-loaded, and bounded to one active texture. Regenerate assets only with explicit source review and preserve creator attribution. Map changes require decoding/dimension tests. Mission cards and the all-missions list must remain available with bounded pagination.
+Keep maps offline, lazy-loaded, and bounded to one active texture/decode. Minimize on loss of focus; keep map size and drafts session-only, and persist explicitly saved routes per profile using validated normalized coordinates. Regenerate assets only with explicit source review and preserve creator attribution. Map changes require decoding/dimension tests. Mission cards and the all-missions list must remain available with bounded pagination.
 
 After completing each feature, include copyable Git commands in the report. Providing commands does not authorize executing commits or pushes.
 

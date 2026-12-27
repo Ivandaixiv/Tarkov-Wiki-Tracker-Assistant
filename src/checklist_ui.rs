@@ -1,9 +1,11 @@
-use crate::model::{self, Entry, Kind, Profile, Requirement, Status};
+use crate::model::{self, Entry, Kind, Profile, Status};
 use eframe::egui;
 
 struct CheckboxRow {
     changed: bool,
+    #[cfg(test)]
     icon: egui::Rect,
+    #[cfg(test)]
     label: egui::Rect,
 }
 fn wrapped_checkbox(
@@ -12,77 +14,110 @@ fn wrapped_checkbox(
     text: &str,
     pending: Status,
 ) -> CheckboxRow {
-    let mut result = CheckboxRow {
-        changed: false,
-        icon: egui::Rect::NOTHING,
-        label: egui::Rect::NOTHING,
-    };
-    let width = ui.available_width();
-    ui.horizontal_top(|ui| {
-        ui.set_max_width(width);
-        let size = ui
-            .spacing()
-            .interact_size
-            .y
-            .max(ui.text_style_height(&egui::TextStyle::Body));
-        let response = ui.add_sized([size, size], egui::Checkbox::without_text(checked));
-        result.changed = response.changed();
-        result.icon = response.rect;
-        let status = if *checked { Status::Complete } else { pending };
-        let label = ui.add(
-            egui::Label::new(
-                egui::RichText::new(text)
-                    .color(crate::theme::status_text(status, ui.visuals().dark_mode)),
-            )
-            .wrap()
-            .sense(egui::Sense::click()),
-        );
-        if label.clicked() {
-            *checked = !*checked;
-            result.changed = true;
-        }
-        result.label = label.rect;
-        response.labelled_by(label.id);
+    let width = ui.available_width().max(60.0);
+    let pad = 5.0;
+    let icon_size = ui.spacing().icon_width.max(16.0);
+    let font = egui::TextStyle::Body.resolve(ui.style());
+    let galley = ui.fonts(|fonts| {
+        fonts.layout(
+            text.into(),
+            font.clone(),
+            egui::Color32::PLACEHOLDER,
+            (width - icon_size - 3.0 * pad - 8.0).max(20.0),
+        )
     });
-    result
+    let height = (galley.size().y + 2.0 * pad).max(ui.spacing().interact_size.y + 2.0 * pad);
+    let (rect, mut response) =
+        ui.allocate_exact_size(egui::vec2(width, height), egui::Sense::click());
+    if response.clicked() {
+        *checked = !*checked;
+        response.mark_changed();
+    }
+    response.widget_info(|| {
+        egui::WidgetInfo::selected(egui::WidgetType::Checkbox, ui.is_enabled(), *checked, text)
+    });
+    let icon = egui::Rect::from_min_size(
+        rect.min + egui::vec2(pad, pad + (font.size - icon_size).max(0.0) / 2.0),
+        egui::Vec2::splat(icon_size),
+    );
+    let label = egui::Rect::from_min_size(
+        egui::pos2(icon.right() + 8.0, rect.top() + pad),
+        galley.size(),
+    );
+    if ui.is_rect_visible(rect) {
+        let visuals = ui.style().interact(&response);
+        if ui.clip_rect().contains_rect(icon.expand(1.0)) {
+            ui.painter()
+                .rect(icon, 3.0, visuals.bg_fill, visuals.bg_stroke);
+            if *checked {
+                ui.painter().add(egui::Shape::line(
+                    vec![
+                        egui::pos2(icon.left() + 3.0, icon.center().y),
+                        egui::pos2(icon.center().x - 1.0, icon.bottom() - 3.0),
+                        egui::pos2(icon.right() - 2.0, icon.top() + 3.0),
+                    ],
+                    egui::Stroke::new(
+                        2.0_f32,
+                        crate::theme::status_text(Status::Complete, ui.visuals().dark_mode),
+                    ),
+                ));
+            }
+        }
+        ui.painter().galley(
+            label.min,
+            galley,
+            crate::theme::status_text(
+                if *checked { Status::Complete } else { pending },
+                ui.visuals().dark_mode,
+            ),
+        );
+    }
+    CheckboxRow {
+        changed: response.changed(),
+        #[cfg(test)]
+        icon,
+        #[cfg(test)]
+        label,
+    }
 }
 
 fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
-    ui.horizontal_wrapped(|ui| {
-        ui.label("Status");
-        for status in [Status::Planned, Status::Active, Status::Complete] {
-            *dirty |= ui
-                .selectable_value(
-                    &mut entry.status,
-                    status,
-                    egui::RichText::new(format!("{status:?}"))
-                        .color(crate::theme::status_text(status, ui.visuals().dark_mode)),
-                )
-                .changed();
-        }
-    });
-    ui.horizontal_wrapped(|ui| {
-        ui.label("Map / trader / station");
-        *dirty |= ui.text_edit_singleline(&mut entry.location).changed();
-    });
+    if entry.kind == Kind::Mission {
+        ui.horizontal_wrapped(|ui| {
+            ui.label("Status");
+            for status in [Status::Planned, Status::Active, Status::Complete] {
+                *dirty |= ui
+                    .selectable_value(
+                        &mut entry.status,
+                        status,
+                        egui::RichText::new(format!("{status:?}"))
+                            .color(crate::theme::status_text(status, ui.visuals().dark_mode)),
+                    )
+                    .changed();
+            }
+        });
+    }
+    if !entry.location.is_empty() {
+        ui.label(format!("Location: {}", entry.location));
+    }
     if !entry.source.is_empty() {
         ui.hyperlink_to("Wiki guide and source", &entry.source);
     }
-    let pending_status = if entry.kind == Kind::Construction || entry.status == Status::Active {
+    let pending = if entry.kind == Kind::Construction || entry.status == Status::Active {
         Status::Active
     } else {
         Status::Planned
     };
     for (index, objective) in entry.objectives.iter_mut().enumerate() {
         ui.push_id(("objective", index), |ui| {
-            ui.horizontal_wrapped(|ui| {
-                if let Some(quantity) = objective.quantity {
+            if let Some(quantity) = objective.quantity {
+                ui.horizontal_wrapped(|ui| {
                     ui.colored_label(
                         crate::theme::status_text(
                             if objective.complete {
                                 Status::Complete
                             } else {
-                                pending_status
+                                pending
                             },
                             ui.visuals().dark_mode,
                         ),
@@ -106,66 +141,19 @@ fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
                         *dirty = true;
                     }
                     ui.label(&objective.text);
-                } else {
-                    *dirty |= wrapped_checkbox(
-                        ui,
-                        &mut objective.complete,
-                        &objective.text,
-                        pending_status,
-                    )
-                    .changed;
-                }
-                if objective.found_in_raid {
-                    ui.label(
-                        egui::RichText::new("Found in raid")
-                            .small()
-                            .color(ui.visuals().weak_text_color()),
-                    )
-                    .on_hover_text("This objective explicitly requires items found in raid.");
-                }
-            });
+                });
+            } else {
+                *dirty |=
+                    wrapped_checkbox(ui, &mut objective.complete, &objective.text, pending).changed;
+            }
+            if objective.found_in_raid {
+                ui.label(
+                    egui::RichText::new("Found in raid")
+                        .small()
+                        .color(ui.visuals().weak_text_color()),
+                );
+            }
         });
-    }
-    ui.label("Personal guide notes");
-    *dirty |= ui.text_edit_multiline(&mut entry.notes).changed();
-    let mut remove = None;
-    for (index, item) in entry.requirements.iter_mut().enumerate() {
-        ui.push_id(index, |ui| {
-            ui.horizontal_wrapped(|ui| {
-                *dirty |= ui.text_edit_singleline(&mut item.item).changed();
-                ui.label("Have");
-                *dirty |= ui
-                    .add(egui::DragValue::new(&mut item.collected).range(0..=item.needed))
-                    .changed();
-                ui.label("Need");
-                *dirty |= ui
-                    .add(egui::DragValue::new(&mut item.needed).range(1..=99999))
-                    .changed();
-                if item.collected > item.needed {
-                    item.collected = item.needed;
-                    *dirty = true;
-                }
-                *dirty |= ui
-                    .checkbox(&mut item.found_in_raid, "Found in raid required")
-                    .changed();
-                if ui.small_button("Remove item").clicked() {
-                    remove = Some(index);
-                }
-            });
-        });
-    }
-    if let Some(index) = remove {
-        entry.requirements.remove(index);
-        *dirty = true;
-    }
-    if ui.button("+ Item requirement").clicked() {
-        entry.requirements.push(Requirement {
-            item: "New item".into(),
-            needed: 1,
-            collected: 0,
-            found_in_raid: false,
-        });
-        *dirty = true;
     }
 }
 
@@ -738,7 +726,7 @@ fn focus_panel(
                         ui.visuals().dark_mode,
                     ))
                     .show(ui, |ui| {
-                        ui.set_max_width((width - sidebar - 40.0).max(120.0));
+                        ui.set_width((width - sidebar - 40.0).max(120.0));
                         let entry = &mut profile.entries[index];
                         ui.heading(&entry.title);
                         ui.label(tier_label(entry));
@@ -986,5 +974,39 @@ mod tests {
                 });
             });
         }
+    }
+    #[test]
+    fn a_checkbox_at_a_scroll_boundary_is_not_painted_as_a_cut_off_square() {
+        let ctx = egui::Context::default();
+        ctx.style_mut(|style| {
+            for font in style.text_styles.values_mut() {
+                font.size = 26.0;
+            }
+        });
+        let output = ctx.run(
+            egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(
+                    egui::Pos2::ZERO,
+                    egui::vec2(760.0, 760.0),
+                )),
+                ..Default::default()
+            },
+            |ctx| {
+                egui::CentralPanel::default().show(ctx, |ui| {
+                    ui.set_clip_rect(egui::Rect::from_min_max(
+                        egui::pos2(0.0, 26.0),
+                        egui::pos2(760.0, 180.0),
+                    ));
+                    let mut checked = true;
+                    wrapped_checkbox(
+                        ui,
+                        &mut checked,
+                        "A long construction requirement at a partial scroll boundary",
+                        Status::Active,
+                    );
+                });
+            },
+        );
+        assert!(!output.shapes.iter().any(|shape|matches!(&shape.shape,egui::epaint::Shape::Rect(rect) if (rect.rect.width()-16.0).abs()<0.1&&(rect.rect.height()-16.0).abs()<0.1)),"Partial checkbox icons must be omitted rather than cut in half");
     }
 }

@@ -43,6 +43,8 @@ pub struct State {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Profile {
+    #[serde(default)]
+    pub routes: Vec<RoutePlan>,
     pub name: String,
     pub entries: Vec<Entry>,
     pub next_id: u64,
@@ -115,6 +117,7 @@ impl Default for State {
             profiles: ["PvE", "PvP"]
                 .into_iter()
                 .map(|name| Profile {
+                    routes: Vec::new(),
                     name: name.into(),
                     entries: Vec::new(),
                     next_id: 1,
@@ -144,6 +147,16 @@ impl State {
         for profile in &self.profiles {
             if profile.name.trim().is_empty() {
                 return Err("Profile names cannot be empty.".into());
+            }
+            if profile.routes.len() > 64 {
+                return Err("Too many saved routes in a profile.".into());
+            }
+            let mut route_keys = std::collections::HashSet::new();
+            for route in &profile.routes {
+                route.validate()?;
+                if !route_keys.insert((&route.map, &route.name)) {
+                    return Err("Duplicate saved route name for this map.".into());
+                }
             }
             let mut ids = std::collections::HashSet::new();
             for entry in &profile.entries {
@@ -528,5 +541,86 @@ mod objective_tests {
         assert_eq!(objective.collected, 4);
         objective.set_completed(false);
         assert_eq!(objective.collected, 0);
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RoutePlan {
+    pub name: String,
+    pub map: String,
+    pub points: Vec<[f32; 2]>,
+}
+impl RoutePlan {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.name.trim().is_empty()
+            || self.name.chars().count() > 80
+            || self.map.trim().is_empty()
+            || self.map.chars().count() > 80
+        {
+            return Err("Route and map names must be 1–80 characters.".into());
+        }
+        if !(2..=256).contains(&self.points.len()) {
+            return Err("A saved route needs 2–256 waypoints.".into());
+        }
+        if self
+            .points
+            .iter()
+            .flatten()
+            .any(|n| !n.is_finite() || !(0.0..=1.0).contains(n))
+        {
+            return Err("Route points must be valid normalized map coordinates.".into());
+        }
+        Ok(())
+    }
+}
+impl Profile {
+    pub fn save_route(&mut self, route: RoutePlan) -> Result<(), String> {
+        route.validate()?;
+        if let Some(existing) = self
+            .routes
+            .iter_mut()
+            .find(|saved| saved.map == route.map && saved.name == route.name)
+        {
+            *existing = route;
+        } else {
+            if self.routes.len() >= 64 {
+                return Err("This profile already has 64 saved routes.".into());
+            }
+            self.routes.push(route);
+        }
+        Ok(())
+    }
+}
+#[cfg(test)]
+mod route_tests {
+    use super::*;
+    #[test]
+    fn routes_are_profile_local_editable_and_survive_old_save_imports_and_round_trips() {
+        let mut state = State::default();
+        let mut old = serde_json::to_value(&state).unwrap();
+        old["profiles"][0].as_object_mut().unwrap().remove("routes");
+        assert!(serde_json::from_value::<State>(old).unwrap().profiles[0]
+            .routes
+            .is_empty());
+        let route = RoutePlan {
+            name: "Customs approach".into(),
+            map: "Customs".into(),
+            points: vec![[0.1, 0.2], [0.8, 0.9]],
+        };
+        state.profiles[0].save_route(route.clone()).unwrap();
+        assert!(state.profiles[1].routes.is_empty());
+        let mut updated = route.clone();
+        updated.points[1] = [0.7, 0.6];
+        state.profiles[0].save_route(updated.clone()).unwrap();
+        assert_eq!(state.profiles[0].routes.len(), 1);
+        let restored: State =
+            serde_json::from_str(&serde_json::to_string(&state).unwrap()).unwrap();
+        assert_eq!(restored.profiles[0].routes[0], updated);
+        assert!(restored.validate().is_ok());
+        let mut invalid = route;
+        invalid.points[0] = [f32::NAN, 0.0];
+        assert!(invalid.validate().is_err());
+        invalid.points[0] = [2.0, 0.0];
+        assert!(invalid.validate().is_err());
     }
 }

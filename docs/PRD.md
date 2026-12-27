@@ -43,3 +43,8 @@ The explicit Update button authorizes a latest-stable GitHub check, verified dow
 Supersedes the manual-check-only policy: run exactly one asynchronous metadata-only update check at launch, prompt if a newer stable release is installable, and require explicit confirmation before downloading/installing. Keep manual checks in Settings. Later must not start any download, installer, or restart. Failures must not block ordinary app use.
 
 Embed and cache local trader portraits with small bounded dimensions. Complete and Active cards require green/red semantic treatment with text labels. Hideout checkbox icons and wrapping text must remain horizontally inside their bounded scroller at maximum supported text size.
+
+## Map workspace and saved routes
+Provide a persistent in-app bottom-right map control on all tabs. The map defaults near full-window size, supports resizing within the app, minimizes on outside click/app blur, and retains its chosen size only for the current session. Preserve transient drafts through minimizing, with no permanent map texture or duplicate decoder work while hidden.
+
+Support named, editable route plans per map and profile, saved with portable JSON/backups. Coordinates must remain aligned through pan/zoom/resize, and invalid imported routes must be rejected before replacing data. Preserve old saves with defaults. Remove note/extra-requirement editors without deleting legacy project values. Prevent clipped checkbox icons and use available width for main content.

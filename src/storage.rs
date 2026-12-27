@@ -74,10 +74,21 @@ mod tests {
         fs::create_dir_all(&dir).unwrap();
         let path = dir.join("profiles.json");
         let mut state = State::default();
+        state.profiles[0]
+            .save_route(crate::model::RoutePlan {
+                name: "Saved path".into(),
+                map: "Customs".into(),
+                points: vec![[0.1, 0.2], [0.8, 0.9]],
+            })
+            .unwrap();
         save(&path, &state).unwrap();
         state.profiles[0].name = "Updated".into();
         save(&path, &state).unwrap();
         assert_eq!(load(&path).unwrap().profiles[0].name, "Updated");
+        assert_eq!(
+            load(&path).unwrap().profiles[0].routes[0].points,
+            vec![[0.1, 0.2], [0.8, 0.9]]
+        );
         assert_eq!(
             load(&path.with_extension("json.bak")).unwrap().profiles[0].name,
             "PvE"

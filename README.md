@@ -7,8 +7,8 @@ Run target/release/tarkov-tracker.exe after building, or unzip a verified portab
 
 - Missions opens trader cards with locally bundled portraits and completion counts. Select a trader to see mission cards ordered by wiki loyalty tier and required quests completed. Choose Alphabetical to change the order; this preference is saved. Missions without known tiers follow the specified tiers.
 - All missions / list retains a searchable alphabetical list. Mission cards are paginated at 18 per page; the list shows 50 per page.
-- Maps in the navbar opens the independent map library. Open built-in map inside a mission includes its directions. Use the wheel over the map to zoom around the pointer and drag to pan. Wheel sensitivity is adjustable in the map window and Settings, and is saved. Fit map and the zoom slider remain available. Applicable locations are suggested from mission objective text. Missions without a fixed location let you choose a map. Exact objective pins are not inferred.
-- Clicking a mission card opens a focused objectives/notes panel, with other missions in a compact side list. Short fade/slide transitions run only while switching or closing the focused view; expanded content is never placed inside the card grid.
+- Maps in the navbar and the folded-map bubble at the bottom right open the map workspace. Open built-in map inside a mission includes its directions. Use the wheel over the map to zoom around the pointer and drag to pan. Wheel sensitivity is adjustable in the map window and Settings, and is saved. Fit map and the zoom slider remain available. Applicable locations are suggested from mission objective text. Missions without a fixed location let you choose a map. Exact objective pins are not inferred.
+- Clicking a mission card opens a focused objectives panel, with other missions in a compact side list. Short fade/slide transitions run only while switching or closing the focused view; expanded content is never placed inside the card grid.
 - Hideout construction shows fixed-size station cards with internal scrolling. Checkbox icons have dedicated space and labels wrap inside the viewport. Fully finished stations move to Completed with Max level and undo controls.
 - Settings saves Light/Dark mode and text sizes from 12 to 26 points, and contains the update controls. Settings are included in backups.
 - Complete cards are green; Active mission cards and unfinished construction stations are red. Planned missions remain neutral. Text status labels remain visible.
@@ -69,10 +69,17 @@ The current app stays open if checking, downloading, verification, or helper sta
 For publishing, match Cargo.toml's app version and the release tag (vMAJOR.MINOR.PATCH). Build ZIPs with the package script so release.json includes the app version and executable digest. Attach one Windows ZIP named tarkov-field-log-windows*.zip to the stable release; when multiple Windows ZIPs exist, the canonical tarkov-field-log-windows.zip is required. Source-code archives are not installable update assets. Private repositories and prereleases are not supported.
 
 ~~~powershell
-powershell -NoProfile -File scripts/package.ps1 -ArchiveName tarkov-field-log-windows-v0.1.3.zip
+powershell -NoProfile -File scripts/package.ps1 -ArchiveName tarkov-field-log-windows-v0.1.4.zip
 ~~~
 
-Publish that ZIP as v0.1.3. Older binaries without an updater need a manual installation once; later properly packaged releases can be installed after confirmation. The app refuses downgrades. Manual full-app restart/upgrade verification on a separate Windows installation remains pending.
+Publish that ZIP as v0.1.4. Older binaries without an updater need a manual installation once; later properly packaged releases can be installed after confirmation. The app refuses downgrades. Manual full-app restart/upgrade verification on a separate Windows installation remains pending.
 
 ## Trader portraits
 Eleven wiki-sourced trader portraits are embedded locally as PNGs capped at 160 pixels per axis (about 315 KB encoded in total). Textures are cached on first use; there are no runtime portrait downloads. Decoded portrait pixels are bounded to about 1.1 MiB plus GPU copies for the entire set. See [portrait sources and refresh instructions](data/traders/ATTRIBUTION.md).
+
+## Focused map workspace and route planning (v0.1.4)
+The folded-map bubble is available in every app tab. It is an in-app control, not a system-wide overlay. The map opens almost as large as the current application window, supports resizing, and minimizes when you click elsewhere or the app loses focus. The bubble restores it. The chosen size/position, selected map, zoom, pan, and drafts remain in memory for this session; a new app session starts at the default map size. Map textures are released when minimized, with at most one decode worker active.
+
+Choose New route or Edit route. Click the image to add numbered waypoints, drag a waypoint to move it, or right-click one to remove it. Drag empty space to pan and use the wheel to zoom. Enter a name and choose Save route to keep the plan. Saved routes are separated by profile and map, included in backups, and can be loaded, edited, replaced, or deleted. Undo and Clear draft affect the current draft. Unsaved edits survive minimizing but are discarded when the app exits; Save route is required for persistence. Limits are 256 waypoints per route and 64 saved routes per profile.
+
+Personal notes and extra-requirement editors are removed from mission/construction details. Existing legacy values remain in saved projects. Location metadata is read-only; completion controls, objectives, counts, and wiki links remain available. Checkbox rows are measured as full-width controls with padded icons and wrapped text, and partial icons are omitted at scroller boundaries. Content and search fields use the available window width. Global type-to-search pauses while the map is open so it does not steal route-planner input.

@@ -46,3 +46,10 @@ Complete mission/construction cards use muted green fills, borders, and labels. 
 Scrollable checkbox rows have a reserved icon cell, a wrapping label, and inner padding. Clicking the label toggles the same checkbox; the icon remains inside the viewport at narrow widths and large text sizes. Fully completed station cards remain in Completed.
 
 Updates moved from the navbar to Settings. A metadata-only launch check may show an Update available prompt, with Update and restart / Later. Downloads begin only after approval. Checking errors do not interrupt launch, and approval shows progress/error feedback.
+
+## Focused map and route controls
+The in-app bottom-right folded-map bubble opens/restores a resizable near-full-window workspace. Click outside, click another UI window, close the pane, or leave the app to minimize. Remember size for the current session only. Retain drafts and view transform while minimized, but free the map texture. Keep the map graphic proportional rather than stretching geography.
+
+Route overlays use an outlined amber line with numbered waypoints. Pan and Edit route are separate tools. Saved routes have names and map/profile scope. Save route explicitly persists changes; unsaved drafts are session-only. Route controls wrap with window width and the canvas consumes the remaining space.
+
+Mission/construction details show status where applicable, location, source, and objectives. Remove personal-note and extra-requirement forms. Checkbox icon/text share a measured row with internal padding; do not paint half an icon at a scroll boundary. Focused detail frames fill their allotted width.

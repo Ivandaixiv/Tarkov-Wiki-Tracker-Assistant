@@ -3,13 +3,13 @@ use eframe::egui;
 pub const SEARCH_ID: &str = "global_view_search";
 
 // Text is left in egui's event stream so the search editor receives it exactly once.
-pub fn field(ui: &mut egui::Ui, text: &mut String) {
+pub fn field(ui: &mut egui::Ui, text: &mut String, route_typing: bool) {
     let ctx = ui.ctx();
     let focused = ctx.memory(|memory| memory.focused());
     let editing = focused.is_some_and(|id| egui::text_edit::TextEditState::load(ctx, id).is_some());
     let shortcut = ctx.input_mut(|input| input.consume_key(egui::Modifiers::COMMAND, egui::Key::F));
     let typing=ctx.input(|input|input.focused && !input.pointer.any_pressed() && input.events.iter().any(|event|matches!(event,egui::Event::Text(value)|egui::Event::Paste(value) if value.chars().any(|c|!c.is_control()))));
-    if shortcut || (typing && !editing) {
+    if route_typing && (shortcut || (typing && !editing)) {
         ctx.memory_mut(|memory| memory.request_focus(egui::Id::new(SEARCH_ID)));
     }
     ui.horizontal_wrapped(|ui| {
@@ -18,7 +18,7 @@ pub fn field(ui: &mut egui::Ui, text: &mut String) {
             egui::TextEdit::singleline(text)
                 .id(egui::Id::new(SEARCH_ID))
                 .hint_text("Type to search this view · Ctrl+F")
-                .desired_width(320.0),
+                .desired_width((ui.available_width() - 90.0).max(120.0)),
         );
         if ui
             .add_enabled(!text.is_empty(), egui::Button::new("Clear"))
@@ -58,7 +58,7 @@ mod tests {
                     ctx.memory_mut(|m| m.request_focus(egui::Id::new("notes_editor")));
                 }
                 egui::CentralPanel::default().show(ctx, |ui| {
-                    field(ui, text);
+                    field(ui, text, true);
                     ui.add(egui::TextEdit::singleline(notes).id(egui::Id::new("notes_editor")));
                 });
             },

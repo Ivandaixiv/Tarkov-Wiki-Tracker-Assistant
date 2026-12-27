@@ -219,7 +219,7 @@ impl eframe::App for Tracker {
             if previous_page != self.page || opened_maps {
                 search::reset(ctx, &mut self.search);
             }
-            search::field(ui, &mut self.search);
+            search::field(ui, &mut self.search, !self.maps.is_visible());
         });
 
         egui::TopBottomPanel::bottom("storage").show(ctx, |ui| {
@@ -280,9 +280,9 @@ impl eframe::App for Tracker {
                     ui.label("Bundled wiki snapshot: 536 missions and 69 Hideout levels. Check objectives individually; mark the mission or upgrade Complete after finishing in game.");
                     for (title, body) in [
                         ("Before a raid", "Choose a small set of objectives on the same map. Check the in-game task text, prerequisites, keys, equipment restrictions, and extraction plan."),
-                        ("Item requirements", "Add each required item and quantity to its mission or upgrade. Mark Found in raid when the task requires it. The counter records your manual progress; it does not read your stash."),
-                        ("Hideout planning", "Record the station level in the title and note trader, skill, station, and power prerequisites. Check current costs in game before spending items."),
-                        ("After a raid", "Update item counters and objective notes. Mark Complete only after the task is handed in or the station upgrade is finished. Item counters do not automatically complete tasks."),
+                        ("Item requirements", "Use the supplied objective counters and recipe checklists. Found in raid labels identify requirements that need that status. Progress is manual; the app does not read your stash."),
+                        ("Hideout planning", "Review the current station level and recipe prerequisites. Check current costs in game before spending items."),
+                        ("After a raid", "Update item counters and objective checklists. Mark Complete only after the task is handed in or the station upgrade is finished. Item counters do not automatically complete tasks."),
                         ("New PC or wipe", "Export all profiles to a JSON backup, copy it to the new PC, and restore it there. Keep PvE and PvP progress separate. Profile data is not encrypted; keep backups somewhere you trust."),
                     ] {
                         if !self.search.is_empty() && !format!("{title} {body}").to_lowercase().contains(&self.search.to_lowercase()) {continue;}
@@ -314,7 +314,7 @@ impl eframe::App for Tracker {
                 self.mission_view.sort = self.state.settings.mission_sort;
                 ui.separator();
                 if total == 0 { ui.label("Add an in-game mission or station upgrade above. Enter its requirements and guide notes below."); }
-                egui::ScrollArea::both().show(ui, |ui| {
+                egui::ScrollArea::both().auto_shrink([false,false]).show(ui, |ui| {
                     checklist_ui::checklist(ui,profile,kind,&self.search,&mut self.dirty,&mut self.mission_view,&mut self.maps);
                 });
                 if self.state.settings.mission_sort != self.mission_view.sort {
@@ -322,8 +322,13 @@ impl eframe::App for Tracker {
                 }
             });
         });
-        self.maps
-            .show(ctx, &mut self.state.settings, &mut self.dirty);
+        self.maps.show(
+            ctx,
+            &mut self.state.settings,
+            &mut self.state.profiles[self.state.selected_profile],
+            &mut self.dirty,
+            !self.blocked,
+        );
         if self.dirty {
             match storage::save(&self.path, &self.state) {
                 Ok(()) => {

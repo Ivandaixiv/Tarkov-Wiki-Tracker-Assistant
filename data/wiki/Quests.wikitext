@@ -1608,6 +1608,7 @@ Some items only spawn if the respective quest is active. These items fall in the
 * 1× [[Key case]]
 * 1× [[Magazine case]]
 * 2× [[TerraGroup Labs access keycard]]
+* Unlocks purchase of [[Norinco QBZ-191 5.8x42 assault rifle]] at [[Skier]] LL3
 |-
 | [[Vitamins]]
 |
@@ -2437,6 +2438,7 @@ Some items only spawn if the respective quest is active. These items fall in the
 * 1,900 Dollars
 * 1× [[NcSTAR ADO P4 Sniper 3-9x42 riflescope]]
 * 2× [[.300 Blackout M62 Tracer ammo pack (50 pcs)]]
+* Unlocks purchase of [[Howa Type 20 5.56x45 assault rifle]] at [[Peacekeeper]] LL3
 * Unlocks craft for [[.300 Blackout M62 Tracer]] at [[Hideout#Modules|Workbench level 2]]
 |-
 | [[Wet Job - Part 4]]
@@ -2511,10 +2513,10 @@ Some items only spawn if the respective quest is active. These items fall in the
 * +65,000 [[EXP]]
 * [[Peacekeeper]] Rep <font color="green">'''+1.5'''</font>
 * 2,750 Dollars
-* 1× [[Ops-Core FAST MT Super High Cut helmet (Urban Tan)]]
-* 1× [[Ops-Core FAST MT Super High Cut helmet (Black)]]
-* Unlocks purchase of [[Ops-Core FAST MT Super High Cut helmet (Urban Tan)]] at [[Peacekeeper]] LL4
-* Unlocks purchase of [[Ops-Core FAST multi-hit ballistic face shield]] at [[Peacekeeper]] LL4
+* 1× [[Ops-Core FAST XP High Cut helmet (Urban Tan)]]
+* 1× [[Ops-Core FAST XP High Cut helmet (Black)]]
+* Unlocks purchase of [[Ops-Core FAST XP High Cut helmet (Urban Tan)]] at [[Peacekeeper]] LL4
+* Unlocks purchase of [[Ops-Core Handgun Face Shield]] at [[Peacekeeper]] LL4
 |-
 | [[TerraGroup Employee]]
 |
@@ -2536,10 +2538,10 @@ Some items only spawn if the respective quest is active. These items fall in the
 |-
 | [[Peacekeeping Mission]]
 |
-* Eliminate 12 [[Scavs]] while using UNTAR [[UNTAR helmet|helmet]] and [[MF-UNTAR body armor|armor]], and 5.56x45 UN weapons on [[Woods]] or [[Reserve]]
-* Eliminate 12 [[Scavs]] while using UNTAR [[UNTAR helmet|helmet]] and [[MF-UNTAR body armor|armor]], and 5.56x45 UN weapons on [[Customs]] or [[Lighthouse]]
-* Eliminate 12 [[Scavs]] while using UNTAR [[UNTAR helmet|helmet]] and [[MF-UNTAR body armor|armor]], and 5.56x45 UN weapons on [[Shoreline]] or [[Streets of Tarkov]]
-* Eliminate 12 [[Scavs]] while using UNTAR [[UNTAR helmet|helmet]] and [[MF-UNTAR body armor|armor]], and 5.56x45 UN weapons on [[Ground Zero]] or [[Interchange]]
+* Eliminate 12 [[Scavs]] while using UNTAR helmet and armor, and 5.56x45 UN weapons on [[Woods]] or [[Reserve]]
+* Eliminate 12 [[Scavs]] while using UNTAR helmet and armor, and 5.56x45 UN weapons on [[Customs]] or [[Lighthouse]]
+* Eliminate 12 [[Scavs]] while using UNTAR helmet and armor, and 5.56x45 UN weapons on [[Shoreline]] or [[Streets of Tarkov]]
+* Eliminate 12 [[Scavs]] while using UNTAR helmet and armor, and 5.56x45 UN weapons on [[Ground Zero]] or [[Interchange]]
 |
 * +65,000 [[EXP]]
 * +2 [[Aim Drills|Aim Drills skill]] levels
@@ -2865,7 +2867,7 @@ Some items only spawn if the respective quest is active. These items fall in the
 * [[Mechanic]] Rep <font color="green">'''+0.1'''</font>
 * 80,000 Roubles
 * 2× [[Bundle of wires]]
-* Unlocks barter for [[Glock 17 9x19 pistol]] (variant Tac 3) at [[Mechanic]] LL1
+* Unlocks barter for [[Glock 17 9x19 pistol]] (variant Tac HC) at [[Mechanic]] LL1
 |-
 | [[Gunsmith - OP-SKS]]
 |
@@ -2957,7 +2959,7 @@ Some items only spawn if the respective quest is active. These items fall in the
 |-
 | [[Gunsmith Master - Part 1]]
 |
-* Modify an [[HK 416A5]] to comply with the given specifications
+* Modify a black [[HK 416A5]] to comply with the given specifications
 |
 * +10,000 [[EXP]]
 * 1× [[AR-15 HK Ergo PSG-1 style pistol grip]]

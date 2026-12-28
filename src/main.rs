@@ -138,10 +138,10 @@ impl Tracker {
     fn navigation(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         ui.scope(|ui| {
-            if ui
-                .add(egui::Button::new("Missions").selected(self.page == Page::Missions))
-                .clicked()
+            if ui.add(egui::Button::new("Missions")).clicked()
+                && (self.page != Page::Missions || !self.mission_view.is_home())
             {
+                self.mission_view.home();
                 self.navigate(&ctx, Page::Missions);
             }
             ui.menu_button("Guide", |ui| {

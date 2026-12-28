@@ -1,3 +1,17 @@
+# Latest continuation: v0.1.11
+
+## Mission details and source refresh (v0.1.11)
+
+Missions navigation is a neutral clickable button: return to Traders from another mission view/page, with no action when already on Traders. Mission details use a single Status dropdown: Available is the default, Active keeps priority grouping, Complete keeps completed grouping. Selecting Active/Complete again clears it back to Available; explicitly choosing Available also clears status. Closing without choosing does not modify it. Objectives have a completion summary and spacing/separators; source links remain compact.
+
+On source refresh, read-only catalog mission objectives reconcile by exact text. Exact matches keep progress; changed/new objectives start incomplete; removed objective definitions and their counters move into an archived_objectives field (additive schema-1 field, validated and included in backups). Existing IDs, mission status, custom entries, construction edits, notes and both profiles remain intact. Previous progress is available under a collapsed mission details section; review updated objectives even if a mission was marked complete. Never infer equivalence from similar wording. Older app versions will not retain the new archive field when they save, so prefer the new version and keep backups.
+
+Source check at 2026-12-28T00:42:55.691Z: wiki revisions Quests 373385 / Hideout 373381, 536 missions, 69 construction levels, unlock metadata rechecked. Verified objective change: Gunsmith Master - Part 1 now specifies a black HK 416A5. EFT Ammo: 190 ammo rows re-fetched, numeric values unchanged; 13 headset comparisons rechecked against the unchanged graphic SHA-256 (original transcription date retained). Eleven map assets and eleven trader portraits re-downloaded/reconverted from the same reviewed source file selections; PNG hashes unchanged, attribution retained. Craft refresh helper smoke-tested against both modes in scratch output only; runtime will refresh on next launch. See [refresh report](../data/refresh-report.json) for provenance and limitations. Community sources may lag patches; this is not certification that every recent game change is documented.
+
+This supersedes older status/definition migration notes below.
+
+---
+
 # Latest continuation: v0.1.10
 
 ## Craft guide and mission controls (v0.1.10)

@@ -101,6 +101,8 @@ pub struct Entry {
     pub source: String,
     #[serde(default)]
     pub objectives: Vec<Objective>,
+    #[serde(default)]
+    pub archived_objectives: Vec<Objective>,
     pub id: u64,
     pub kind: Kind,
     pub title: String,
@@ -195,7 +197,7 @@ impl State {
                 if entry.title.trim().is_empty() {
                     return Err("Entry titles cannot be empty.".into());
                 }
-                for objective in &entry.objectives {
+                for objective in entry.objectives.iter().chain(&entry.archived_objectives) {
                     if let Some(quantity) = objective.quantity {
                         if quantity == 0
                             || objective.collected > quantity
@@ -243,6 +245,7 @@ impl Profile {
             catalog_key: None,
             source: String::new(),
             objectives: Vec::new(),
+            archived_objectives: Vec::new(),
             id: self.next_id,
             kind,
             title: title.into(),

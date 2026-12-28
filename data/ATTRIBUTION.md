@@ -12,7 +12,7 @@ The original retrieved wikitext is retained in wiki/. catalog.json is a modified
 
 Coverage: 536 named quests listed in the Quests tables and all 69 numbered construction levels across 27 Hideout modules, with 1,998 checklist lines. Includes optional/context lines and special/seasonal modules as listed by the wiki. Alternative paths are retained as text rather than enforced as dependencies. This is a snapshot, not a guarantee of availability in a particular account, edition, mode, patch, or event. Story chapters outside the Quests tables and dynamically assigned daily/weekly tasks are not included.
 
-Refresh manually with Node 18+: node scripts/import-wiki.cjs. Review source changes, counts, optional/alternative wording, and tests before shipping a new snapshot. The running application never fetches data. Existing catalog entries retain their saved objectives and progress on subsequent snapshots; changed definitions require a future explicit migration policy.
+Refresh manually with Node 18+: node scripts/import-wiki.cjs. Review source changes, counts, optional/alternative wording, and tests before shipping a new snapshot. The running application never fetches data. Catalog mission objectives now reconcile exact text on refresh: unchanged objectives retain progress; changed/removed definitions are archived with progress for review. Construction edits remain preserved.
 
 ## Offline map artwork
 
@@ -63,3 +63,7 @@ Images were converted from source thumbnails to PNG with preserved aspect ratio,
 - BTR Driver: [File:BTR Driver Portrait.png](https://escapefromtarkov.fandom.com/wiki/File:BTR_Driver_Portrait.png)
 
 Development refresh: node scripts/download-traders.cjs; python scripts/convert-traders.py; node scripts/generate-trader-assets.cjs; cargo fmt. Python/Pillow are preparation tools only; users need neither Python nor Node.
+
+## Source recheck
+
+All datasets and existing asset selections rechecked 2026-12-28T00:42:55.691Z. Current wiki revisions: Quests 373385, Hideout 373381. Original creator/licensing notices above remain applicable. The one objective change and unchanged numeric/artwork hashes are recorded in [refresh-report.json](./refresh-report.json). Original headset transcription date is retained; rechecking an unchanged source does not establish patch accuracy.

@@ -25,7 +25,7 @@ struct CatalogEntry {
 }
 
 // Stable source keys make repeated startup and backup migration idempotent.
-// Existing entries and their progress are never replaced by a catalog refresh.
+// Exact objective matches keep progress; removed definitions are archived, never discarded.
 pub fn install(state: &mut State) -> Result<usize, String> {
     let catalog: Catalog =
         serde_json::from_str(include_str!("../data/catalog.json")).map_err(|e| e.to_string())?;
@@ -40,6 +40,28 @@ pub fn install(state: &mut State) -> Result<usize, String> {
         for item in &catalog.entries {
             if let Some(&index) = by_key.get(&item.key) {
                 let entry = &mut profile.entries[index];
+                if entry.kind == Kind::Mission
+                    && entry
+                        .objectives
+                        .iter()
+                        .map(|o| &o.text)
+                        .ne(item.objectives.iter())
+                {
+                    let mut previous = std::mem::take(&mut entry.objectives);
+                    entry.objectives = item
+                        .objectives
+                        .iter()
+                        .map(|text| {
+                            if let Some(index) = previous.iter().position(|o| o.text == *text) {
+                                previous.remove(index)
+                            } else {
+                                Objective::new(text.clone(), true)
+                            }
+                        })
+                        .collect();
+                    entry.archived_objectives.extend(previous);
+                    added += 1;
+                }
                 for objective in &mut entry.objectives {
                     if objective.prepare(entry.kind == Kind::Mission) {
                         added += 1;
@@ -87,6 +109,38 @@ pub fn install(state: &mut State) -> Result<usize, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn changed_definitions_archive_old_progress_and_keep_unchanged_objectives() {
+        let mut state = State::default();
+        install(&mut state).unwrap();
+        let index = state.profiles[0]
+            .entries
+            .iter()
+            .position(|e| e.kind == Kind::Mission && e.objectives.len() >= 2)
+            .unwrap();
+        let entry = &mut state.profiles[0].entries[index];
+        let id = entry.id;
+        entry.objectives[0].text = "Old task objective before update".into();
+        entry.objectives[0].set_completed(true);
+        entry.objectives[1].set_completed(true);
+        entry.status = crate::model::Status::Active;
+        assert!(install(&mut state).unwrap() > 0);
+        let entry = &state.profiles[0].entries[index];
+        assert_eq!(entry.id, id);
+        assert_eq!(entry.status, crate::model::Status::Active);
+        assert!(!entry.objectives[0].complete);
+        assert!(entry.objectives[1].complete);
+        assert_eq!(entry.archived_objectives.len(), 1);
+        assert!(entry.archived_objectives[0].complete);
+        assert!(state.profiles[1].entries[index]
+            .archived_objectives
+            .is_empty());
+        assert_eq!(install(&mut state).unwrap(), 0);
+        let restored: State =
+            serde_json::from_str(&serde_json::to_string(&state).unwrap()).unwrap();
+        restored.validate().unwrap();
+        assert!(restored.profiles[0].entries[index].archived_objectives[0].complete);
+    }
     #[test]
     fn snapshot_is_complete_and_installs_without_overwriting_progress() {
         let mut state = State::default();

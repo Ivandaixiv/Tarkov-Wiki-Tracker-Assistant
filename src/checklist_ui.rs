@@ -81,43 +81,58 @@ fn wrapped_checkbox(
     }
 }
 
+fn choose_mission_status(entry: &mut Entry, status: Status) {
+    if status == Status::Unmarked {
+        entry.status = Status::Unmarked;
+    } else {
+        entry.toggle_status(status);
+    }
+}
 fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
     if entry.kind == Kind::Mission {
         ui.horizontal_wrapped(|ui| {
-            for (flag, label) in [
-                (Status::Active, "Active · pin"),
-                (Status::Complete, "Complete"),
-            ] {
-                if ui
-                    .add(
-                        egui::Button::new(egui::RichText::new(label).color(
-                            if entry.status == flag {
-                                crate::theme::status_text(flag, ui.visuals().dark_mode)
-                            } else {
-                                ui.visuals().text_color()
-                            },
-                        ))
-                        .selected(entry.status == flag),
-                    )
-                    .on_hover_text(if flag == Status::Active {
-                        "Pin/unpin this mission at the top"
-                    } else {
-                        "Move to/from completed missions"
-                    })
-                    .clicked()
-                {
-                    entry.toggle_status(flag);
-                    *dirty = true;
-                    ui.ctx().request_repaint();
-                }
+            ui.label("Status");
+            egui::ComboBox::from_id_salt(("mission_status", entry.id))
+                .selected_text(match entry.status {
+                    Status::Unmarked => "Available",
+                    Status::Active => "Active",
+                    Status::Complete => "Complete",
+                })
+                .show_ui(ui, |ui| {
+                    for (status, label) in [
+                        (Status::Unmarked, "Available"),
+                        (Status::Active, "Active"),
+                        (Status::Complete, "Complete"),
+                    ] {
+                        if ui.selectable_label(entry.status == status, label).clicked() {
+                            choose_mission_status(entry, status);
+                            *dirty = true;
+                            ui.ctx().request_repaint();
+                        }
+                    }
+                });
+            if !entry.source.is_empty() {
+                ui.hyperlink_to("Wiki guide", &entry.source);
             }
         });
-    }
-    if !entry.location.is_empty() {
-        ui.label(format!("Location: {}", entry.location));
-    }
-    if !entry.source.is_empty() {
-        ui.hyperlink_to("Wiki guide and source", &entry.source);
+        if !entry.location.is_empty() {
+            ui.small(format!("Location: {}", entry.location));
+        }
+        let done = entry.objectives.iter().filter(|o| o.complete).count();
+        ui.add_space(8.0);
+        ui.strong("OBJECTIVES");
+        ui.add(
+            egui::ProgressBar::new(done as f32 / entry.objectives.len().max(1) as f32)
+                .text(format!("{done} / {} objectives", entry.objectives.len())),
+        );
+        ui.add_space(6.0);
+    } else {
+        if !entry.location.is_empty() {
+            ui.label(format!("Location: {}", entry.location));
+        }
+        if !entry.source.is_empty() {
+            ui.hyperlink_to("Wiki guide and source", &entry.source);
+        }
     }
     let pending = if entry.kind == Kind::Construction || entry.status == Status::Active {
         Status::Active
@@ -126,6 +141,10 @@ fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
     };
     for (index, objective) in entry.objectives.iter_mut().enumerate() {
         ui.push_id(("objective", index), |ui| {
+            if entry.kind == Kind::Mission && index > 0 {
+                ui.separator();
+            }
+            ui.add_space(3.0);
             if let Some(quantity) = objective.quantity {
                 ui.horizontal_wrapped(|ui| {
                     ui.colored_label(
@@ -168,6 +187,16 @@ fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
                         .small()
                         .color(ui.visuals().weak_text_color()),
                 );
+            }
+        });
+    }
+    if !entry.archived_objectives.is_empty() {
+        ui.add_space(8.0);
+        ui.collapsing("Previous objective progress (source changed)",|ui| {
+            ui.small("Updated objectives above may need review. Prior progress is retained here; mission status was not changed.");
+            for objective in &entry.archived_objectives {
+                ui.label(format!("{} - {}",if objective.complete {"Complete"}else{"Incomplete"},objective.text));
+                if let Some(target)=objective.quantity {ui.small(format!("Saved count: {}/{target}",objective.collected));}
             }
         });
     }
@@ -396,6 +425,9 @@ pub struct MissionView {
     order_key: Option<(bool, Option<String>, model::MissionSort)>,
 }
 impl MissionView {
+    pub fn is_home(&self) -> bool {
+        !self.all && self.trader.is_none()
+    }
     pub fn home(&mut self) {
         self.all = false;
         self.trader = None;
@@ -599,7 +631,7 @@ fn missions(
             .auto_shrink([false, false])
             .show(ui, |ui| {
                 if !groups.active.is_empty() {
-                    ui.strong(format!("Active · pinned ({})", groups.active.len()));
+                    ui.strong(format!("Active ({})", groups.active.len()));
                     let range = pager(ui, &mut view.active_page, groups.active.len(), 50);
                     inline_missions(ui, profile, &groups.active[range], dirty, maps);
                 }
@@ -808,7 +840,7 @@ fn navigation_rows(
     let tiers = sort == model::MissionSort::Unlock;
     if !groups.active.is_empty() {
         rows.push(MissionRow::Header(format!(
-            "Active · pinned ({})",
+            "Active ({})",
             groups.active.len()
         )));
         append_tiers(
@@ -1112,6 +1144,24 @@ fn mission_details(
 mod tests {
     use super::*;
 
+    #[test]
+    fn status_dropdown_choices_default_and_toggle_back_to_available() {
+        let mut state = crate::model::State::default();
+        state.profiles[0]
+            .add_entry(Kind::Mission, "Status fixture")
+            .unwrap();
+        let entry = &mut state.profiles[0].entries[0];
+        assert_eq!(entry.status, Status::Unmarked);
+        for status in [Status::Active, Status::Complete] {
+            choose_mission_status(entry, status);
+            assert_eq!(entry.status, status);
+            choose_mission_status(entry, status);
+            assert_eq!(entry.status, Status::Unmarked);
+            choose_mission_status(entry, status);
+            choose_mission_status(entry, Status::Unmarked);
+            assert_eq!(entry.status, Status::Unmarked);
+        }
+    }
     #[test]
     fn mission_controls_limit_mode_to_home_and_search_emits_a_request() {
         let ctx = egui::Context::default();
@@ -1456,7 +1506,7 @@ mod tests {
             false,
             &Default::default(),
         );
-        assert!(matches!(&rows[0],MissionRow::Header(text) if text.contains("pinned")));
+        assert!(matches!(&rows[0],MissionRow::Header(text) if text.starts_with("Active")));
         assert!(rows
             .iter()
             .any(|row| matches!(row,MissionRow::Tier(_,text) if text=="Tier 1")));

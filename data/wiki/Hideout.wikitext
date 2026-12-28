@@ -1850,6 +1850,12 @@ Some items trigger a special ritual with a unique outcome when they are sacrific
 !<big>→</big>
 ![[File:RustedIcon.png|link=Rusted bloody key]] x1<br/>[[Rusted bloody key]]
 |-
+![[File:BD dogtag Ferrum icon.png|link=BD dogtag Ferrum]] x5<br/>[[BD dogtag Ferrum]]
+!<big>→</big>
+!5 h 56 min
+!<big>→</big>
+![[File:Briefcase with documents icon.png|link=Briefcase with documents (Season 1)]] x1<br/>[[Briefcase with documents (Season 1)]]
+|-
 ![[File:Cultist figurine icon.png|link=Cultist figurine]] x5<br/>[[Cultist figurine]]
 !<big>→</big>
 !11 h 6 min

@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-28T00:42:55.691Z",
+  "catalog": {
+    "source": "https://escapefromtarkov.fandom.com",
+    "revisions": {
+      "Quests": 373385,
+      "Hideout": 373381
+    },
+    "missions": 536,
+    "construction_levels": 69,
+    "changed_definitions": [
+      {
+        "key": "quest:Gunsmith Master - Part 1",
+        "before": [
+          "Modify an HK 416A5 to comply with the given specifications"
+        ],
+        "after": [
+          "Modify a black HK 416A5 to comply with the given specifications"
+        ]
+      }
+    ]
+  },
+  "unlocks": {
+    "missions": 536
+  },
+  "ammo": {
+    "source": "https://www.eft-ammo.com/",
+    "site_version": "unreported",
+    "rows": 190,
+    "values_changed": false
+  },
+  "headsets": {
+    "source": "https://www.eft-ammo.com/headsets-table",
+    "rows": 13,
+    "verified_sha256": "1d03ed13917b917b211d20b9448a8bcba5d193ee99568c352a872e4dadfb028d",
+    "graphic_unchanged": true,
+    "original_transcription_date": "2026-12-26"
+  },
+  "assets": {
+    "maps": 11,
+    "portraits": 11,
+    "maps_same_png_hashes": true,
+    "portraits_same_png_hashes": true
+  },
+  "limitations": [
+    "Upstream community snapshots can lag patches; refresh is not certification of all patch changes.",
+    "Wiki catalog and Tarkov.dev task coverage differ; existing wiki source keys retained rather than replacing progress with a different catalog.",
+    "No new map artwork or trader identities inferred.",
+    "Craft prices are refreshed by the application on next launch; smoke test uses only scratch output."
+  ]
+}

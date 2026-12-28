@@ -1936,7 +1936,7 @@ dependencies = [
 
 [[package]]
 name = "tarkov-tracker"
-version = "0.1.10"
+version = "0.1.11"
 dependencies = [
  "directories",
  "eframe",

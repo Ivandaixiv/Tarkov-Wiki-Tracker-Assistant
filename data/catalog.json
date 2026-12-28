@@ -1,10 +1,11 @@
 {
-  "retrieved_at": "2026-12-26T08:03:11.108Z",
+  "retrieved_at": "2026-12-28T00:39:41.279Z",
   "source": "https://escapefromtarkov.fandom.com",
   "license": "CC BY-NC-SA",
+  "license_url": "https://www.fandom.com/licensing",
   "revisions": {
-    "Quests": 371268,
-    "Hideout": 370568
+    "Quests": 373385,
+    "Hideout": 373381
   },
   "entries": [
     {
@@ -5209,7 +5210,7 @@
       "source": "https://escapefromtarkov.fandom.com/wiki/Gunsmith_Master_-_Part_1",
       "notes": "",
       "objectives": [
-        "Modify an HK 416A5 to comply with the given specifications"
+        "Modify a black HK 416A5 to comply with the given specifications"
       ],
       "trader": "Mechanic",
       "maps": [],
@@ -12098,6 +12099,5 @@
         "Level 1 Generator"
       ]
     }
-  ],
-  "license_url": "https://www.fandom.com/licensing"
+  ]
 }

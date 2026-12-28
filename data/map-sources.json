@@ -1,7 +1,7 @@
 [
   {
     "name": "Ground Zero",
-    "revision": 371833,
+    "revision": 372701,
     "files": [
       "GroundZero3DMapByRe3mr.png",
       "GroundZeroByxTycho.png",
@@ -11,7 +11,7 @@
   },
   {
     "name": "Customs",
-    "revision": 371827,
+    "revision": 372703,
     "files": [
       "re3mrCustoms2.jpg",
       "CustomsDormsByre3mr.jpg",
@@ -20,7 +20,7 @@
   },
   {
     "name": "Woods",
-    "revision": 371828,
+    "revision": 372692,
     "files": [
       "WikiWoodsRe3mr.jpg",
       "Glory4lyfeWoods map v4 marked.png",
@@ -29,7 +29,7 @@
   },
   {
     "name": "Interchange",
-    "revision": 371832,
+    "revision": 372699,
     "files": [
       "InterchangeMapByre3mr.jpg",
       "OfficialInterchangePaperMap.jpg"
@@ -37,7 +37,7 @@
   },
   {
     "name": "Factory",
-    "revision": 371087,
+    "revision": 372702,
     "files": [
       "Factory2DMapbyRe3mr.jpg",
       "Factory Map 0.5.4.823.jpg"
@@ -45,7 +45,7 @@
   },
   {
     "name": "Shoreline",
-    "revision": 371834,
+    "revision": 372696,
     "files": [
       "ShorelineQuestsRe3mr.jpg",
       "Shoreline2DMapByMonkiUpdatedByJindouz.png",
@@ -56,7 +56,7 @@
   },
   {
     "name": "Reserve",
-    "revision": 371092,
+    "revision": 372697,
     "files": [
       "Re3mrReserveCardinalNorthWikiVer.jpg",
       "JindouzReserve v1 2dmap.png",
@@ -66,7 +66,7 @@
   },
   {
     "name": "Lighthouse",
-    "revision": 371831,
+    "revision": 372698,
     "files": [
       "Re3mrLighthouseVerticalDay-min.jpg",
       "Jindouz_Lighthouse_Map_V1.png"
@@ -74,7 +74,7 @@
   },
   {
     "name": "Streets of Tarkov",
-    "revision": 371829,
+    "revision": 372695,
     "files": [
       "StreetsOfTarkov3DMapByRE3MR.jpg",
       "StreetsOfTarkov2DMapByJindouz.png",
@@ -83,14 +83,14 @@
   },
   {
     "name": "The Lab",
-    "revision": 371096,
+    "revision": 372694,
     "files": [
       "TheLabMapFull.png"
     ]
   },
   {
     "name": "Terminal",
-    "revision": 371095,
+    "revision": 372218,
     "files": [
       "Terminal2DMapByRE3MR.jpg",
       "WikiTerminalMap.jpg",

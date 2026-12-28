@@ -1,5 +1,5 @@
 {
-  "retrieved_at": "2026-12-26T17:15:51.240Z",
+  "retrieved_at": "2026-12-28T00:40:01.792Z",
   "source": "https://escapefromtarkov.fandom.com",
   "missions": [
     {
@@ -980,7 +980,7 @@
     },
     {
       "title": "Collector",
-      "revision": 368418,
+      "revision": 372385,
       "tier": null,
       "unlock_order": null,
       "prerequisites": [
@@ -1545,7 +1545,7 @@
     },
     {
       "title": "Chemical - Part 4",
-      "revision": 366784,
+      "revision": 372361,
       "tier": null,
       "unlock_order": null,
       "prerequisites": [
@@ -2469,7 +2469,7 @@
     },
     {
       "title": "Wet Job - Part 3",
-      "revision": 367460,
+      "revision": 372357,
       "tier": 3,
       "unlock_order": null,
       "prerequisites": [
@@ -2552,7 +2552,7 @@
     },
     {
       "title": "Peacekeeping Mission",
-      "revision": 371470,
+      "revision": 373387,
       "tier": 4,
       "unlock_order": 1,
       "prerequisites": [],
@@ -2585,7 +2585,7 @@
     },
     {
       "title": "Samples",
-      "revision": 367465,
+      "revision": 372821,
       "tier": 4,
       "unlock_order": null,
       "prerequisites": [],
@@ -2969,7 +2969,7 @@
     },
     {
       "title": "Gunsmith - M4A1",
-      "revision": 371413,
+      "revision": 373151,
       "tier": 3,
       "unlock_order": null,
       "prerequisites": [],
@@ -3002,7 +3002,7 @@
     },
     {
       "title": "Gunsmith - Vector 9x19",
-      "revision": 368025,
+      "revision": 372776,
       "tier": 3,
       "unlock_order": 3,
       "prerequisites": [],
@@ -3024,7 +3024,7 @@
     },
     {
       "title": "Gunsmith Master - Part 1",
-      "revision": 371611,
+      "revision": 373383,
       "tier": 4,
       "unlock_order": null,
       "prerequisites": [],
@@ -3173,7 +3173,7 @@
     },
     {
       "title": "Gunsmith Master - Part 9",
-      "revision": 368034,
+      "revision": 373152,
       "tier": null,
       "unlock_order": null,
       "prerequisites": [
@@ -3212,7 +3212,7 @@
     },
     {
       "title": "Gunsmith Master - Part 6",
-      "revision": 368031,
+      "revision": 373073,
       "tier": null,
       "unlock_order": null,
       "prerequisites": [
@@ -3286,7 +3286,7 @@
     },
     {
       "title": "Gunsmith Master - Part 12",
-      "revision": 368038,
+      "revision": 372071,
       "tier": null,
       "unlock_order": null,
       "prerequisites": [
@@ -3685,7 +3685,7 @@
     },
     {
       "title": "Setting Priorities",
-      "revision": 368138,
+      "revision": 372810,
       "tier": 4,
       "unlock_order": null,
       "prerequisites": [],
@@ -3951,7 +3951,7 @@
     },
     {
       "title": "Pathfinder",
-      "revision": 368157,
+      "revision": 372111,
       "tier": 1,
       "unlock_order": null,
       "prerequisites": [],
@@ -4844,7 +4844,7 @@
     },
     {
       "title": "The Huntsman Path - Eraser",
-      "revision": 368288,
+      "revision": 372824,
       "tier": 3,
       "unlock_order": 2,
       "prerequisites": [],
@@ -4888,7 +4888,7 @@
     },
     {
       "title": "All This Filth...",
-      "revision": 368318,
+      "revision": 372231,
       "tier": 1,
       "unlock_order": null,
       "prerequisites": [],

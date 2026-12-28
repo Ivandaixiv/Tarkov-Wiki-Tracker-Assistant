@@ -1,3 +1,19 @@
+# Latest continuation: v0.1.13
+
+## Live map checklist and saved craft layout (v0.1.13)
+
+Quest maps have an expandable left objective tab with a drawn horizontal chevron, sharing the exact mission checkbox/item-count renderer and the normal save queue. The panel edits the original profile entry by ID, not a copied checklist; context is bound to profile name so identical IDs in another mode cannot receive edits. The general map library has no quest tab. Sidebar visibility is session-only; progress remains persistent, and recovery/read-only states disable editing.
+
+The tools bar slides vertically over 220 ms through egui animation, with unconstrained offscreen positioning rather than clipping/resizing. An up-chevron restore control remains available when hidden; outgoing controls are noninteractive. Repaints stop once the transition settles; there is no animation timer/polling at idle. Toolbar hidden preference stays persisted as before.
+
+Crafts displays only one best recipe per station: per hour by default, with a toggle next to Update best crafts for per batch. Ranking, collapsed station names and station order are validated additive global Settings fields (craft_per_batch, craft_collapsed, craft_order), included in profile saves and backups. Older saves default to per-hour/all-expanded/alphabetical. Reorder using Drag to reorder or Up/Down buttons, within Standard/Event sections. Saved unavailable station names retain their ordering for later snapshots. These are presentation preferences only: no extra network requests, price calculations or refresh schedules were introduced.
+
+Verification covers live map counter edits and cross-profile isolation, intermediate toolbar slide positions, craft ranking/card collapse UI, settings defaults/round-trip validation and station reordering. Native Windows visual/drag testing and manual backup/restore remain manual checks.
+
+This supersedes prior craft ranking/card layout and map objective/sidebar notes below.
+
+---
+
 # Latest continuation: v0.1.12
 
 ## Quest maps and trader navigation (v0.1.12)

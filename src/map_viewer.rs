@@ -42,6 +42,9 @@ pub struct MapViewer {
     visible: bool,
     just_opened: bool,
     title: String,
+    quest_id: Option<u64>,
+    quest_profile: Option<String>,
+    objectives_expanded: bool,
     objectives: Vec<String>,
     suggested: Vec<String>,
     selected: usize,
@@ -68,6 +71,9 @@ impl Default for MapViewer {
             visible: false,
             just_opened: false,
             title: "Map library".into(),
+            quest_id: None,
+            quest_profile: None,
+            objectives_expanded: true,
             objectives: Vec::new(),
             suggested: Vec::new(),
             selected: 0,
@@ -111,6 +117,9 @@ impl MapViewer {
     }
     pub fn open(&mut self, entry: &Entry) {
         self.title = entry.title.clone();
+        self.quest_id = Some(entry.id);
+        self.quest_profile = None;
+        self.objectives_expanded = true;
         self.objectives = entry.objectives.iter().map(|o| o.text.clone()).collect();
         self.suggested = entry.maps.clone();
         if let Some(index) = assets::MAPS
@@ -247,6 +256,9 @@ impl MapViewer {
             if self.loaded != Some(self.selected) && self.pending.is_none() {
                 self.load(ctx);
             }
+            if self.quest_id.is_some() && self.quest_profile.is_none() {
+                self.quest_profile = Some(profile.name.clone());
+            }
             let screen = ctx.screen_rect();
             let content = default_map_size(screen);
             let mut open = true;
@@ -290,7 +302,7 @@ impl MapViewer {
                             });self.popup_ids.push(options.response.id.with("popup"));
                         });
                     });
-                    self.canvas(ui,profile,settings.wheel_sensitivity);
+                    self.workspace(ui,profile,settings.wheel_sensitivity,dirty,can_save);
                 });
             if let Some(response) = window {
                 self.session_rect = Some(response.response.rect);
@@ -435,6 +447,69 @@ impl MapViewer {
         if !draft.notice.is_empty() {
             ui.small(&draft.notice);
         }
+    }
+    fn workspace(
+        &mut self,
+        ui: &mut egui::Ui,
+        profile: &mut Profile,
+        sensitivity: f32,
+        dirty: &mut bool,
+        can_save: bool,
+    ) {
+        let Some(id) = self.quest_id else {
+            self.canvas(ui, profile, sensitivity);
+            return;
+        };
+        let height = ui.available_height().max(80.0);
+        let panel_width = (ui.available_width() * 0.4).clamp(130.0, 260.0);
+        ui.horizontal_top(|ui| {
+            if self.objectives_expanded {
+                ui.allocate_ui_with_layout(
+                    egui::vec2(panel_width, height),
+                    egui::Layout::top_down(egui::Align::Min),
+                    |ui| {
+                        ui.set_width(panel_width);
+                        ui.strong("QUEST OBJECTIVES");
+                        egui::ScrollArea::vertical()
+                            .id_salt(("live_map_objectives", id))
+                            .auto_shrink([false, false])
+                            .max_height((height - 32.0).max(50.0))
+                            .show(ui, |ui| {
+                                if self.quest_profile.as_deref() == Some(profile.name.as_str()) {
+                                    if let Some(entry) =
+                                        profile.entries.iter_mut().find(|e| e.id == id)
+                                    {
+                                        ui.label(&entry.title);
+                                        ui.add_enabled_ui(can_save, |ui| {
+                                            crate::checklist_ui::objective_checklist(
+                                                ui, entry, dirty,
+                                            )
+                                        });
+                                    } else {
+                                        ui.label("This quest is no longer in the profile.");
+                                    }
+                                } else {
+                                    ui.label("Return to the original profile to edit this quest.");
+                                }
+                            });
+                    },
+                );
+            }
+            if crate::quick_bar::side_arrow(
+                ui,
+                self.objectives_expanded,
+                if self.objectives_expanded {
+                    "Hide quest objectives"
+                } else {
+                    "Show quest objectives"
+                },
+            )
+            .clicked()
+            {
+                self.objectives_expanded = !self.objectives_expanded;
+            }
+            self.canvas(ui, profile, sensitivity);
+        });
     }
     fn canvas(&mut self, ui: &mut egui::Ui, profile: &Profile, sensitivity: f32) {
         let area = egui::vec2(
@@ -655,6 +730,77 @@ fn wheel_zoom(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn map_objective_counter_updates_the_original_profile_and_blocks_other_profiles() {
+        let ctx = egui::Context::default();
+        let mut state = crate::model::State::default();
+        for profile in &mut state.profiles {
+            profile
+                .add_entry(crate::model::Kind::Mission, "Quest fixture")
+                .unwrap();
+            profile.entries[0]
+                .objectives
+                .push(crate::model::Objective::new(
+                    "Find 4 Salewa first aid kits".into(),
+                    true,
+                ));
+        }
+        let mut viewer = MapViewer::default();
+        viewer.open(&state.profiles[0].entries[0]);
+        viewer.loaded = Some(0);
+        viewer.texture = Some(ctx.load_texture(
+            "quest_counter_map",
+            egui::ColorImage::new([4, 4], egui::Color32::GRAY),
+            Default::default(),
+        ));
+        let mut settings = Settings::default();
+        let mut dirty = false;
+        let mut draw = |events, profile: &mut Profile| {
+            ctx.run(
+                egui::RawInput {
+                    events,
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1080.0, 760.0),
+                    )),
+                    ..Default::default()
+                },
+                |ctx| viewer.show(ctx, &mut settings, profile, &mut dirty, true),
+            )
+        };
+        draw(vec![], &mut state.profiles[0]);
+        let output = draw(vec![], &mut state.profiles[0]);
+        let point = output
+            .shapes
+            .iter()
+            .find_map(|s| match &s.shape {
+                egui::Shape::Text(t) if t.galley.text() == "+" => {
+                    Some(t.pos + egui::vec2(3.0, 3.0))
+                }
+                _ => None,
+            })
+            .expect("live objective increment");
+        for pressed in [true, false] {
+            draw(
+                vec![
+                    egui::Event::PointerMoved(point),
+                    egui::Event::PointerButton {
+                        pos: point,
+                        button: egui::PointerButton::Primary,
+                        pressed,
+                        modifiers: Default::default(),
+                    },
+                ],
+                &mut state.profiles[0],
+            );
+        }
+        assert_eq!(state.profiles[0].entries[0].objectives[0].collected, 1);
+        let other = draw(vec![], &mut state.profiles[1]);
+        assert!(other.shapes.iter().any(|s|matches!(&s.shape,egui::Shape::Text(t) if t.galley.text().contains("original profile"))));
+        assert_eq!(state.profiles[1].entries[0].objectives[0].collected, 0);
+        assert!(viewer.visible);
+        assert!(dirty);
+    }
     #[test]
     fn quest_open_uses_detail_bounds_even_after_a_full_window_map() {
         let ctx = egui::Context::default();

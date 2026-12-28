@@ -21,21 +21,44 @@ pub fn show_with_navigation(
     map_open: bool,
     mut navigation: impl FnMut(&mut egui::Ui),
 ) -> Actions {
-    egui::Area::new(egui::Id::new("quick_tools_bar"))
-        .anchor(egui::Align2::RIGHT_BOTTOM, egui::vec2(-12.0, -12.0))
+    let progress = ctx.animate_bool_with_time(egui::Id::new("quick_bar_slide"), !hidden, 0.22);
+    let height_id = egui::Id::new("quick_bar_last_height");
+    let height = ctx.data(|d| d.get_temp::<f32>(height_id)).unwrap_or(64.0);
+    let restore = if hidden {
+        Some(
+            egui::Area::new(egui::Id::new("quick_tools_restore"))
+                .anchor(egui::Align2::RIGHT_BOTTOM, egui::vec2(-12.0, -12.0))
+                .order(egui::Order::Foreground)
+                .movable(false)
+                .show(ctx, |ui| arrow(ui, true))
+                .inner,
+        )
+    } else {
+        None
+    };
+    if hidden && progress <= 0.0 {
+        let response = restore.unwrap();
+        return Actions {
+            toggle_hidden: response.clicked(),
+            #[cfg(test)]
+            toggle_rect: Some(response.rect),
+            ..Default::default()
+        };
+    }
+    let response = egui::Area::new(egui::Id::new("quick_tools_bar"))
+        .anchor(
+            egui::Align2::RIGHT_BOTTOM,
+            egui::vec2(-12.0, -12.0 + (1.0 - progress) * (height + 16.0)),
+        )
+        .constrain(false)
+        .interactable(!hidden)
         .order(egui::Order::Foreground)
         .movable(false)
         .show(ctx, |ui| {
-            let mut actions = Actions::default();
             if hidden {
-                let response = arrow(ui, true);
-                actions.toggle_hidden = response.clicked();
-                #[cfg(test)]
-                {
-                    actions.toggle_rect = Some(response.rect);
-                }
-                return actions;
+                ui.disable();
             }
+            let mut actions = Actions::default();
             egui::Frame::popup(ui.style())
                 .shadow(crate::theme::card_shadow(ui.visuals().dark_mode))
                 .show(ui, |ui| {
@@ -71,8 +94,20 @@ pub fn show_with_navigation(
                     });
                 });
             actions
-        })
-        .inner
+        });
+    ctx.data_mut(|d| d.insert_temp(height_id, response.response.rect.height()));
+    let mut actions = response.inner;
+    if hidden {
+        actions.map_rect = None;
+    }
+    if let Some(restore) = restore {
+        actions.toggle_hidden |= restore.clicked();
+        #[cfg(test)]
+        {
+            actions.toggle_rect = Some(restore.rect);
+        }
+    }
+    actions
 }
 // Draw the chevron, avoiding missing-font square glyphs and button chrome.
 fn arrow(ui: &mut egui::Ui, up: bool) -> egui::Response {
@@ -94,9 +129,55 @@ fn arrow(ui: &mut egui::Ui, up: bool) -> egui::Response {
         "Hide navigation bar"
     })
 }
+pub fn side_arrow(ui: &mut egui::Ui, expanded: bool, label: &str) -> egui::Response {
+    let (rect, response) = ui.allocate_exact_size(egui::vec2(24.0, 28.0), egui::Sense::click());
+    let center = rect.center();
+    let direction = if expanded { -1.0 } else { 1.0 };
+    ui.painter().add(egui::Shape::line(
+        vec![
+            center + egui::vec2(-3.0 * direction, -6.0),
+            center + egui::vec2(3.0 * direction, 0.0),
+            center + egui::vec2(-3.0 * direction, 6.0),
+        ],
+        egui::Stroke::new(2.0_f32, ui.style().interact(&response).text_color()),
+    ));
+    response.on_hover_text(label)
+}
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn toolbar_slides_down_and_up_instead_of_disappearing() {
+        let ctx = egui::Context::default();
+        let draw = |time, hidden| {
+            let mut actions = Actions::default();
+            let _ = ctx.run(
+                egui::RawInput {
+                    time: Some(time),
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(960.0, 760.0),
+                    )),
+                    ..Default::default()
+                },
+                |ctx| actions = show(ctx, hidden, false),
+            );
+            actions
+        };
+        draw(0.0, false);
+        let top = draw(0.1, false).home_rect.unwrap().top();
+        draw(0.12, true);
+        let sliding = draw(0.23, true);
+        assert!(sliding.home_rect.unwrap().top() > top);
+        let hidden = draw(0.6, true);
+        assert!(hidden.home_rect.is_none());
+        assert!(hidden.toggle_rect.is_some());
+        let start = draw(0.62, false).home_rect.unwrap().top();
+        let midway = draw(0.73, false).home_rect.unwrap().top();
+        let end = draw(1.0, false).home_rect.unwrap().top();
+        assert!(start > midway && midway > end, "{start} {midway} {end}");
+        assert!((end - top).abs() < 2.0);
+    }
     #[test]
     fn navigation_stays_on_one_line_at_large_text_and_narrow_widths() {
         for width in [640.0, 960.0] {

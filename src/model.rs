@@ -21,6 +21,12 @@ pub struct Settings {
     pub startup_profile: String,
     #[serde(default)]
     pub toolbar_hidden: bool,
+    #[serde(default)]
+    pub craft_per_batch: bool,
+    #[serde(default)]
+    pub craft_collapsed: std::collections::BTreeSet<String>,
+    #[serde(default)]
+    pub craft_order: Vec<String>,
     #[serde(default = "default_wheel_sensitivity")]
     pub wheel_sensitivity: f32,
     #[serde(default)]
@@ -33,6 +39,9 @@ impl Default for Settings {
         Self {
             startup_profile: default_startup_profile(),
             toolbar_hidden: false,
+            craft_per_batch: false,
+            craft_collapsed: Default::default(),
+            craft_order: Vec::new(),
             wheel_sensitivity: 1.0,
             mission_sort: MissionSort::Unlock,
             dark_mode: true,
@@ -157,6 +166,24 @@ impl State {
             .unwrap_or(0);
     }
     pub fn validate(&self) -> Result<(), String> {
+        let craft_names = self
+            .settings
+            .craft_order
+            .iter()
+            .chain(&self.settings.craft_collapsed);
+        if self.settings.craft_order.len() > 200
+            || self.settings.craft_collapsed.len() > 200
+            || craft_names.clone().any(|n| n.is_empty() || n.len() > 160)
+            || self
+                .settings
+                .craft_order
+                .iter()
+                .collect::<std::collections::BTreeSet<_>>()
+                .len()
+                != self.settings.craft_order.len()
+        {
+            return Err("Invalid craft layout preferences.".into());
+        }
         if self.settings.startup_profile.trim().is_empty() {
             return Err("Startup profile cannot be empty.".into());
         }
@@ -738,5 +765,33 @@ mod profile_default_tests {
         legacy.profiles.truncate(1);
         legacy.apply_startup_profile();
         assert_eq!(legacy.selected_profile, 0);
+    }
+}
+
+#[cfg(test)]
+mod craft_preferences_tests {
+    use super::*;
+    #[test]
+    fn craft_preferences_round_trip_default_and_reject_duplicate_order() {
+        let mut state = State::default();
+        assert!(!state.settings.craft_per_batch);
+        state.settings.craft_per_batch = true;
+        state.settings.craft_order = vec!["workbench".into(), "lavatory".into()];
+        state.settings.craft_collapsed.insert("lavatory".into());
+        let mut json = serde_json::to_value(&state).unwrap();
+        let restored: State = serde_json::from_value(json.clone()).unwrap();
+        restored.validate().unwrap();
+        assert!(restored.settings.craft_per_batch);
+        assert!(restored.settings.craft_collapsed.contains("lavatory"));
+        assert_eq!(restored.settings.craft_order, state.settings.craft_order);
+        for key in ["craft_per_batch", "craft_order", "craft_collapsed"] {
+            json["settings"].as_object_mut().unwrap().remove(key);
+        }
+        let legacy: State = serde_json::from_value(json).unwrap();
+        legacy.validate().unwrap();
+        assert!(!legacy.settings.craft_per_batch);
+        assert!(legacy.settings.craft_order.is_empty());
+        state.settings.craft_order.push("workbench".into());
+        assert!(state.validate().is_err());
     }
 }

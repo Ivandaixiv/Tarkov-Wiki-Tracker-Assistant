@@ -123,7 +123,13 @@ impl Crafts {
             }
         }
     }
-    pub fn show(&mut self, ui: &mut egui::Ui, pve: bool) {
+    pub fn show(
+        &mut self,
+        ui: &mut egui::Ui,
+        pve: bool,
+        settings: &mut crate::model::Settings,
+        dirty: &mut bool,
+    ) {
         ui.horizontal_wrapped(|ui| {
             ui.heading("Crafting guide");
             ui.label(if pve { "PvE" } else { "PvP" });
@@ -135,6 +141,18 @@ impl Crafts {
                 .clicked()
             {
                 self.refresh(ui.ctx());
+            }
+            if ui
+                .button(if settings.craft_per_batch {
+                    "Ranking: per batch"
+                } else {
+                    "Ranking: per hour"
+                })
+                .on_hover_text("Switch craft ranking")
+                .clicked()
+            {
+                settings.craft_per_batch = !settings.craft_per_batch;
+                *dirty = true;
             }
         });
         ui.small(&self.status);
@@ -177,11 +195,88 @@ impl Crafts {
                             "No standard crafts in this price snapshot."
                         });
                     }
-                    for (station, rows) in stations
-                        .iter()
-                        .filter(|(name, _)| event_station(name) == event)
-                    {
-                        ui.push_id(station, |ui| station_card(ui, station, rows));
+                    let mut names: Vec<String> = stations
+                        .keys()
+                        .filter(|name| event_station(name) == event)
+                        .map(|n| n.to_string())
+                        .collect();
+                    names.sort_by_key(|n| {
+                        settings
+                            .craft_order
+                            .iter()
+                            .position(|v| v == n)
+                            .unwrap_or(usize::MAX)
+                    });
+                    let all_names: Vec<String> = stations.keys().map(|s| s.to_string()).collect();
+                    for (index, station) in names.iter().enumerate() {
+                        let rows = &stations[station.as_str()];
+                        let mut move_to = None;
+                        let frame = ui
+                            .push_id(station, |ui| {
+                                egui::Frame::group(ui.style())
+                                    .fill(crate::theme::mission_surface(ui.visuals().dark_mode))
+                                    .show(ui, |ui| {
+                                        ui.set_min_width(ui.available_width());
+                                        ui.horizontal_wrapped(|ui| {
+                                            let expanded =
+                                                !settings.craft_collapsed.contains(station);
+                                            let arrow_clicked = crate::quick_bar::side_arrow(
+                                                ui,
+                                                expanded,
+                                                "Expand/collapse station",
+                                            )
+                                            .clicked();
+                                            let title_clicked =
+                                                ui.button(station.to_uppercase()).clicked();
+                                            if arrow_clicked || title_clicked {
+                                                if !settings.craft_collapsed.remove(station) {
+                                                    settings
+                                                        .craft_collapsed
+                                                        .insert(station.clone());
+                                                }
+                                                *dirty = true;
+                                            }
+                                            ui.dnd_drag_source(
+                                                egui::Id::new(("station_drag", station)),
+                                                station.clone(),
+                                                |ui| {
+                                                    ui.label("Drag to reorder");
+                                                },
+                                            );
+                                            if ui
+                                                .add_enabled(index > 0, egui::Button::new("Up"))
+                                                .clicked()
+                                            {
+                                                move_to = names.get(index.wrapping_sub(1)).cloned();
+                                            }
+                                            if ui
+                                                .add_enabled(
+                                                    index + 1 < names.len(),
+                                                    egui::Button::new("Down"),
+                                                )
+                                                .clicked()
+                                            {
+                                                move_to = names.get(index + 1).cloned();
+                                            }
+                                        });
+                                        if !settings.craft_collapsed.contains(station) {
+                                            station_content(ui, rows, !settings.craft_per_batch);
+                                        }
+                                    })
+                            })
+                            .inner;
+                        if let Some(target) = move_to {
+                            reorder(&mut settings.craft_order, &all_names, station, &target);
+                            *dirty = true;
+                        }
+                        if let Some(source) = frame.response.dnd_release_payload::<String>() {
+                            if event_station(&source) == event_station(station)
+                                && source.as_str() != station
+                            {
+                                reorder(&mut settings.craft_order, &all_names, &source, station);
+                                *dirty = true;
+                            }
+                        }
                         ui.add_space(10.0);
                     }
                 }
@@ -192,53 +287,63 @@ fn event_station(name: &str) -> bool {
     let name = name.to_ascii_lowercase().replace('-', " ");
     name.contains("christmas") || name.contains("holiday") || name.contains("event")
 }
-fn station_card(ui: &mut egui::Ui, station: &str, rows: &[&Craft]) {
-    egui::Frame::group(ui.style())
-        .fill(crate::theme::mission_surface(ui.visuals().dark_mode))
-        .show(ui, |ui| {
-            ui.set_min_width(ui.available_width());
-            ui.strong(station.to_uppercase());
-            ui.add_space(6.0);
-            for (label, hourly) in [("BEST / HOUR", true), ("BEST / BATCH", false)] {
-                let best = rows.iter().copied().max_by(|a, b| {
-                    let score = |c: &Craft| if hourly { c.hourly() } else { c.batch() };
-                    score(a).total_cmp(&score(b))
-                });
-                let Some(best) = best else {
-                    continue;
-                };
-                ui.horizontal_wrapped(|ui| {
-                    ui.label(
-                        egui::RichText::new(label)
-                            .small()
-                            .color(ui.visuals().hyperlink_color),
-                    );
-                    ui.strong(format!("{} x{}", best.product, best.count));
-                    ui.small(format!("Level {}", best.level));
-                });
-                ui.horizontal_wrapped(|ui| {
-                    ui.strong(format!("{:.0} RUB/h", best.hourly()));
-                    ui.label(format!("{:.0} RUB/batch", best.batch()));
-                    ui.small(format!("{:.0} min", best.duration / 60.0));
-                });
-                ui.collapsing(format!("Recipe details / {label}"), |ui| {
-                    ui.label(format!(
-                        "Inputs: {:.0} RUB / Output value: {:.0} RUB",
-                        best.cost, best.revenue
-                    ));
-                    if !best.unlock.is_empty() {
-                        ui.label(format!("Task unlock ID: {}", best.unlock));
-                    }
-                    ui.small("Base craft time; verify station level and task unlock in game.");
-                });
-                if best.batch() < 0.0 {
-                    ui.small("No profitable priced recipe for this ranking.");
-                }
-                if hourly {
-                    ui.separator();
-                }
-            }
-        });
+fn reorder(order: &mut Vec<String>, names: &[String], source: &str, target: &str) {
+    for name in names {
+        if !order.contains(name) {
+            order.push(name.clone());
+        }
+    }
+    if let (Some(from), Some(to)) = (
+        order.iter().position(|n| n == source),
+        order.iter().position(|n| n == target),
+    ) {
+        let value = order.remove(from);
+        order.insert(to, value);
+    }
+}
+fn station_content(ui: &mut egui::Ui, rows: &[&Craft], hourly: bool) {
+    let best = rows.iter().copied().max_by(|a, b| {
+        let score = |c: &Craft| if hourly { c.hourly() } else { c.batch() };
+        score(a).total_cmp(&score(b))
+    });
+    let Some(best) = best else {
+        return;
+    };
+    ui.add_space(6.0);
+    ui.horizontal_wrapped(|ui| {
+        ui.strong(format!("{} x{}", best.product, best.count));
+        ui.small(format!("Level {}", best.level));
+    });
+    ui.horizontal_wrapped(|ui| {
+        ui.label(
+            egui::RichText::new(if hourly {
+                format!("{:.0} RUB / hour", best.hourly())
+            } else {
+                format!("{:.0} RUB / batch", best.batch())
+            })
+            .strong()
+            .color(ui.visuals().hyperlink_color),
+        );
+        ui.small(format!("{:.0} min", best.duration / 60.0));
+    });
+    ui.collapsing("Recipe details", |ui| {
+        ui.label(format!(
+            "Inputs {:.0} RUB / Output {:.0} RUB",
+            best.cost, best.revenue
+        ));
+        ui.label(format!(
+            "{:.0} RUB/hour / {:.0} RUB/batch",
+            best.hourly(),
+            best.batch()
+        ));
+        if !best.unlock.is_empty() {
+            ui.label(format!("Task unlock ID: {}", best.unlock));
+        }
+        ui.small("Base craft time; verify station level and task unlock in game.");
+    });
+    if best.batch() < 0.0 {
+        ui.small("No profitable priced recipe for this ranking.");
+    }
 }
 fn fetch() -> Result<Snapshot, String> {
     let root = std::env::var_os("SystemRoot")
@@ -282,6 +387,123 @@ fn fetch() -> Result<Snapshot, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn craft_rank_toggle_and_station_collapse_update_saved_preferences() {
+        let ctx = egui::Context::default();
+        let mut settings = crate::model::Settings::default();
+        let mut dirty = false;
+        let mut view = Crafts::new(PathBuf::from("nonexistent-craft-ui-fixture"));
+        view.snapshot.modes.insert(
+            "regular".into(),
+            vec![
+                Craft {
+                    station: "workbench".into(),
+                    product: "Fast product".into(),
+                    level: 1,
+                    duration: 3600.0,
+                    cost: 100.0,
+                    revenue: 300.0,
+                    count: 1.0,
+                    unlock: String::new(),
+                },
+                Craft {
+                    station: "workbench".into(),
+                    product: "Slow product".into(),
+                    level: 1,
+                    duration: 7200.0,
+                    cost: 100.0,
+                    revenue: 400.0,
+                    count: 1.0,
+                    unlock: String::new(),
+                },
+            ],
+        );
+        let mut draw = |events, settings: &mut crate::model::Settings| {
+            ctx.run(
+                egui::RawInput {
+                    events,
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1080.0, 760.0),
+                    )),
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default()
+                        .show(ctx, |ui| view.show(ui, false, settings, &mut dirty));
+                },
+            )
+        };
+        let text_point = |output: &egui::FullOutput, label: &str| {
+            output
+                .shapes
+                .iter()
+                .find_map(|s| match &s.shape {
+                    egui::Shape::Text(t) if t.galley.text() == label => {
+                        Some(t.pos + egui::vec2(3.0, 3.0))
+                    }
+                    _ => None,
+                })
+                .unwrap()
+        };
+        draw(vec![], &mut settings);
+        let output = draw(vec![], &mut settings);
+        text_point(&output, "Fast product x1");
+        let point = text_point(&output, "Ranking: per hour");
+        for pressed in [true, false] {
+            draw(
+                vec![
+                    egui::Event::PointerMoved(point),
+                    egui::Event::PointerButton {
+                        pos: point,
+                        button: egui::PointerButton::Primary,
+                        pressed,
+                        modifiers: Default::default(),
+                    },
+                ],
+                &mut settings,
+            );
+        }
+        assert!(settings.craft_per_batch);
+        let output = draw(vec![], &mut settings);
+        text_point(&output, "Slow product x1");
+        let point = text_point(&output, "WORKBENCH");
+        for pressed in [true, false] {
+            draw(
+                vec![
+                    egui::Event::PointerMoved(point),
+                    egui::Event::PointerButton {
+                        pos: point,
+                        button: egui::PointerButton::Primary,
+                        pressed,
+                        modifiers: Default::default(),
+                    },
+                ],
+                &mut settings,
+            );
+        }
+        assert!(settings.craft_collapsed.contains("workbench"));
+        assert!(dirty);
+    }
+    #[test]
+    fn station_reordering_keeps_unknown_preferences_and_places_target_correctly() {
+        let mut order = vec!["offline station".into()];
+        let names = vec![
+            "lavatory".into(),
+            "workbench".into(),
+            "christmas tree".into(),
+        ];
+        reorder(&mut order, &names, "workbench", "lavatory");
+        assert_eq!(
+            order,
+            vec!["offline station", "workbench", "lavatory", "christmas tree"]
+        );
+        reorder(&mut order, &names, "workbench", "lavatory");
+        assert_eq!(
+            order,
+            vec!["offline station", "lavatory", "workbench", "christmas tree"]
+        );
+    }
     #[test]
     fn failure_keeps_snapshot_and_does_not_restart_on_redraw() {
         let ctx = egui::Context::default();

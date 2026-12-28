@@ -151,6 +151,20 @@ fn details(
             ui.hyperlink_to("Wiki guide and source", &entry.source);
         }
     }
+    objective_checklist(ui, entry, dirty);
+    if !entry.archived_objectives.is_empty() {
+        ui.add_space(8.0);
+        ui.collapsing("Previous objective progress (source changed)",|ui| {
+            ui.small("Updated objectives above may need review. Prior progress is retained here; mission status was not changed.");
+            for objective in &entry.archived_objectives {
+                ui.label(format!("{} - {}",if objective.complete {"Complete"}else{"Incomplete"},objective.text));
+                if let Some(target)=objective.quantity {ui.small(format!("Saved count: {}/{target}",objective.collected));}
+            }
+        });
+    }
+}
+
+pub fn objective_checklist(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
     let pending = if entry.kind == Kind::Construction || entry.status == Status::Active {
         Status::Active
     } else {
@@ -204,16 +218,6 @@ fn details(
                         .small()
                         .color(ui.visuals().weak_text_color()),
                 );
-            }
-        });
-    }
-    if !entry.archived_objectives.is_empty() {
-        ui.add_space(8.0);
-        ui.collapsing("Previous objective progress (source changed)",|ui| {
-            ui.small("Updated objectives above may need review. Prior progress is retained here; mission status was not changed.");
-            for objective in &entry.archived_objectives {
-                ui.label(format!("{} - {}",if objective.complete {"Complete"}else{"Incomplete"},objective.text));
-                if let Some(target)=objective.quantity {ui.small(format!("Saved count: {}/{target}",objective.collected));}
             }
         });
     }

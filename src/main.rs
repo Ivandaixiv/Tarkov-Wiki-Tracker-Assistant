@@ -322,6 +322,8 @@ impl Tracker {
             Page::Crafts => self.crafts.show(
                 ui,
                 self.state.profiles[self.state.selected_profile].name == "PvE",
+                &mut self.state.settings,
+                &mut self.dirty,
             ),
             Page::Reference => self.reference.show(ui, &self.search.query),
             Page::Missions | Page::Hideout => {

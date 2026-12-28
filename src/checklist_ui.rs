@@ -88,9 +88,19 @@ fn choose_mission_status(entry: &mut Entry, status: Status) {
         entry.toggle_status(status);
     }
 }
-fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
+fn details(
+    ui: &mut egui::Ui,
+    entry: &mut Entry,
+    dirty: &mut bool,
+    mut map_context: Option<(&mut crate::map_viewer::MapViewer, egui::Rect)>,
+) {
     if entry.kind == Kind::Mission {
         ui.horizontal_wrapped(|ui| {
+            if let Some((maps, bounds)) = &mut map_context {
+                if ui.button("Map").clicked() {
+                    maps.open_in(entry, *bounds);
+                }
+            }
             ui.label("Status");
             egui::ComboBox::from_id_salt(("mission_status", entry.id))
                 .selected_text(match entry.status {
@@ -111,8 +121,15 @@ fn details(ui: &mut egui::Ui, entry: &mut Entry, dirty: &mut bool) {
                         }
                     }
                 });
-            if !entry.source.is_empty() {
-                ui.hyperlink_to("Wiki guide", &entry.source);
+            if !entry.source.is_empty()
+                && ui
+                    .add(egui::Button::new(
+                        egui::RichText::new("Wiki guide").color(ui.visuals().hyperlink_color),
+                    ))
+                    .on_hover_text("Open source guide")
+                    .clicked()
+            {
+                ui.ctx().open_url(egui::OpenUrl::new_tab(&entry.source));
             }
         });
         if !entry.location.is_empty() {
@@ -324,7 +341,7 @@ fn construction_grid(
                         .show(ui, |ui| {
                             ui.set_max_width(ui.available_width());
                             if let Some(index) = current {
-                                details(ui, &mut profile.entries[index], dirty);
+                                details(ui, &mut profile.entries[index], dirty, None);
                             }
                             egui::CollapsingHeader::new("All levels / undo completion").show(
                                 ui,
@@ -351,7 +368,7 @@ fn construction_grid(
                                             egui::CollapsingHeader::new("Recipe")
                                                 .id_salt(entry.id)
                                                 .show(ui, |ui| {
-                                                    details(ui, entry, dirty);
+                                                    details(ui, entry, dirty, None);
                                                 });
                                         }
                                     }
@@ -623,6 +640,10 @@ fn missions(
         trader_cards(ui, profile, view);
         return;
     }
+    if !view.all {
+        trader_strip(ui, view);
+    }
+    view.prepare(profile, query);
     let ordered = view.order(profile);
     let groups = sections(profile, &ordered);
     if view.all {
@@ -671,6 +692,53 @@ fn missions(
         }
     }
     split_missions(ui, profile, &groups, dirty, view, maps);
+}
+fn trader_strip(ui: &mut egui::Ui, view: &mut MissionView) {
+    let mut names: Vec<String> = view
+        .index
+        .as_ref()
+        .unwrap()
+        .traders
+        .keys()
+        .cloned()
+        .collect();
+    let order = [
+        "Prapor",
+        "Therapist",
+        "Fence",
+        "Skier",
+        "Peacekeeper",
+        "Mechanic",
+        "Ragman",
+        "Jaeger",
+        "Ref",
+    ];
+    names.sort_by_key(|n| order.iter().position(|v| v == n).unwrap_or(100));
+    egui::ScrollArea::horizontal()
+        .id_salt("trader_portrait_strip")
+        .auto_shrink([false, true])
+        .show(ui, |ui| {
+            ui.horizontal(|ui| {
+                for name in names {
+                    let selected = view.trader.as_deref() == Some(name.as_str());
+                    let button = if let Some(image) = view.portraits.image(ui.ctx(), &name) {
+                        egui::Button::image_and_text(image.max_size(egui::vec2(40.0, 48.0)), &name)
+                    } else {
+                        egui::Button::new(&name)
+                    };
+                    if ui
+                        .add_sized([130.0, 58.0], button.selected(selected))
+                        .clicked()
+                        && !selected
+                    {
+                        view.trader = Some(name);
+                        view.focused = None;
+                        view.show_completed = false;
+                    }
+                }
+            });
+        });
+    ui.add_space(8.0);
 }
 fn is_regular_trader(name: &str) -> bool {
     matches!(
@@ -1008,6 +1076,7 @@ fn split_missions(
             egui::Layout::top_down(egui::Align::Min),
             |ui| {
                 ui.set_width(ui.available_width());
+                let detail_bounds = ui.max_rect();
                 if let Some(index) = profile
                     .entries
                     .iter()
@@ -1031,7 +1100,9 @@ fn split_missions(
                                 .id_salt(("mission_objectives", entry.id))
                                 .auto_shrink([false, false])
                                 .max_height((height - 90.0).max(100.0))
-                                .show(ui, |ui| mission_details(ui, entry, dirty, maps));
+                                .show(ui, |ui| {
+                                    mission_details(ui, entry, dirty, maps, Some(detail_bounds))
+                                });
                         });
                     if before != entry.status && entry.status == Status::Complete {
                         view.show_completed = true;
@@ -1062,7 +1133,7 @@ fn inline_missions(
             ui.visuals().dark_mode,
         )))
         .id_salt(entry.id)
-        .show(ui, |ui| mission_details(ui, entry, dirty, maps));
+        .show(ui, |ui| mission_details(ui, entry, dirty, maps, None));
     }
 }
 fn tier_header(ui: &mut egui::Ui, title: &str, collapsed: bool, height: f32) -> egui::Response {
@@ -1129,21 +1200,85 @@ fn mission_details(
     entry: &mut Entry,
     dirty: &mut bool,
     maps: &mut crate::map_viewer::MapViewer,
+    bounds: Option<egui::Rect>,
 ) {
-    if ui
-        .button("Map")
-        .on_hover_text("Open this mission's map")
-        .clicked()
-    {
-        maps.open(entry);
-    }
-    details(ui, entry, dirty);
+    let bounds = bounds.unwrap_or_else(|| {
+        egui::Rect::from_min_size(
+            ui.cursor().min,
+            egui::vec2(
+                ui.available_width(),
+                (ui.ctx().screen_rect().height() * 0.7).max(300.0),
+            ),
+        )
+    });
+    details(ui, entry, dirty, Some((maps, bounds)));
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    #[test]
+    fn portrait_strip_switches_contacts_without_returning_home() {
+        let ctx = egui::Context::default();
+        let mut state = crate::model::State::default();
+        for (name, trader) in [("First quest", "Prapor"), ("Second quest", "Therapist")] {
+            state.profiles[0].add_entry(Kind::Mission, name).unwrap();
+            state.profiles[0].entries.last_mut().unwrap().trader = trader.into();
+        }
+        let mut view = MissionView {
+            trader: Some("Prapor".into()),
+            ..Default::default()
+        };
+        let mut maps = crate::map_viewer::MapViewer::default();
+        let mut dirty = false;
+        let mut draw = |events, view: &mut MissionView| {
+            ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1080.0, 760.0),
+                    )),
+                    events,
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| {
+                        missions(ui, &mut state.profiles[0], "", &mut dirty, view, &mut maps)
+                    });
+                },
+            )
+        };
+        draw(vec![], &mut view);
+        let output = draw(vec![], &mut view);
+        let point = output
+            .shapes
+            .iter()
+            .find_map(|s| match &s.shape {
+                egui::Shape::Text(t) if t.galley.text() == "Therapist" => {
+                    Some(t.pos + egui::vec2(3.0, 3.0))
+                }
+                _ => None,
+            })
+            .expect("portrait strip contact");
+        for pressed in [true, false] {
+            draw(
+                vec![
+                    egui::Event::PointerMoved(point),
+                    egui::Event::PointerButton {
+                        pos: point,
+                        button: egui::PointerButton::Primary,
+                        pressed,
+                        modifiers: Default::default(),
+                    },
+                ],
+                &mut view,
+            );
+        }
+        assert_eq!(view.trader.as_deref(), Some("Therapist"));
+        assert_eq!(view.focused, Some(2));
+        assert!(!view.all);
+    }
     #[test]
     fn status_dropdown_choices_default_and_toggle_back_to_available() {
         let mut state = crate::model::State::default();

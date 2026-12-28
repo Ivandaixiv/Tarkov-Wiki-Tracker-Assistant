@@ -1,3 +1,15 @@
+# Latest continuation: v0.1.12
+
+## Quest maps and trader navigation (v0.1.12)
+
+Quest Map, Status and Wiki guide are on one coordinated action row (wrapping only when necessary). Wiki guide is a theme-styled button opening the original source URL. Contact mission views include a horizontally scrollable portrait strip for quick switching without returning Home; all contacts remain selectable independently of mission search. Switching updates the mission focus and transient tier scope, retaining progress and cached small portraits. All-missions remains paginated without the strip.
+
+Quest-opened maps use the right mission-detail pane position/size, overriding a previous full-window map placement. Inline all-missions quests use a bounded detail-width fallback. The map is resizable after the initial placement and remembers that size within the session; the general map library retains its near-window default on a new session. The map toolbar is one horizontally scrollable row: map selection, Fit, Pan, Edit route, Routes and View. Routes contains saved-route/draft operations; View contains zoom/sensitivity, objectives, interaction help and creator attribution. Record actual popup layer IDs as map-owned, not only derived ComboBox IDs, so menu interactions do not dismiss the map. Inside-app outside clicks still minimize; external app focus loss still leaves it open. Offline asset limits, lazy decoding and saved-route validation are unchanged.
+
+This supersedes older quest-map sizing and map-toolbar descriptions below.
+
+---
+
 # Latest continuation: v0.1.11
 
 ## Mission details and source refresh (v0.1.11)

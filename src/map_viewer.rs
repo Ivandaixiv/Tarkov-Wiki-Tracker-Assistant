@@ -54,6 +54,7 @@ pub struct MapViewer {
     fit: bool,
     pan: egui::Vec2,
     session_rect: Option<egui::Rect>,
+    requested_rect: Option<egui::Rect>,
     bubble_rect: Option<egui::Rect>,
     popup_ids: Vec<egui::Id>,
     window_layer: Option<egui::LayerId>,
@@ -79,6 +80,7 @@ impl Default for MapViewer {
             fit: true,
             pan: egui::Vec2::ZERO,
             session_rect: None,
+            requested_rect: None,
             bubble_rect: None,
             popup_ids: Vec::new(),
             window_layer: None,
@@ -119,6 +121,16 @@ impl MapViewer {
         }
         self.visible = true;
         self.just_opened = true;
+    }
+    pub fn open_in(&mut self, entry: &Entry, bounds: egui::Rect) {
+        self.open(entry);
+        self.requested_rect = Some(egui::Rect::from_min_size(
+            bounds.min,
+            egui::vec2(
+                (bounds.width() - 16.0).max(280.0),
+                (bounds.height() - 42.0).max(240.0),
+            ),
+        ));
     }
     fn release(&mut self) {
         self.texture = None;
@@ -239,30 +251,45 @@ impl MapViewer {
             let content = default_map_size(screen);
             let mut open = true;
             self.popup_ids.clear();
-            let window=egui::Window::new(format!("Map / {}",self.title)).id(egui::Id::new("embedded_map_workspace"))
-                .open(&mut open).collapsible(false).resizable(true).constrain_to(screen)
-                .default_pos(screen.min+egui::vec2(12.0,12.0)).default_size(self.session_rect.map(|rect|rect.size()).unwrap_or(content))
-                .max_size(content).min_size([420.0,300.0])
-                .show(ctx,|ui| {
+            let requested = self.requested_rect.take();
+            let mut builder = egui::Window::new(format!("Map / {}", self.title))
+                .id(egui::Id::new("embedded_map_workspace"))
+                .open(&mut open)
+                .collapsible(false)
+                .resizable(true)
+                .constrain_to(screen)
+                .default_pos(screen.min + egui::vec2(12.0, 12.0))
+                .default_size(self.session_rect.map(|rect| rect.size()).unwrap_or(content))
+                .max_size(content)
+                .min_size([280.0, 240.0]);
+            if let Some(rect) = requested {
+                builder = builder.fixed_rect(rect);
+            }
+            let window=builder.show(ctx,|ui| {
                     ui.set_width(ui.available_width());
-                    ui.horizontal_wrapped(|ui| {
-                        ui.add_enabled_ui(self.pending.is_none(),|ui| {
-                            let result=egui::ComboBox::from_id_salt("map_choice").selected_text(assets::MAPS[self.selected].name).show_ui(ui,|ui| {
-                                for (index,map) in assets::MAPS.iter().enumerate(){ui.selectable_value(&mut self.selected,index,map.name);}
-                            });self.popup_ids.push(result.response.id.with("popup"));
+                    egui::ScrollArea::horizontal().id_salt("map_toolbar_scroll").auto_shrink([false,true]).show(ui,|ui| {
+                        ui.horizontal(|ui| {
+                            ui.add_enabled_ui(self.pending.is_none(),|ui| {
+                                let result=egui::ComboBox::from_id_salt("map_choice").width(120.0).selected_text(assets::MAPS[self.selected].name).show_ui(ui,|ui| {
+                                    self.popup_ids.push(ui.layer_id().id);
+                                    for (index,map) in assets::MAPS.iter().enumerate(){ui.selectable_value(&mut self.selected,index,map.name);}
+                                });self.popup_ids.push(result.response.id.with("popup"));
+                            });
+                            if ui.button("Fit").clicked(){self.fit=true;}
+                            ui.selectable_value(&mut self.tool,Tool::Pan,"Pan");
+                            ui.selectable_value(&mut self.tool,Tool::Draw,"Edit route");
+                            let routes=ui.menu_button("Routes",|ui|{self.popup_ids.push(ui.layer_id().id);ui.set_width(320.0);self.route_controls(ui,profile,dirty,can_save);});
+                            self.popup_ids.push(routes.response.id.with("popup"));
+                            let options=ui.menu_button("View",|ui| {
+                                self.popup_ids.push(ui.layer_id().id);
+                                ui.add_enabled_ui(can_save,|ui|{*dirty |= ui.add(egui::Slider::new(&mut settings.wheel_sensitivity,0.2..=3.0).text("Wheel sensitivity")).changed();});
+                                if ui.add(egui::Slider::new(&mut self.zoom,0.02..=4.0).text("Zoom")).changed(){self.fit=false;}
+                                ui.collapsing("Mission objectives",|ui|{for objective in &self.objectives{ui.label(objective);}});
+                                if ui.button("Map source / creator").clicked(){ui.ctx().open_url(egui::OpenUrl::new_tab(assets::MAPS[self.selected].source));}
+                                ui.small("Drag to pan; wheel to zoom. In Edit route, click to add, drag to move, right-click to remove waypoints.");
+                            });self.popup_ids.push(options.response.id.with("popup"));
                         });
-                        if ui.button("Fit map").clicked(){self.fit=true;}
-                        ui.selectable_value(&mut self.tool,Tool::Pan,"Pan");ui.selectable_value(&mut self.tool,Tool::Draw,"Edit route");
-                        ui.small(format!("{} · {}",profile.name,assets::MAPS[self.selected].name));
                     });
-                    self.route_controls(ui,profile,dirty,can_save);
-                    egui::CollapsingHeader::new("Directions / view options").show(ui,|ui| {
-                        ui.add_enabled_ui(can_save,|ui| {*dirty |= ui.add(egui::Slider::new(&mut settings.wheel_sensitivity,0.2..=3.0).text("Wheel sensitivity")).changed();});
-                        if ui.add(egui::Slider::new(&mut self.zoom,0.02..=4.0).text("Zoom")).changed(){self.fit=false;}
-                        for objective in &self.objectives{ui.label(objective);}
-                        ui.hyperlink_to("Map creator and source",assets::MAPS[self.selected].source);
-                    });
-                    ui.small(if self.tool==Tool::Draw{"Click to add; drag a waypoint to move; right-click to remove. Drag empty space to pan; wheel to zoom."}else{"Drag to pan; wheel to zoom. Click elsewhere inside the app to minimize."});
                     self.canvas(ui,profile,settings.wheel_sensitivity);
                 });
             if let Some(response) = window {
@@ -352,6 +379,7 @@ impl MapViewer {
                             draft.name = draft.name.trim().into();
                             draft.notice = "Route saved locally.".into();
                             *dirty = true;
+                            ui.close_menu();
                         }
                         Err(error) => draft.notice = error,
                     }
@@ -628,6 +656,46 @@ fn wheel_zoom(
 mod tests {
     use super::*;
     #[test]
+    fn quest_open_uses_detail_bounds_even_after_a_full_window_map() {
+        let ctx = egui::Context::default();
+        let mut state = crate::model::State::default();
+        state.profiles[0]
+            .add_entry(crate::model::Kind::Mission, "Quest map")
+            .unwrap();
+        let mut viewer = MapViewer::default();
+        let pane = egui::Rect::from_min_size(egui::pos2(410.0, 160.0), egui::vec2(620.0, 540.0));
+        viewer.session_rect = Some(egui::Rect::from_min_size(
+            egui::pos2(12.0, 12.0),
+            egui::vec2(1000.0, 680.0),
+        ));
+        viewer.open_in(&state.profiles[0].entries[0], pane);
+        viewer.loaded = Some(viewer.selected);
+        viewer.texture = Some(ctx.load_texture(
+            "test_map",
+            egui::ColorImage::new([4, 4], egui::Color32::GRAY),
+            Default::default(),
+        ));
+        let mut settings = Settings::default();
+        let mut dirty = false;
+        for _ in 0..3 {
+            let _ = ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1080.0, 760.0),
+                    )),
+                    ..Default::default()
+                },
+                |ctx| viewer.show(ctx, &mut settings, &mut state.profiles[0], &mut dirty, true),
+            );
+        }
+        let rect = viewer.session_rect.unwrap();
+        assert!((rect.left() - pane.left()).abs() < 20.0, "{rect:?}");
+        assert!(rect.width() <= pane.width() + 20.0, "{rect:?}");
+        assert!(rect.height() <= pane.height() + 20.0, "{rect:?}");
+        assert!(viewer.visible);
+    }
+    #[test]
     fn wheel_zoom_is_bounded_adjustable_and_preserves_cursor_anchor() {
         let pointer = egui::vec2(70.0, 40.0);
         let pan = egui::vec2(10.0, -20.0);
@@ -851,6 +919,37 @@ mod tests {
             output = draw(&mut viewer, vec![], true);
         }
         assert_eq!(viewer.drafts[&key].points.len(), 2);
+        let routes = output
+            .shapes
+            .iter()
+            .find_map(|shape| match &shape.shape {
+                egui::epaint::Shape::Text(t) if t.galley.text() == "Routes" => {
+                    Some(t.pos + egui::vec2(4.0, 4.0))
+                }
+                _ => None,
+            })
+            .expect("routes menu");
+        for pressed in [true, false] {
+            draw(
+                &mut viewer,
+                vec![
+                    egui::Event::PointerMoved(routes),
+                    egui::Event::PointerButton {
+                        pos: routes,
+                        button: egui::PointerButton::Primary,
+                        pressed,
+                        modifiers: Default::default(),
+                    },
+                ],
+                true,
+            );
+        }
+        output = draw(&mut viewer, vec![], true);
+        assert!(
+            viewer.visible,
+            "Opening map-owned Routes popup must not minimize the map"
+        );
+
         let save = output
             .shapes
             .iter()
